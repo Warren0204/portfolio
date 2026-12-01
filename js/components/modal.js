@@ -1,7 +1,6 @@
-/* The project's one dialog. The system detail and the certificate zoom are the
-   same component with a modifier. Backdrop click, the close control, and Escape
-   all dismiss it; focus is trapped while open and restored on close; the page
-   behind it cannot scroll. */
+/* The project's lightbox dialog for the certificate zoom. Backdrop click, the
+   close control, and Escape all dismiss it; focus is trapped while open and
+   restored on close; the page behind it cannot scroll. */
 
 import { el, on } from '../core/dom.js';
 import { trapFocus } from '../core/focusTrap.js';
@@ -12,7 +11,7 @@ import { trapFocus } from '../core/focusTrap.js';
  * @param {Node} props.header Content of the top bar, including the close control.
  * @param {Node} props.body Scrolling content.
  * @param {() => void} props.onClose
- * @param {'panel'|'zoom'} [props.variant]
+ * @param {'zoom'} [props.variant]
  * @param {HTMLElement} [props.mount] Where the dialog is attached.
  * @returns {{ element: HTMLElement, destroy: () => void }}
  */
@@ -21,7 +20,7 @@ export function createModal({
   header,
   body,
   onClose,
-  variant = 'panel',
+  variant = 'zoom',
   mount = document.body,
 }) {
   const dialog = el(
@@ -33,10 +32,6 @@ export function createModal({
         'aria-modal': 'true',
         'aria-label': label,
         tabindex: '-1',
-        // The panel is content edge to edge, so the whole dialog is live.
-        // The zoom is a lit image on empty ground, and that ground dismisses,
-        // so only its controls and the image itself opt out.
-        'data-modal-keep': variant === 'panel' ? '' : null,
       },
     },
     [

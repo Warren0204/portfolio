@@ -1,4 +1,4 @@
-/* One dialog, two variants: the system detail panel and the certificate zoom. */
+/* The certificate zoom dialog. */
 
 .modal {
   /* The ground around the dialog, on all four sides. utilities/safe-area.css
@@ -32,8 +32,7 @@
      overflows a short landscape screen by the difference.
 
      The vh line above it is the fallback for an engine without svh, where the
-     whole min() would otherwise be invalid and leave no ceiling at all. Same
-     pattern as the sheet below. */
+     whole min() would otherwise be invalid and leave no ceiling at all. */
   max-height: 88vh;
   max-height: min(88svh, 100%);
   overflow: hidden;
@@ -132,53 +131,3 @@
 
 /* Scroll is locked behind an open dialog by layout/page.css, which owns the
    scroller. It was stated here as well, and both copies were inert. */
-
-/* On phones the detail dialog becomes a bottom sheet: it rises from the edge
-   the thumb is already near, keeps a strip of the page visible above it so the
-   context is not lost, and is dismissed by tapping that strip. A centred box
-   floating in the middle of a phone screen is a desktop dialog in disguise. */
-@media (width < 800px) {
-  /* --edge-pad, not just padding: the safe-area utility is imported last and
-     beats this rule's shorthand at equal specificity, so without a gutter of
-     its own the sheet would take .modal's centred-dialog clamp and float 12px
-     in from both screen edges — rounded corners meeting nothing, scrim
-     showing down the sides. Stated inside the media query, because above
-     800px the panel is a centred dialog that should keep that gutter. */
-  .modal--panel {
-    --edge-pad: 0px;
-
-    align-items: flex-end;
-    padding-block: 0;
-  }
-
-  .modal__dialog--panel {
-    width: 100%;
-    max-height: 92vh;
-    max-height: 92svh;
-    border-right: none;
-    border-bottom: none;
-    border-left: none;
-    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-    animation: sheet-up var(--duration-slow) var(--ease-out) both;
-  }
-
-  /* The grab handle that says "this came from the bottom and goes back". */
-  .modal__dialog--panel .modal__header::before {
-    display: block;
-    width: 38px;
-    height: 4px;
-    margin: 10px auto 2px;
-    border-radius: var(--radius-pill);
-    background: rgba(var(--line-rgb), 0.28);
-    content: '';
-  }
-
-  .modal__dialog--panel .modal__bar {
-    padding-top: var(--space-3);
-  }
-
-  /* Clear of the home indicator. */
-  .modal__dialog--panel .modal__body {
-    padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom, 0));
-  }
-}

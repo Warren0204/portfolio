@@ -48,11 +48,6 @@
   margin: -5px -5px 0;
   padding: 5px 5px 7px;
   scrollbar-width: none;
-
-  /* Momentum scrolling on older iOS. The prefix is the only form that exists. */
-
-  /* stylelint-disable-next-line property-no-vendor-prefix */
-  -webkit-overflow-scrolling: touch;
 }
 
 .tabs--segmented .tabs__tab {

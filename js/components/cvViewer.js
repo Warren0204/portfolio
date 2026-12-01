@@ -14,9 +14,9 @@ import { el, on } from '../core/dom.js';
 import { createIcon } from './icon.js';
 import { profile } from '../data/profile.js';
 
-/* The hero's aria-controls points at this, so it is exported rather than
-   spelled twice. One viewer exists per page, so one id is enough. */
-export const CV_VIEWER_ID = 'cv-viewer';
+/* One viewer exists per page, exposed via the returned viewer.id so the hero's
+   aria-controls stays paired without repeating the string. */
+const CV_VIEWER_ID = 'cv-viewer';
 
 const TITLE_ID = `${CV_VIEWER_ID}-title`;
 
