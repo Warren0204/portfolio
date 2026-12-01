@@ -1,7 +1,7 @@
 # Architecture
 
 One HTML page, five sections on a single scroll, no framework and no build step.
-`index.html` holds only the shell — head, the `<header>` hook, and
+`index.html` holds only the shell: head, the `<header>` hook, and
 `<main id="stage">`. Everything visible is built by JavaScript from data.
 
 There is exactly one runtime dependency, GSAP, and it is vendored into the repo
@@ -9,18 +9,22 @@ rather than installed. See [Motion](#motion).
 
 ## Layers
 
-Dependencies point one way: **data → sections → components → core → vendor**.
+Dependencies point one way: **data -> sections -> components -> core -> vendor**.
 
-| Layer            | Owns                                                             | May import                      |
-| ---------------- | ---------------------------------------------------------------- | ------------------------------- |
-| `js/vendor/`     | third-party code, committed not installed                        | nothing                         |
-| `js/core/`       | DOM building, state, routing, storage, motion, focus, formatting | `vendor/`                       |
-| `js/data/`       | every user-facing string, frozen plain objects                   | nothing                         |
-| `js/components/` | reusable, data-in / element-out pieces                           | `core/`, `data/`                |
-| `js/sections/`   | one section each, composing components with data                 | `core/`, `data/`, `components/` |
+| Layer            | Owns                                                             | May import                        |
+| ---------------- | ---------------------------------------------------------------- | --------------------------------- |
+| `js/vendor/`     | third-party code, committed not installed                        | nothing                           |
+| `js/core/`       | DOM building, state, routing, storage, motion, focus, formatting | `core/`, `vendor/` (`animate.js`) |
+| `js/data/`       | every user-facing string, frozen plain objects                   | nothing                           |
+| `js/components/` | reusable, data-in / element-out pieces                           | `core/`, `data/`                  |
+| `js/sections/`   | one section each, composing components with data                 | `core/`, `data/`, `components/`   |
 
-A component never imports a section. There are no circular imports.
-`js/core/animate.js` is the only module that imports GSAP.
+A component never imports a section, and `js/core/` never imports `js/data/`.
+There are no circular imports. `js/core/animate.js` is the only module that
+imports GSAP. `js/core/router.js` receives `chapters` and `indexForRoute` via
+dependency injection from `js/main.js` when calling
+`createRouter({ store, sections, chapters, indexForRoute })`, keeping the core
+layer independent of `js/data/`.
 
 CSS mirrors the same shape and colocates by name: `js/components/modal.js` pairs
 with `css/components/modal.css`. `css/main.css` is an import manifest and
@@ -28,7 +32,7 @@ nothing else; its order is the cascade order.
 
 ## Rules that keep it that way
 
-- Components are factory functions — `createChip(props)` returns a DOM node.
+- Components are factory functions: `createChip(props)` returns a DOM node.
   No classes, no state inside a component, no `innerHTML` with interpolated
   data. Build nodes with `el()` from `js/core/dom.js`.
 - A component that registers anything global (keydown, resize, an observer, a
@@ -40,16 +44,18 @@ nothing else; its order is the cascade order.
   computed offset or a progress width.
 - One canonical implementation per concept: one modal, one tab bar, one chip,
   one card. Two things that look alike are the same component with a modifier.
-- Rule of three — duplicate once, extract on the third use.
+- Rule of three: duplicate once, extract on the third use.
 
 ## One page, five sections
 
 The five sections are `<section>` landmarks stacked in `<main>`, and the
-document is the scroller. They keep their hash routes — `#/`, `#/projects`,
-`#/experience`, `#/credentials`, `#/contact` — because those are already in the
-sitemap and in anything anyone has linked.
+document is the scroller. They keep their hash routes (`#/`, `#/projects`,
+`#/experience`, `#/credentials`, `#/contact`) so existing deep links continue to
+work, while `sitemap.xml` lists only the root URL because search engines do not
+index fragments as separate pages.
 
-`js/core/router.js` keeps the hash and the scroll position as two views of one
+`js/core/router.js` receives the chapter list and route matcher from
+`js/main.js` and keeps the hash and the scroll position as two views of one
 fact:
 
 - a nav click, a deep link, or the back button **scrolls** to that section
@@ -64,13 +70,13 @@ matching an element id; the header is cleared by a single `scroll-padding-top`
 on `html` in `css/layout/page.css`.
 
 That offset is stated **once**, on the scrollport, not per section. It was
-briefly declared twice — `scroll-padding-top` on `html` and `scroll-margin-top`
-on `.page-section` — and the two compounded, landing every section 172px down
+briefly declared twice (`scroll-padding-top` on `html` and `scroll-margin-top`
+on `.page-section`), and the two compounded, landing every section 172px down
 instead of 86px. Padding on the scrollport is the one to keep: it also covers
 the browser scrolling a focused element into view when someone tabs into a
 section, which a margin on the section would miss.
 
-The nav's active state follows the reader, not the last thing they clicked —
+The nav's active state follows the reader, not the last thing they clicked:
 `onSectionChange` in `js/core/animate.js` reports whichever section covers the
 middle of the screen.
 
@@ -82,7 +88,7 @@ Sections ask for an effect by name and get a `destroy()` back.
 Two rules hold it together:
 
 **Motion is additive.** Every animated element is fully visible and readable
-with no JavaScript at all — the helpers animate _from_ an offset state that GSAP
+with no JavaScript at all. The helpers animate _from_ an offset state that GSAP
 applies itself at creation time. A failed script or a blocked vendor file leaves
 a plain, complete page rather than a blank one.
 
@@ -104,7 +110,7 @@ The three diagrams in Experience are data, not pictures:
 `diagrams` in `js/data/experience.js` is a set of node/edge specs,
 `js/sections/experienceDiagramSvg.js` renders one to SVG, and
 `js/sections/experienceDiagram.js` scrubs it on scroll so the flow draws itself
-in execution order. Both arrays in a spec are authored in execution order —
+in execution order. Both arrays in a spec are authored in execution order;
 reordering an array reorders the animation.
 
 Arrowheads are their own paths rather than SVG markers, because a marker paints
@@ -114,34 +120,37 @@ still being drawn.
 ## The shell changes shape, not just size
 
 Below 920px the site is built as an app, not as a narrowed page. 920 is where
-the five mono nav labels stop fitting beside the wordmark and the theme switch —
+the five mono nav labels stop fitting beside the wordmark and the theme switch;
 measured, not guessed.
 
 |                 | phone (< 920px)                        | 920px and up                     |
 | --------------- | -------------------------------------- | -------------------------------- |
 | Navigation      | bottom tab bar, in the thumb arc       | section nav in the header        |
 | Header          | slim title bar: short wordmark + theme | wordmark + nav + theme           |
-| Detail dialog   | bottom sheet with a grab handle        | centred dialog                   |
+| CV viewer       | full-screen dialog (below 600px)       | centred dialog                   |
 | Home            | one column, portrait first as a circle | two columns, portrait in its own |
 | Calls to action | one full-width action per row          | inline row                       |
 
+The certificate zoom lightbox (`modal--zoom`) is full-screen at every width; the
+old `.modal--panel` bottom sheet has been removed.
+
 The header is `position: sticky`, not `fixed`. A fixed element is laid out
 against the initial containing block, which includes the classic scrollbar
-gutter — that put the theme switch under the scrollbar at tablet widths.
+gutter, which put the theme switch under the scrollbar at tablet widths.
 
 `env(safe-area-inset-*)` keeps the header below the status bar and the tab bar
 above the home indicator. Hover affordances are neutralised under
 `@media (hover: none)` in `css/utilities/touch.css`, because a browser leaves
-`:hover` on the last thing tapped — without that, tapping a card leaves it stuck
+`:hover` on the last thing tapped. Without that, tapping a card leaves it stuck
 in its lifted state.
 
 ## Theme
 
 An explicit choice always wins; until one is made, the site opens **dark**.
 
-Dark is a decision, not a detection. The design was composed dark-first — the
+Dark is a decision, not a detection. The design was composed dark-first (the
 ambient wash, the brand glow behind the portrait, and the diagram draw-on were
-all built against the deep ground — so that is the version a first-time visitor
+all built against the deep ground), so that is the version a first-time visitor
 should meet. Reading `prefers-color-scheme` instead meant roughly half of all
 arrivals saw the weaker of the two designs first. The cost is real and worth
 naming: someone whose machine is set to light gets dark anyway, and has to
@@ -150,7 +159,7 @@ is stored the moment they use it.
 
 The choice is written to storage only on an actual click, so the default is
 never frozen in as though the visitor had picked it. The pre-paint bootstrap in
-`index.html` mirrors `readStoredTheme()` exactly — change one and you must
+`index.html` mirrors `readStoredTheme()` exactly; change one and you must
 change the other, or the wrong theme flashes past on load.
 
 Both palettes are measured, not eyeballed. Every ink clears 7:1 against its own
@@ -179,8 +188,9 @@ layout; renaming it would touch every module for no behavioural gain.
 
 ## The contact form
 
-Three fields, posted to a third-party endpoint — there is no backend. The
-endpoint and its access key live in `js/core/config.js`, which explains how to
-get one. **The form does not send anything until that key is set**; until then a
-submit fails into the error state, which points the visitor at the mailto link.
-It never silently swallows a message.
+Three fields, posted to a third-party endpoint; there is no backend. The
+Web3Forms endpoint, live access key, and hCaptcha sitekey are configured in
+`js/core/config.js` (public by design, with no environment variables). If the
+access key is ever cleared or reset to a placeholder, `contactFormConfigured()`
+fails submission into the error state, which points the visitor at the mailto
+link rather than silently swallowing a message.

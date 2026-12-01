@@ -15,7 +15,7 @@ The source is the deployable artefact: Vercel publishes the repo exactly as
 committed. Three things keep it that way, and each one has already caused an
 outage once.
 
-`vercel.json` cannot explain any of this itself — Vercel validates it against a
+`vercel.json` cannot explain any of this itself: Vercel validates it against a
 schema and rejects unknown keys, including the `"//"` comment convention that
 works in `package.json`. Hence this file.
 
@@ -29,12 +29,12 @@ can statically see. Every image and the CV would 404 under a green build log.
 **`package.json` has no script named `build`.** Vercel zero-config runs a script
 named exactly `build` if it finds one. Not having one removes the trigger
 instead of fighting it. Vite was removed from `devDependencies` entirely for the
-same reason — it existed only to serve files locally, which `tools/serve.ps1`
+same reason: it existed only to serve files locally, which `tools/serve.ps1`
 already does without Node.
 
 **Do not add `buildCommand` or `outputDirectory`.** Either one puts Vercel into
 build mode, where it collects output from a directory this project never
-produces and publishes an empty deployment — a 404 on every path, with
+produces and publishes an empty deployment: a 404 on every path, with
 `WARNING! Build output contains no "functions" or "static" directory` as the
 only clue in the log.
 
@@ -64,7 +64,7 @@ There is no custom domain, by choice: the project runs on Vercel's free tier and
 `og:url`, `og:image`, and sitemap entry already points at it truthfully, so
 nothing here is a placeholder waiting to be filled in.
 
-If one is ever bought, adding it under Vercel's **Settings → Domains** plus the
+If one is ever bought, adding it under Vercel's **Settings -> Domains** plus the
 edits above is the entire migration.
 
 ## Checks before pushing
@@ -78,14 +78,14 @@ npm run format:check    # prettier
 
 Two scripts exist because this project was built on a machine without Node.
 
-**`tools/serve.ps1`** — a static server, for running the site without Node. ES
+**`tools/serve.ps1`:** a static server, for running the site without Node. ES
 modules need HTTP, so opening `index.html` from the filesystem will not work.
 
 ```powershell
-powershell -File tools/serve.ps1        # http://localhost:5173
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/serve.ps1  # http://localhost:5173
 ```
 
-**`tools/shot.ps1`** — screenshots the site at any device size. Windows will not
+**`tools/shot.ps1`:** screenshots the site at any device size. Windows will not
 open a Chrome window narrower than about 484px, so a real phone width cannot be
 checked by dragging the window; this drives Chrome over the DevTools protocol
 instead, which can emulate any viewport.
@@ -94,19 +94,19 @@ instead, which can emulate any viewport.
 # start headless Chrome once
 Start-Process chrome '--headless --disable-gpu --remote-debugging-port=9222 --user-data-dir=C:\Temp\cdp about:blank'
 
-powershell -File tools/shot.ps1 -Width 390 -Height 844 -Scale 3 -Mobile -Out shot.png
-powershell -File tools/shot.ps1 -Width 1440 -Height 900 -Out desktop.png
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/shot.ps1 -Width 390 -Height 844 -Scale 3 -Mobile -Out shot.png
+powershell -NoProfile -ExecutionPolicy Bypass -File tools/shot.ps1 -Width 1440 -Height 900 -Out desktop.png
 ```
 
 `-Mobile` sets the mobile flag as well as the size, so the bottom tab bar, the
-bottom-sheet dialog, and the touch styles all appear.
+full-screen CV viewer, and the touch styles all appear.
 
 ## Vercel Web Analytics
 
 Enabled in the dashboard under **Analytics**, and wired into `index.html` with
 the two script tags from Vercel's plain-HTML instructions. Page views and
-visitors only — no cookies and no cross-site identifier, so no consent banner is
-required.
+visitors only, with no cookies and no cross-site identifier, so no consent banner
+is required.
 
 The tracking script is served from this origin under `/_vercel/insights/`, a
 route Vercel injects at deploy time. Two consequences:
@@ -125,15 +125,15 @@ request to `/_vercel/insights/view` in the Network tab.
 ## The contact form
 
 Posts to Web3Forms, which emails submissions to the address the access key is
-registered against. The key lives in `js/core/config.js` and is public by
-design — it can only send mail to that one inbox, and it is safe in a public
-repository. There is no environment variable and nothing to configure in
-Vercel.
+registered against. Both the live Web3Forms access key and the hCaptcha sitekey
+live in `js/core/config.js` and are public by design: the access key can only
+send mail to that one inbox, and both are safe in a public repository. There is
+no environment variable and nothing to configure in Vercel.
 
 ## What is deployed
 
 Everything in the repo, exactly as committed. That includes `js/vendor/`, which
-holds GSAP — the site's one runtime dependency, committed rather than installed
+holds GSAP, the site's one runtime dependency, committed rather than installed
 because there is no install step in the deploy path. `docs/` and `tools/` are
 also published; they are small, harmless, and nothing links to them.
 
