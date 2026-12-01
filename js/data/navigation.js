@@ -59,6 +59,10 @@ export const chapters = Object.freeze([
   }),
 ]);
 
+export const navigationCopy = Object.freeze({
+  sectionsLabel: 'Sections',
+});
+
 /** @returns {number} chapter index for a hash, or 0 when it matches nothing. */
 export function indexForRoute(hash) {
   const normalized = hash === '' || hash === '#' ? '#/' : hash;

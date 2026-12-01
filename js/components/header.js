@@ -13,7 +13,7 @@
 import { el, isModifiedClick } from '../core/dom.js';
 import { createThemeToggle } from './themeToggle.js';
 import { onScrollProgress } from '../core/animate.js';
-import { chapters } from '../data/navigation.js';
+import { chapters, navigationCopy } from '../data/navigation.js';
 import { profile } from '../data/profile.js';
 
 /**
@@ -67,7 +67,11 @@ export function createHeader({ mount, store, onNavigate }) {
     })
   );
 
-  const nav = el('nav', { class: 'header__nav', attrs: { 'aria-label': 'Sections' } }, links);
+  const nav = el(
+    'nav',
+    { class: 'header__nav', attrs: { 'aria-label': navigationCopy.sectionsLabel } },
+    links
+  );
 
   /* The availability chip. Same fact as the contact section's chip and read
      from the same object in js/data/profile.js, so the two can never drift.

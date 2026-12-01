@@ -10,7 +10,7 @@
 
 import { el, isModifiedClick } from '../core/dom.js';
 import { createIcon } from './icon.js';
-import { chapters } from '../data/navigation.js';
+import { chapters, navigationCopy } from '../data/navigation.js';
 
 /**
  * @param {object} options
@@ -44,7 +44,11 @@ export function createTabBar({ mount, store, onNavigate }) {
     )
   );
 
-  const element = el('nav', { class: 'tab-bar', attrs: { 'aria-label': 'Sections' } }, tabs);
+  const element = el(
+    'nav',
+    { class: 'tab-bar', attrs: { 'aria-label': navigationCopy.sectionsLabel } },
+    tabs
+  );
 
   // Sections the reader has been in, so passing one leaves a trace behind.
   const visited = new Set();
