@@ -13,6 +13,3 @@
 *.pdf binary
 *.woff2 binary
 *.ico binary
-
-# The prototype is a vendored artefact; keep it byte-identical to the export.
-reference/prototype.html -text

@@ -7,7 +7,7 @@ param(
   [int]$Height = 844,
   [double]$Scale = 3,
   [switch]$Mobile,
-  [string]$Out = 'C:\_Temp\claude\shots\shot.png',
+  [string]$Out = 'C:\Temp\shots\shot.png',
   [int]$Port = 9222,
   [int]$SettleMs = 3000,
   [switch]$FullPage

@@ -6,16 +6,18 @@
   "type": "module",
   "scripts": {
     "lint": "npm run lint:js && npm run lint:css",
-    "lint:js": "eslint \"js/**/*.js\" --ignore-pattern \"js/vendor/*.min.js\"",
+    "lint:js": "eslint \"js/**/*.js\" \"tools/font-metrics.js\" \"eslint.config.mjs\" \".agents/**/*.mjs\"",
     "lint:css": "stylelint \"css/**/*.css\"",
-    "format": "prettier --write \"**/*.{js,css,html,json,md}\"",
-    "format:check": "prettier --check \"**/*.{js,css,html,json,md}\""
+    "format": "prettier --write \"**/*.{js,mjs,css,html,json,md}\" \".agents/**/*.{mjs,json,md}\"",
+    "format:check": "prettier --check \"**/*.{js,mjs,css,html,json,md}\" \".agents/**/*.{mjs,json,md}\""
   },
   "devDependencies": {
-    "eslint": "^8.57.1",
-    "prettier": "^3.4.2",
-    "stylelint": "^16.12.0",
-    "stylelint-config-standard": "^36.0.1"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "stylelint": "^17.16.0",
+    "stylelint-config-standard": "^40.0.0"
   },
   "engines": {
     "node": ">=20"
