@@ -80,7 +80,7 @@ function boot() {
     chapters.map((chapter, index) => [chapter.id, panels[index]])
   );
 
-  const router = createRouter({ store, sections: elements });
+  const router = createRouter({ store, sections: elements, chapters, indexForRoute });
 
   createHeader({ mount: headerMount, store, onNavigate: router.navigate });
   // Phones navigate from the bottom bar; wider screens use the header nav.

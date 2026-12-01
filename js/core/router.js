@@ -17,15 +17,13 @@
    The hash is written with replaceState while scrolling, so a visitor who
    scrolls the whole page once does not have to press Back five times to leave. */
 
-import { chapters, indexForRoute } from '../data/navigation.js';
 import { on } from './dom.js';
 import { prefersReducedMotion } from './motion.js';
 
 const DESCRIPTION_SELECTOR = 'meta[name="description"]';
 
 /** Point the document's title and description at a chapter. */
-function describeChapter(index) {
-  const chapter = chapters[index];
+function describeChapter(chapter) {
   document.title = chapter.title;
 
   const description = document.querySelector(DESCRIPTION_SELECTOR);
@@ -37,9 +35,11 @@ function describeChapter(index) {
  * @param {ReturnType<import('./store.js').createStore>} options.store
  * @param {Record<string, HTMLElement>} options.sections Chapter id to its
  *   section element, which is what gets scrolled to.
- * @returns {{ navigate: (index: number) => void, syncToScroll: (index: number) => void, destroy: () => void }}
+ * @param {readonly { id: string, route: string, title: string, description: string }[]} options.chapters
+ * @param {(hash: string) => number} options.indexForRoute
+ * @returns {{ navigate: (index: number) => void, syncToScroll: (index: number) => void, restoreInitialPosition: () => void, destroy: () => void }}
  */
-export function createRouter({ store, sections }) {
+export function createRouter({ store, sections, chapters, indexForRoute }) {
   /* Set while a programmatic scroll is in flight. The scroll-spy fires for
      every section the page passes through on the way to the target; without
      this the URL would flicker through three routes before settling. */
@@ -71,7 +71,7 @@ export function createRouter({ store, sections }) {
   function scrollTo(index, target) {
     scrollingTo = index;
     store.set({ chapterIndex: index });
-    describeChapter(index);
+    describeChapter(chapters[index]);
 
     // scroll-padding-top on html insets the whole scrollport, so the caller
     // never has to know how tall the header is. It is stated there once and
@@ -100,7 +100,7 @@ export function createRouter({ store, sections }) {
     if (scrollingTo !== -1 && index !== scrollingTo) return;
 
     store.set({ chapterIndex: index });
-    describeChapter(index);
+    describeChapter(chapters[index]);
 
     const route = chapters[index].route;
     if (window.location.hash !== route) {
@@ -121,7 +121,7 @@ export function createRouter({ store, sections }) {
   if (window.location.hash !== chapters[initialIndex].route) {
     window.history.replaceState(null, '', chapters[initialIndex].route);
   }
-  describeChapter(initialIndex);
+  describeChapter(chapters[initialIndex]);
 
   return {
     navigate,
