@@ -119,3 +119,21 @@ export function resetCaptcha(widgetId) {
     // Nothing to re-arm. The next render makes a fresh widget anyway.
   }
 }
+
+/**
+ * Tear down a widget before replacing or destroying its container, so hCaptcha
+ * releases its internal state and any challenge overlay tied to the old id.
+ *
+ * @param {string|null} widgetId
+ */
+export function removeCaptcha(widgetId) {
+  if (widgetId === null || widgetId === undefined || !window.hcaptcha) return;
+
+  try {
+    if (typeof window.hcaptcha.remove === 'function') {
+      window.hcaptcha.remove(widgetId);
+    }
+  } catch {
+    // Already removed or unrecognised. Emptying the container still clears DOM.
+  }
+}

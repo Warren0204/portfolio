@@ -17,7 +17,8 @@
 import { el, on } from '../core/dom.js';
 import { createFormField } from '../components/formField.js';
 import { createSectionEyebrow } from '../components/sectionEyebrow.js';
-import { getCaptchaResponse, renderCaptcha, resetCaptcha } from '../core/captcha.js';
+import { getCaptchaResponse, removeCaptcha, renderCaptcha, resetCaptcha } from '../core/captcha.js';
+import { THEMES } from '../core/constants.js';
 import {
   CONTACT_FORM_ACCESS_KEY,
   CONTACT_FORM_ENDPOINT,
@@ -26,6 +27,10 @@ import {
 import { profile } from '../data/profile.js';
 
 const copy = profile.contactForm;
+
+function currentTheme() {
+  return document.documentElement.dataset.theme === THEMES.light ? THEMES.light : THEMES.dark;
+}
 
 /**
  * @returns {{ element: HTMLElement, destroy: () => void }}
@@ -96,6 +101,10 @@ export function createContactForm() {
      the submit path reads that as "no captcha available" rather than as a
      failure — see the comment on the guard below. */
   let widgetId = null;
+  let renderedTheme = null;
+  let captchaActive = false;
+  let rendering = false;
+  let destroyed = false;
   let watcher = null;
 
   function setStatus(message, tone) {
@@ -105,19 +114,42 @@ export function createContactForm() {
 
   /** Draw a fresh widget, replacing whatever was in the slot. */
   function drawCaptcha() {
+    if (destroyed) return Promise.resolve();
+    captchaActive = true;
+    if (rendering) return Promise.resolve();
+
     // hCaptcha refuses to render into a container that already holds a widget,
-    // and a re-attached iframe reloads out from under its old id. Emptying the
-    // slot first makes every render deterministic.
+    // and a re-attached iframe reloads out from under its old id. Removing and
+    // emptying the slot first makes every render deterministic.
+    removeCaptcha(widgetId);
     captchaSlot.replaceChildren();
     widgetId = null;
 
-    return renderCaptcha(captchaSlot, { theme: document.documentElement.dataset.theme })
+    const theme = currentTheme();
+    rendering = true;
+
+    return renderCaptcha(captchaSlot, { theme })
       .then((id) => {
+        rendering = false;
+        if (destroyed) {
+          removeCaptcha(id);
+          captchaSlot.replaceChildren();
+          return;
+        }
         widgetId = id;
+        renderedTheme = theme;
+
+        if (currentTheme() !== renderedTheme && form.isConnected && !sending) {
+          return drawCaptcha();
+        }
       })
       .catch(() => {
         // Blocked, offline, or refused. Leave widgetId null; the form still works.
+        rendering = false;
         widgetId = null;
+        renderedTheme = null;
+        captchaActive = false;
+        captchaSlot.replaceChildren();
       });
   }
 
@@ -280,7 +312,8 @@ export function createContactForm() {
       // click, and nothing has to be re-entered — but the token is spent, and
       // a second submit carrying the same one is rejected for a reason the
       // visitor cannot see.
-      resetCaptcha(widgetId);
+      if (captchaActive && currentTheme() !== renderedTheme) drawCaptcha();
+      else resetCaptcha(widgetId);
       showFailure(copy.errorBody);
     } finally {
       sending = false;
@@ -289,14 +322,29 @@ export function createContactForm() {
     }
   });
 
+  const themeObserver = new MutationObserver(() => {
+    if (!captchaActive || destroyed || sending || !form.isConnected) return;
+    if (currentTheme() === renderedTheme) return;
+    drawCaptcha();
+  });
+
+  themeObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  });
+
   armCaptcha();
 
   return {
     element,
     destroy() {
+      destroyed = true;
       stopSubmit();
+      themeObserver.disconnect();
       if (watcher) watcher.disconnect();
       watcher = null;
+      removeCaptcha(widgetId);
+      widgetId = null;
     },
   };
 }
