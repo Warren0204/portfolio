@@ -80,6 +80,25 @@ export const certifications = Object.freeze([
     }),
     verify: 'https://www.datacamp.com/certificate/SQA0018968424579',
   }),
+
+  Object.freeze({
+    id: 'associate-data-engineer',
+    scope: 'Track 03 · Data engineering',
+    title: 'Associate Data Engineer',
+    issuer: 'DataCamp',
+    status: 'Earned · Oct 2026',
+    why: 'Certifies relational database design, data cleaning, SQL transformation, and pipeline fundamentals through assessed exams, grounding the scheduled syncs and dimensional modelling I already build in production.',
+    image: Object.freeze({
+      src: '/assets/img/credentials/associate-data-engineer.webp',
+      thumbSrcset:
+        '/assets/img/credentials/associate-data-engineer-800.webp 800w, ' +
+        '/assets/img/credentials/associate-data-engineer.webp 2292w',
+      thumbSizes: '(width >= 800px) 300px, calc(100vw - 80px)',
+      alt: 'Associate Data Engineer certificate awarded to Warren Gallardo, October 26 2026, credential DEA0019462509179',
+      aspectRatio: '2292 / 1317',
+    }),
+    verify: 'https://www.datacamp.com/certificate/DEA0019462509179',
+  }),
 ]);
 
 export const tracks = Object.freeze([
@@ -131,7 +150,7 @@ export const tracks = Object.freeze([
     kicker: 'TRACK 03',
     name: 'Data engineering',
     summary:
-      'The next step past reporting. Building fundamentals in data modeling and pipeline tooling before claiming anything here.',
+      'The next step past reporting: database design, scheduled pipelines, and warehouse tooling, now backed by formal certification while deepening orchestration and transformation skills.',
     fundamentals: Object.freeze([
       'Scheduled pipelines in production: four cloud flows that extract, transform, and write on their own schedule, with duplicate protection so re runs are safe.',
       'Incremental and idempotent loads: designing a daily sync that can fail and re run without corrupting what came before.',
@@ -140,9 +159,9 @@ export const tracks = Object.freeze([
     ]),
     fundamentalsNote:
       'Listed as working knowledge and study in progress, not as a claim of professional experience.',
-    certs: Object.freeze([]),
-    empty:
-      'No certification yet, and I will not list one until it is real. The fundamentals above are what I can genuinely account for today.',
+    certWhy:
+      'Certifies the engineering layer past reporting: database design, data cleaning, and SQL pipeline fundamentals assessed against practical datasets rather than self declared.',
+    certs: Object.freeze([Object.freeze({ id: 'associate-data-engineer' })]),
   }),
 
   Object.freeze({
