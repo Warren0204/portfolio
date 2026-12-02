@@ -114,10 +114,33 @@ are dispatched by `project.kind` (`js/sections/projects.js`):
 - When adding a new product mark: save a square `.webp` under `assets/img/logos/<slug>.webp` and
   add the exact label-to-slug entry to `LOGO_SLUG_BY_LABEL`.
 
+## Content Parity Matrix (Interconnected Updates)
+
+Keep coupled files in sync whenever updating portfolio data:
+
+| Content Source                                             | Always Sync Automatically                                                                                                                                                                                                                                                                                                                                                                              | Ask User in `/plan` Before Changing                                                                  |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| **Certifications** (`js/data/credentials.js`)              | Full + `800w` pure sRGB VP8 WebP images in `assets/img/credentials/`, `{ id }` cross-reference inside `tracks`, and the certifications list and count in `README.md`.                                                                                                                                                                                                                                  | Whether to also update the CV bundle.                                                                |
+| **Projects** (`js/data/projects.js`)                       | Project media assets, `LOGO_SLUG_BY_LABEL` in `js/components/chip.js` for new tool labels, and the Projects summary in `README.md`.                                                                                                                                                                                                                                                                    | Whether to update `js/data/profile.js` stats or the CV bundle.                                       |
+| **Experience** (`js/data/experience.js`)                   | Enforce `.agents/skills/svg-process-diagram/SKILL.md` and `.agents/skills/nda-and-seo-hygiene/SKILL.md` (Benchmark365 architecture and process flows only), and sync the Experience bullet in `README.md`.                                                                                                                                                                                             | Whether to update `js/data/profile.js` stats or the CV bundle.                                       |
+| **Profile / Positioning / Contact** (`js/data/profile.js`) | `index.html` metadata and JSON-LD (per `.agents/skills/nda-and-seo-hygiene/SKILL.md`) and the bio/contact links in `README.md`.                                                                                                                                                                                                                                                                        | Whether to regenerate the OG card (`assets/img/og-cover.jpg`) or update the CV Professional Summary. |
+| **CV Bundle** (`assets/docs/Warren_Gallardo_CV.pdf`)       | Regenerate as one artefact: strict 2-page selectable ATS PDF with zero ligatures and zero em dashes, all four pure sRGB VP8 renders (`assets/img/cv/cv-page-1.webp`, `cv-page-1-800.webp`, `cv-page-2.webp`, `cv-page-2-800.webp`), and `pageAspectRatio` / width descriptors in `js/data/profile.js` if dimensions change. Delete any temporary PDF build files inside or outside the repo afterward. | N/A (only regenerate when approved).                                                                 |
+
+### README.md Sync Guardrails
+
+- Keep `README.md` concise, personal, and recruiter-focused, preserving its existing structure (live link, short bio, "What you'll find on the site" summary bullets, "Get in touch" links, and a single link to `docs/ARCHITECTURE.md`).
+- Never add repository file trees, linter/dev/build commands, or a phone number.
+- Maintain zero em dashes (U+2014) and strict Benchmark365 NDA boundaries (architecture and process flows only).
+
+### Decoupling Rule
+
+- Do NOT edit `docs/ARCHITECTURE.md`, `docs/DEPLOYMENT.md`, or `docs/HANDOFF.md` for routine content additions. Update those documents only when architecture, tooling, or deployment contracts change.
+
 ## Verification Checklist
 
 1. Confirm every new object and array is wrapped in `Object.freeze(...)`.
 2. Confirm zero em dashes (U+2014) and consistent sentence-case conventions.
-3. Run `npm run format` (or `npm run format:check`) and `npm run lint`.
-4. Preview locally via `powershell -NoProfile -ExecutionPolicy Bypass -File tools/serve.ps1` with
+3. Confirm every required target in the Content Parity Matrix (including `README.md` and coupled assets) is synced.
+4. Run `npm run format` (or `npm run format:check`) and `npm run lint`.
+5. Preview locally via `powershell -NoProfile -ExecutionPolicy Bypass -File tools/serve.ps1` with
    browser cache disabled and verify desktop + mobile card layout and external links.
