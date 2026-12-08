@@ -2,16 +2,16 @@
 
 **Live portfolio:** [portfolio-beta-coral-24.vercel.app](https://portfolio-beta-coral-24.vercel.app)
 
-I am a Power Platform developer, data analyst, and Information Technology graduate based in Cebu City. I build business process automation, Power BI reporting, and AI-assisted applications, then document and hand them over so they keep running in live operations.
+I am an AI-native builder in Cebu City focused on business systems, automation, and data solutions. I turn operational friction into reliable systems, shipping business automation, structured reporting, and practical software built to last in live operations.
 
 ## What you'll find on the site
 
-- **Projects:** **TranspiraFund** (web and mobile monitoring capstone using Firebase and the Claude API, validated with Cebu City's Construction Services Division), **Analyzing Students' Mental Health** (PostgreSQL analysis in DataCamp DataLab), and **MSP Service Desk Analytics** (live Streamlit dashboard on 24,918 ServiceNow tickets).
-- **Experience:** My HR and IT internship at Benchmark365 (Feb to May 2026) and the three production systems I built and handed over to service-account ownership (**Contract Studio**, **Attendance Automation Suite**, and **Recruitment Analytics and Referral Dashboard**), documented as architecture and process flows only under a signed NDA.
+- **Projects:** **TranspiraFund** (web and mobile infrastructure monitoring capstone using Firebase and the Claude API, validated with Cebu City's Construction Services Division), **MSP Service Desk Analytics** (live Streamlit dashboard on 24,918 ServiceNow tickets), and **Analyzing Students' Mental Health** (PostgreSQL analysis in DataCamp DataLab).
+- **Experience:** My HR and IT internship at Benchmark365 (Feb to May 2026) and the three production systems I built and handed over to service-account ownership (**Contract Studio**, **Attendance Automation Suite**, and **Recruitment Analytics and Referral Dashboard**), documented through interactive process diagrams under a signed NDA (architecture and process flows only).
 - **Education:** Bachelor of Science in Information Technology from the University of Cebu, Banilad Campus.
-- **Certifications:** Three earned certifications: **Google AI Professional Certificate** (Google / Coursera), **SQL Associate** (DataCamp), and **Associate Data Engineer** (DataCamp), with enlarged proof views and verification links.
-- **Tracks and skills:** Four focus tracks (Project management and coordination, Data analytics and business intelligence, Data engineering, and Microsoft Power Platform) paired with my platform and tech stack inventories.
-- **CV and availability:** An interactive CV viewer with PDF download, plus current availability (**Open to work**, GMT+8, for remote, hybrid, or onsite roles in Power Platform and automation development, data analytics and BI, or project management and coordination).
+- **Certifications:** Three earned certifications: **Associate Data Engineer** (DataCamp), **SQL Associate** (DataCamp), and **Google AI Professional Certificate** (Google / Coursera), with enlarged proof views and verification links.
+- **Tracks and skills:** Four focus tracks (Project management and coordination, Data analytics and business intelligence, Data engineering, and Microsoft Power Platform) paired with four capability areas (Automation and Microsoft 365; Data and analytics; Web, app, and cloud; and AI-native delivery and workflow).
+- **CV and availability:** An interactive CV viewer with PDF download, plus current availability (**Available**, GMT+8, for remote, hybrid, or onsite roles in Microsoft Power Platform and automation development, data analytics and engineering, or IT project coordination).
 
 ## Get in touch
 
