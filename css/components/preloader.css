@@ -114,7 +114,7 @@
 .preloader__signature {
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: clamp(9.5px, 1.2vw, 11px);
+  font-size: var(--text-eyebrow);
   letter-spacing: 0.22em;
   animation: intro-word 900ms var(--ease-out) 420ms both;
 }

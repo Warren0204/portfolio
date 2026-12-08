@@ -1,15 +1,18 @@
-/* Content wells. Every section's readable column resolves to one of these.
-
-   The well owns the horizontal measure only. Vertical rhythm between sections
-   belongs to .page-section in layout/page.css, so that the gap between two
-   sections is stated once rather than as one section's bottom padding plus the
-   next one's top. */
+/* Content wells. Header inner row, section dividers, and all five sections
+   share one unified 1200px desktop axis and one responsive gutter token. */
 
 .well {
-  /* The reading gutter. Stated here, applied by utilities/safe-area.css so a
-     landscape display cutout can raise it without this file knowing. */
-  --edge-pad: clamp(20px, 5vw, 48px);
+  /* The reading gutter. Applied by utilities/safe-area.css so a landscape
+     display cutout can raise it without doubling padding. */
+  --edge-pad: var(--well-pad);
 
+  width: 100%;
   max-width: var(--content-max);
   margin: 0 auto;
+}
+
+@media (width < 920px) {
+  :root {
+    --well-pad: var(--space-4);
+  }
 }

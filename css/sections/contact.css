@@ -1,122 +1,66 @@
-/* Contact: the availability card, the form, and the direct routes. */
+/* Contact section: 2-column desktop split flush to the unified 1200px well
+   (left: 04 / CONTACT + Available · GMT+8 + direct routes; right: elevated
+   --surface-1 hairline card wrapping the 3-field Web3Forms + hCaptcha form). */
 
-/* Availability. A card rather than the old pill: it is the fullest statement of
-   the fact on the page, so it can afford to be read rather than glanced at. */
+.contact__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
 
-/* No margin: the grid's row gap owns the spacing between section children now,
-   and a margin here would stack on top of it. */
+.contact__grid > * {
+  min-width: 0;
+}
+
 .availability {
   display: inline-flex;
-  flex-direction: column;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
   justify-self: start;
-  padding: var(--space-4) var(--space-5);
-  border: 1px solid rgba(var(--ok-rgb), 0.32);
-  border-radius: var(--radius-xl);
-  background: rgba(var(--ok-rgb), 0.07);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid rgba(var(--ok-rgb), 0.34);
+  border-radius: var(--radius-lg);
+  background: rgba(var(--ok-rgb), 0.06);
 }
 
 .availability__status {
-  display: flex;
-  gap: 10px;
-  align-items: center;
   color: var(--ok-ink);
   font-family: var(--font-mono);
   font-size: var(--text-eyebrow);
   font-weight: 600;
-  letter-spacing: var(--tracking-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .availability__detail {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
   color: var(--muted);
   font-size: var(--text-small);
 }
 
-.availability__sep {
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: currentcolor;
-  opacity: 0.5;
-}
-
-/* On a phone the card fills the column, so it shares the form's left edge and
-   the form's width rather than sitting at about half of it with dead space to
-   its right.
-
-   One declaration, because only one thing was holding it narrow. A grid item's
-   display is blockified, so the inline-flex above already computes to flex in
-   both bands and changing it would do nothing at all. What shrink-wraps the box
-   is justify-self: start, which sizes a grid item to its content instead of to
-   its area; stretch is the default that rule overrode. If .availability ever
-   stops being a grid item, the inline-flex becomes live again and this stops
-   applying, so the two belong together.
-
-   900 is the width the grid itself switches on further down, not a new
-   breakpoint. */
 @media (width < 900px) {
   .availability {
     justify-self: stretch;
   }
 }
 
-/* Layout
-
-   One grid for the whole section rather than a full-width header above a
-   two-column body. The old shape left the entire right-hand side empty beside
-   the heading, the intro and the status chip, roughly 40% of the width doing
-   nothing for three elements' height, because the second column could not
-   begin until the form did.
-
-   Now the routes card starts at the top of the section, so both columns begin
-   together and the section reads as a balanced pair. */
-
-/* Below 900px this is a plain single column and the children fall back to DOM
-   order, which is already the order a phone wants: heading, intro, chip,
-   addresses, form. */
-.contact__grid {
-  display: grid;
-  gap: var(--space-6);
-}
-
-/* A grid item floors at its own min-content width unless told otherwise, and
-   the hCaptcha iframe inside the form is a fixed 303px. Without this the whole
-   column is dragged to 302px inside a 280px well at a 320px viewport, and the
-   page scrolls sideways by two pixels. The scale-and-clip rule further down
-   then has something to clip against. Same declaration, same job, as the hero
-   columns in sections/home.css. */
-.contact__grid > * {
+.contact__form-card {
   min-width: 0;
+  padding: clamp(20px, 3vw, 32px);
+  border: var(--line);
+  border-radius: var(--radius-xl);
+  background: var(--surface-1);
+  box-shadow: var(--shadow-sm);
 }
 
-/* On a phone the primary way in comes before the addresses: the availability
-   card and the form sit above the routes card. Placement by `order` only, so
-   the DOM (and the reveal targets in contact.js) stay where they are. */
-@media (width < 900px) {
-  .contact__grid > .contact__routes {
-    order: 1;
-  }
-}
-
-/* The area names live with the template that defines them, inside the media
-   query, and nowhere else.
-
-   Declaring `grid-area: head` outside it looked harmless and was not: with no
-   `grid-template-areas` in scope, every named assignment resolved to the same
-   implicit cell and all four children stacked on top of each other at the same
-   coordinates on mobile. The names mean nothing without the template. */
 @media (width >= 900px) {
   .contact__grid {
     grid-template:
-      'head routes' auto
-      'chip routes' auto
-      'form routes' 1fr
-      / minmax(0, 1.3fr) minmax(260px, 0.7fr);
-    gap: var(--space-6) clamp(32px, 5vw, 64px);
+      'head form' auto
+      'chip form' auto
+      'routes form' 1fr
+      / minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: var(--space-5) clamp(32px, 4.5vw, 60px);
     align-items: start;
   }
 
@@ -128,65 +72,40 @@
     grid-area: chip;
   }
 
-  /* The card sizes to its contents rather than stretching down the column. */
   .contact__grid > .contact__routes {
     grid-area: routes;
     align-self: start;
   }
 
-  .contact__grid > .contact-form {
+  .contact__grid > .contact__form-card {
     grid-area: form;
-    margin-top: var(--space-4);
+    align-self: start;
   }
 }
 
-/* hCaptcha widget.
-
-   The height is reserved before the iframe arrives so the submit button does
-   not jump down the page when a third-party script finishes loading. 78px is
-   hCaptcha's own widget height. */
+/* hCaptcha widget container and narrow-phone scaling guard inside the card. */
 .contact-form__captcha {
   min-height: 78px;
 }
 
 .contact-form__captcha:empty {
-  /* Nothing rendered — blocked, or not scrolled to yet. Claim no space. */
   min-height: 0;
 }
 
-/* The widget is a fixed 303px iframe and cannot be told to be narrower.
-
-   The well's padding is 20px a side below 400px, so the column is
-   viewport - 40px and the iframe overflows under 343px. Scaling is the only
-   lever available; transform leaves the layout box at full height, which here
-   is a feature — centring the scaled widget in its original box keeps the
-   spacing above and below unchanged. */
-@media (width < 360px) {
+@media (width < 390px) {
   .contact-form__captcha {
-    /* overflow goes with the transform, not instead of it. A transform changes
-       what is painted, never the layout box, so the iframe still measured
-       303px wide and pushed the document to 322px at a 320px viewport — a
-       two-pixel horizontal scroll on the whole page. Clipping the slot is what
-       actually removes it; the scale is what keeps the widget visible inside
-       the clip. hCaptcha's challenge opens in its own fixed overlay attached
-       to <body>, so nothing that matters is inside this box to clip. */
     overflow: hidden;
-    transform: scale(0.9);
+    transform: scale(0.84);
     transform-origin: left center;
   }
 }
 
-/* Direct routes.
-
-   A card, not a bare list. Now that it sits at the top of its own column
-   rather than tucked beside the form, it needs an edge of its own — otherwise
-   four links floating in whitespace read as leftovers rather than as the
-   deliberate alternative to the form. */
+/* Direct routes card. */
 .contact__routes {
-  padding: clamp(20px, 3vw, 28px);
+  padding: clamp(18px, 2.6vw, 26px);
   border: var(--line);
   border-radius: var(--radius-xl);
-  background: var(--surface);
+  background: var(--surface-1);
 }
 
 .contact__routes > .eyebrow {
@@ -199,12 +118,11 @@
   gap: var(--space-2);
 }
 
-/* A row, not a bare link in a list. The icon anchors the eye, the label says
-   which network it is, and the value is the thing worth copying. */
 .route {
   display: flex;
   gap: var(--space-3);
   align-items: flex-start;
+  min-height: 44px;
   padding: var(--space-3);
   border: 1px solid transparent;
   border-radius: var(--radius-lg);
@@ -221,14 +139,10 @@ a.route:focus-visible {
   color: var(--text);
 }
 
-/* The phone row is not a link — nothing here should offer to dial. It keeps
-   the same shape so the list still reads as one set. */
 .route--static {
   cursor: default;
 }
 
-/* --bg, not --surface: the tiles now sit on a --surface card, and a tile the
-   same colour as the card behind it is not a tile. */
 .route__icon {
   display: flex;
   flex: none;
@@ -238,7 +152,7 @@ a.route:focus-visible {
   height: 34px;
   border: var(--line);
   border-radius: var(--radius-md);
-  background: var(--bg);
+  background: var(--surface-2);
   color: var(--accent-ink);
 }
 
@@ -258,13 +172,12 @@ a.route:focus-visible {
   font-family: var(--font-mono);
   font-size: var(--text-eyebrow);
   letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
 }
 
 .route__value {
   color: var(--text);
   font-size: var(--text-small);
-
-  /* Long addresses wrap rather than pushing the column wide. */
   overflow-wrap: anywhere;
 }
 
@@ -272,7 +185,6 @@ a.route .route__value {
   color: var(--accent-ink);
 }
 
-/* Says how to succeed, rather than what I distrust. */
 .route__note {
   margin-top: 2px;
   color: var(--muted);

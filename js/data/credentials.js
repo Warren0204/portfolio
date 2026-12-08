@@ -1,9 +1,8 @@
 /* Education, the certification ledger, and the four development tracks.
-   A certification with an `image` renders as a featured row with a
-   click-to-enlarge proof; without one it renders as a compact card. */
+   Sentence case in data; CSS applies uppercase label tracking. Zero em dashes. */
 
 export const education = Object.freeze({
-  eyebrow: 'EDUCATION',
+  eyebrow: 'Degree',
   degree: 'Bachelor of Science in Information Technology',
   school: 'University of Cebu, Banilad Campus',
   logo: Object.freeze({
@@ -14,73 +13,17 @@ export const education = Object.freeze({
   }),
   columns: Object.freeze([
     Object.freeze({
-      eyebrow: 'THE JOURNEY INTO IT',
+      eyebrow: 'The journey into IT',
       body: 'Alongside the degree I served as an officer of PSITS, the Philippine Society of Information Technology Students, our department organization. I was operations manager for the College of Computer Studies intramural basketball event and handled logistics and registration for a department wide eSports tournament with more than 50 participants. Coordinating people and deadlines while studying is where the project side of my work started.',
     }),
     Object.freeze({
-      eyebrow: 'WHERE THE SKILLS BECAME REAL',
+      eyebrow: 'Where the skills became real',
       body: 'The internship at Benchmark365 is where the skills became real. Shipping a production suite as sole developer and analyst, and taking a capstone all the way to a real government stakeholder, taught me to design for the handover: a system only counts if it keeps working for the people who live with it after I am gone.',
     }),
   ]),
 });
 
 export const certifications = Object.freeze([
-  Object.freeze({
-    id: 'google-ai-professional',
-    scope: 'ACROSS ALL FOUR TRACKS',
-    title: 'Google AI Professional Certificate',
-    issuer: 'Google · Coursera · 8 courses',
-    status: 'EARNED · AUG 2026',
-    why: 'Eight courses covering AI for data analysis, research, writing, and app building, closing with a custom AI solution built end to end. It certifies the judgement part: prompting effectively, evaluating what comes back, and using these tools responsibly on real work. That sits under every track rather than inside one.',
-    /* `src` is the full 1650px scan and stays the lightbox's source. The
-       thumbnail candidates let a browser take the 800px one where that is
-       genuinely enough — a 300px box at 1x or 2x, which is most desktop
-       visitors — instead of every one of them pulling 188KB for a thumbnail.
-       A phone at DPR 3 needs about 940 device pixels and correctly keeps
-       taking the full file.
-
-       The sizes hint follows the card: two columns capped at 300px from
-       800px up, one full-width column below it, where the thumb is the
-       viewport less the well's gutter, the card's padding, and its border.
-       80px slightly under-states that, which is the safe direction — it
-       over-states the width needed and so errs toward the sharper file. */
-    image: Object.freeze({
-      src: '/assets/img/credentials/google-ai-professional.webp',
-      thumbSrcset:
-        '/assets/img/credentials/google-ai-professional-800.webp 800w, ' +
-        '/assets/img/credentials/google-ai-professional.webp 1650w',
-      thumbSizes: '(width >= 800px) 300px, calc(100vw - 80px)',
-      alt: 'Google AI Professional Certificate awarded to Warren Villagonzalo Gallardo, August 16 2026',
-      aspectRatio: '1650 / 1275',
-    }),
-    verify: 'https://coursera.org/verify/professional-cert/2ANROX2PSCRY',
-  }),
-
-  Object.freeze({
-    id: 'sql-associate',
-    scope: 'TRACK 02 · DATA ANALYTICS',
-    title: 'SQL Associate',
-    issuer: 'DataCamp',
-    status: 'EARNED · SEP 2026',
-    why: "The SQL this certification covers is shown on this site in the Analyzing Students' Mental Health notebook, a DataCamp guided project I completed and extended in PostgreSQL.",
-    /* Native width of the source render, so nothing is upscaled. This
-       certificate is flat artwork rather than a photographic scan, so it
-       encodes small: the full file is lighter than the Google thumbnail. The
-       800px rung is kept anyway, so every featured certification carries the
-       same shape of image object, and the sizes hint is the one the card
-       already uses. */
-    image: Object.freeze({
-      src: '/assets/img/credentials/sql-associate.webp',
-      thumbSrcset:
-        '/assets/img/credentials/sql-associate-800.webp 800w, ' +
-        '/assets/img/credentials/sql-associate.webp 1719w',
-      thumbSizes: '(width >= 800px) 300px, calc(100vw - 80px)',
-      alt: 'SQL Associate certificate awarded to Warren Gallardo, September 1 2026, credential SQA0018968424579',
-      aspectRatio: '1719 / 988',
-    }),
-    verify: 'https://www.datacamp.com/certificate/SQA0018968424579',
-  }),
-
   Object.freeze({
     id: 'associate-data-engineer',
     scope: 'Track 03 · Data engineering',
@@ -99,12 +42,50 @@ export const certifications = Object.freeze([
     }),
     verify: 'https://www.datacamp.com/certificate/DEA0019462509179',
   }),
+
+  Object.freeze({
+    id: 'sql-associate',
+    scope: 'Track 02 · Data analytics',
+    title: 'SQL Associate',
+    issuer: 'DataCamp',
+    status: 'Earned · Sep 2026',
+    why: "The SQL this certification covers is shown on this site in the Analyzing Students' Mental Health notebook, a DataCamp guided project I completed and extended in PostgreSQL.",
+    image: Object.freeze({
+      src: '/assets/img/credentials/sql-associate.webp',
+      thumbSrcset:
+        '/assets/img/credentials/sql-associate-800.webp 800w, ' +
+        '/assets/img/credentials/sql-associate.webp 1719w',
+      thumbSizes: '(width >= 800px) 300px, calc(100vw - 80px)',
+      alt: 'SQL Associate certificate awarded to Warren Gallardo, September 1 2026, credential SQA0018968424579',
+      aspectRatio: '1719 / 988',
+    }),
+    verify: 'https://www.datacamp.com/certificate/SQA0018968424579',
+  }),
+
+  Object.freeze({
+    id: 'google-ai-professional',
+    scope: 'Across all four tracks',
+    title: 'Google AI Professional Certificate',
+    issuer: 'Google · Coursera · 8 courses',
+    status: 'Earned · Aug 2026',
+    why: 'Eight courses covering AI for data analysis, research, writing, and app building, closing with a custom AI solution built end to end. It certifies the judgement part: prompting effectively, evaluating what comes back, and using these tools responsibly on real work. That sits under every track rather than inside one.',
+    image: Object.freeze({
+      src: '/assets/img/credentials/google-ai-professional.webp',
+      thumbSrcset:
+        '/assets/img/credentials/google-ai-professional-800.webp 800w, ' +
+        '/assets/img/credentials/google-ai-professional.webp 1650w',
+      thumbSizes: '(width >= 800px) 300px, calc(100vw - 80px)',
+      alt: 'Google AI Professional Certificate awarded to Warren Villagonzalo Gallardo, August 16 2026',
+      aspectRatio: '1650 / 1275',
+    }),
+    verify: 'https://coursera.org/verify/professional-cert/2ANROX2PSCRY',
+  }),
 ]);
 
 export const tracks = Object.freeze([
   Object.freeze({
     id: 'project-management',
-    kicker: 'TRACK 01',
+    kicker: 'Track 01',
     name: 'Project management and coordination',
     summary:
       'Led a capstone team end to end and ran department wide events as operations lead, now formalising the practice against an industry standard.',
@@ -121,14 +102,14 @@ export const tracks = Object.freeze([
       Object.freeze({
         title: 'Google Project Management Certificate',
         issuer: 'Coursera · DTI Google Learning Program',
-        status: 'IN PROGRESS',
+        status: 'In progress',
       }),
     ]),
   }),
 
   Object.freeze({
     id: 'data-analytics',
-    kicker: 'TRACK 02',
+    kicker: 'Track 02',
     name: 'Data analytics and business intelligence',
     summary:
       'Dashboard and reporting work already running in production, now being deepened through formal SQL and analytics certification.',
@@ -147,7 +128,7 @@ export const tracks = Object.freeze([
 
   Object.freeze({
     id: 'data-engineering',
-    kicker: 'TRACK 03',
+    kicker: 'Track 03',
     name: 'Data engineering',
     summary:
       'The next step past reporting: database design, scheduled pipelines, and warehouse tooling, now backed by formal certification while deepening orchestration and transformation skills.',
@@ -166,7 +147,7 @@ export const tracks = Object.freeze([
 
   Object.freeze({
     id: 'power-platform',
-    kicker: 'TRACK 04',
+    kicker: 'Track 04',
     name: 'Microsoft Power Platform',
     summary:
       'The track with the most production evidence. Automation, a canvas app, and a Power BI report shipped and handed to service account ownership.',
@@ -191,29 +172,33 @@ export const tracks = Object.freeze([
 ]);
 
 export const credentialsCopy = Object.freeze({
-  eyebrow: 'WHAT I AM BUILT ON',
+  index: '03',
+  eyebrow: 'Credentials',
   heading: 'Credentials',
-  lead: 'Where I am strongest today and where I am deliberately growing next. Four views: the degree behind it, the certifications, the tracks, and the skills underneath.',
+  lead: 'Verified certifications, academic foundation, four focused development tracks, and the core capabilities underneath them.',
   tabsLabel: 'Credentials views',
   tabs: Object.freeze({
-    education: 'EDUCATION',
-    certifications: 'CERTIFICATIONS',
-    tracks: 'TRACKS',
-    skills: 'SKILLS',
+    overview: 'Overview',
+    tracks: 'Tracks',
+    skills: 'Skills',
   }),
-  certificationsHeading: 'Certifications',
-  apexEyebrow: 'WHERE I AM HEADED',
+  overviewCertsEyebrow: 'Verified credentials',
+  overviewCertsHeading: 'Certifications',
+  overviewCertsCountSuffix: 'earned',
+  overviewEduEyebrow: 'Academic foundation',
+  overviewEduHeading: 'Education',
+  apexEyebrow: 'Where I am headed',
   apexStatement:
     'Improving how operations run, to the standard the industry is moving toward, and building it to stay running after handover',
-  tracksFallbackEyebrow: 'TRACKS · SELECT ONE',
-  fundamentalsEyebrow: 'FUNDAMENTALS I WORK WITH IN THIS TRACK',
-  trackCertEyebrow: 'TRACK ALIGNED CERTIFICATION',
+  tracksFallbackEyebrow: 'Tracks · select one',
+  fundamentalsEyebrow: 'Fundamentals I work with in this track',
+  trackCertEyebrow: 'Track aligned certification',
   noCertLabel: 'No certification yet',
-  certCountSuffix: 'CERT',
-  certCountSuffixPlural: 'CERTS',
+  certCountSuffix: 'cert',
+  certCountSuffixPlural: 'certs',
   enlargeHint: 'Enlarge',
   zoomLabel: 'Certificate, enlarged',
-  zoomEyebrow: 'CERTIFICATE',
+  zoomEyebrow: 'Certificate',
   zoomClose: 'Close',
   zoomCloseAria: 'Close the enlarged certificate',
   verifyLabel: 'Verify certificate',

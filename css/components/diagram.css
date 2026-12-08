@@ -1,10 +1,5 @@
-/* Process diagrams. Three of them share this file — the notation is identical
-   by design, so the styling has to be too.
-
-   The drawing has a minimum legible width and scrolls inside its own box
-   rather than forcing the page to scroll sideways. Scaling it to fit a 390px
-   phone instead would put the labels at about four pixels, which is not a
-   smaller diagram, it is a picture of one. */
+/* Process diagrams rendered on an elevated --surface-0 dot-grid blueprint
+   canvas with scroll-driven edge-fade masks on narrow viewports. */
 
 .diagram {
   margin-top: var(--space-6);
@@ -13,14 +8,14 @@
 }
 
 .diagram__head {
-  max-width: 74ch;
+  max-width: 64ch;
 }
 
 .diagram__caption {
   margin-top: var(--space-2);
   color: var(--muted);
   font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.62;
   text-wrap: pretty;
 }
 
@@ -29,15 +24,52 @@
   margin-top: var(--space-4);
 }
 
-.diagram__scroll {
-  overflow-x: auto;
-  padding: clamp(10px, 1.6vw, 18px);
+.diagram__viewport {
+  position: relative;
+  overflow: hidden;
   border: var(--line);
   border-radius: var(--radius-lg);
-  background: var(--surface);
+  background-color: var(--surface-0);
+  box-shadow: var(--shadow-sm);
+}
 
-  /* Tells a touch device this is a horizontal scroller and keeps a vertical
-     drag scrolling the page rather than fighting the box. */
+.diagram__viewport::before,
+.diagram__viewport::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 32px;
+  content: '';
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast);
+}
+
+.diagram__viewport::before {
+  left: 0;
+  background: linear-gradient(to right, var(--surface-0), transparent);
+}
+
+.diagram__viewport::after {
+  right: 0;
+  background: linear-gradient(to left, var(--surface-0), transparent);
+}
+
+.diagram__viewport--left::before {
+  opacity: 1;
+}
+
+.diagram__viewport--right::after {
+  opacity: 1;
+}
+
+.diagram__scroll {
+  overflow-x: auto;
+  padding: clamp(12px, 1.8vw, 22px);
+  background-color: var(--surface-0);
+  background-image: radial-gradient(rgba(var(--line-rgb), 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
   overscroll-behavior-x: contain;
   touch-action: pan-x pan-y;
 }
@@ -46,8 +78,6 @@
   margin-top: 10px;
 }
 
-/* Once the box is wide enough to hold the whole drawing there is nothing to
-   scroll, and an instruction to scroll is worse than no instruction. */
 @media (width >= 1000px) {
   .diagram__hint {
     display: none;
@@ -75,24 +105,21 @@
 .diagram__edge-labels {
   fill: var(--muted);
   font-size: 12.5px;
-
-  /* Painting the stroke first knocks a halo of background out from behind the
-     glyphs, so a label crossing a connector stays readable. */
   paint-order: stroke;
-  stroke: var(--surface);
+  stroke: var(--surface-0);
   stroke-linejoin: round;
   stroke-width: 4;
 }
 
 .diagram__shape {
-  fill: var(--bg);
+  fill: var(--surface-1);
   stroke: rgba(var(--line-rgb), 0.22);
   stroke-width: 1.4;
 }
 
 .diagram__shape--accent {
-  fill: rgba(var(--accent-rgb), 0.08);
-  stroke: rgba(var(--accent-rgb), 0.5);
+  fill: rgba(var(--accent-rgb), 0.1);
+  stroke: rgba(var(--accent-rgb), 0.55);
   stroke-width: 1.6;
 }
 

@@ -1,79 +1,10 @@
-/* Home.
+/* Home section: full-centered mobile hero (< 640px), crisp 2-column desktop
+   hero (>= 640px / >= 900px), frameless KPI row, and 12-tool Core Stack
+   marquee with balanced 6+6 desktop / centered mobile reduced-motion fallback. */
 
-   Three arrangements, not two, and the middle one is load-bearing.
-
-   Phone: one column, in DOM order — name and role, then the face, then what
-   he does and what to do about it.
-
-   From 440px: the portrait moves up beside the headline and the body runs the
-   full width underneath. Stacked, the portrait was a block a third of the
-   column wide with nothing next to it, which was both an empty gutter and
-   270-440px of height spent on very little. Beside the headline it fills that
-   gutter with the one element large enough to hold it, and the hero loses
-   enough height that its last row of chips clears the bottom tab bar instead
-   of meeting it.
-
-   From 900px: the portrait takes its own full-height column on the right and
-   intro and body stack on the left — the composition this page was designed
-   around, unchanged.
-
-   None of the three is the accidental by-product of another: each is declared,
-   and the DOM order is the phone's reading order that the other two re-place.
-
-   Portrait size is bounded by the source. portrait.webp is 400x400; filling a
-   4:5 frame keeps 320x400 of real pixels, so the sharpest CSS width is 320px
-   at 1x and 160px at 2x. */
 .home__hero {
   display: grid;
-  gap: clamp(24px, 3.5vw, 40px);
-}
-
-/* 440 rather than a rounder number: 430px is the widest mainstream phone, so
-   every real phone keeps the single-column reading order and this band starts
-   where a viewport is a narrow window or a foldable instead. */
-@media (width >= 440px) {
-  .home__hero {
-    grid-template:
-      'intro portrait' auto
-      'body  body' auto
-      / minmax(0, 1.35fr) minmax(0, 1fr);
-    column-gap: clamp(24px, 4vw, 72px);
-    align-items: start;
-  }
-
-  .home__intro {
-    grid-area: intro;
-  }
-
-  .home__body {
-    grid-area: body;
-  }
-
-  .home__portrait {
-    grid-area: portrait;
-  }
-}
-
-/* 900, deliberately not the shell's 920.
-
-   The two numbers answer different questions — 920 is where five mono nav
-   labels stop fitting beside the wordmark, 900 is where the hero has room for
-   two full-height columns — and making them agree costs 900-919px a worse
-   composition for no gain. What does have to agree is the tab bar and the
-   space reserved for it, and both are keyed to the phone shell's condition in
-   layout/page.css — which is no longer 920 alone. */
-@media (width >= 900px) {
-  .home__hero {
-    grid-template:
-      'intro portrait' auto
-      'body  portrait' 1fr
-      / minmax(0, 1.45fr) minmax(260px, 0.8fr);
-    column-gap: clamp(32px, 5vw, 72px);
-  }
-
-  .home__portrait {
-    align-self: center;
-  }
+  gap: var(--space-5);
 }
 
 .home__intro,
@@ -81,111 +12,167 @@
   min-width: 0;
 }
 
-.home__headline {
-  margin-top: var(--space-4);
-  color: var(--text);
-  font-family: var(--font-display);
-  font-size: clamp(31px, 5vw, 62px);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.04;
+.home__eyebrow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.home__role {
+  line-height: 1.45;
   text-wrap: balance;
 }
 
-/* Each word is its own box so the entrance can move them independently. */
+.home__location {
+  display: none;
+}
+
+.home__headline {
+  margin-top: var(--space-3);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.8vw, 58px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
 .home__word {
   display: inline-block;
   will-change: transform;
 }
 
 .home__summary {
-  max-width: 62ch;
+  max-width: 60ch;
   color: var(--muted);
   font-size: var(--text-lead);
   line-height: 1.65;
   text-wrap: pretty;
 }
 
-/* One action per row until all three fit on one.
-
-   Back to three actions, so back to the rule three had. Two columns existed for
-   the fourth: Download CV sat beside View CV naming the same file, no width
-   could hold four on a line, and left to wrap they broke three-then-one and put
-   the quietest action alone on a row looking like the loudest. The download
-   moved into the viewer's toolbar and took that whole problem with it.
-
-   Above the breakpoint the row is a flex wrap that never wraps, so each action
-   is its own width and the hierarchy reads as filled, then outlined, then
-   nothing. Below it every row is the same width instead, and the hierarchy is
-   carried by weight alone.
-
-   560, re-measured for these three. They are 150, 136 and 140 wide, so with two
-   12px gaps the row needs 449px, and the hero column is 489px at a 560px
-   viewport: room to spare, and 480 is not, at 417px. The other place worth
-   checking is 900, where the hero takes its second grid column and the actions
-   lose almost half their width in one step: 483px, still 34px clear. Measured
-   at sixteen widths from 320 to 1920, this is one row from 560 up and one
-   action per row below it, and never anything in between. */
 .home__actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-  margin-top: var(--space-6);
-}
-
-@media (width < 560px) {
-  .home__actions {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.home__tools {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
   margin-top: var(--space-5);
 }
 
-/* The portrait, lit from behind with the brand gradient so it sits in the page
-   rather than on it. */
-
-/* Stacked, the portrait is a share of the column rather than a fixed width.
-
-   At full width the face ate the whole first screen and pushed the summary and
-   the calls to action below the fold, which is the opposite of what a hero is
-   for — so it stays small, and centred rather than left-anchored: on a real
-   phone the left anchor read as a block with half the column empty beside it.
-   But a fixed 184px stayed 52% of a 320px
-   phone and became 34% of a 600px window, which is exactly when it stopped
-   reading as a byline photo and started reading as an image someone forgot to
-   size. A percentage is the same intent at every width.
-
-   Above 440px it is not stacked any more: it has its own grid track, fills it,
-   and stops at the 320px the source can actually supply. Sizing sits here
-   rather than in the placement block above so it lands after the base rule and
-   wins, the way the 640px rule it replaces did. */
 .home__portrait {
   position: relative;
   justify-self: center;
-  width: min(320px, 52%);
+  width: min(300px, 100%);
 }
 
-@media (width >= 440px) {
-  .home__portrait {
-    justify-self: center;
-    width: min(320px, 100%);
+.home__portrait::before {
+  position: absolute;
+  z-index: -1;
+  inset: -14% -10% -6%;
+  border-radius: 50%;
+  background: var(--brand-gradient);
+  content: '';
+  filter: blur(46px);
+  opacity: 0.24;
+  pointer-events: none;
+}
+
+.home__portrait .image-frame__img {
+  object-position: 50% 24%;
+}
+
+/* Frameless KPI row: clean borderless typographic stat columns. */
+.home__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-6);
+  margin-top: clamp(32px, 5vw, 56px);
+}
+
+.home__stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.home__stat-value {
+  color: var(--accent-ink);
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.8vw, 42px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.home__stat-label {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+}
+
+.home__stat-detail {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* 12-tool Core Stack marquee. */
+.home__tools-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: clamp(32px, 5vw, 52px);
+}
+
+.home__tools-viewport {
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  touch-action: pan-y;
+}
+
+.home__tools-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 42s linear infinite;
+  will-change: transform;
+}
+
+.home__tools-viewport:hover .home__tools-track,
+.home__tools-viewport:active .home__tools-track,
+.home__tools-viewport:focus-within .home__tools-track {
+  animation-play-state: paused;
+}
+
+.home__tools-group {
+  display: flex;
+  flex: none;
+  gap: var(--space-2);
+  padding-right: var(--space-2);
+}
+
+/* Full-centered mobile hero (< 640px). */
+@media (width < 640px) {
+  .home__hero {
+    justify-items: center;
+    gap: var(--space-4);
+    text-align: center;
   }
-}
 
-/* Phones, below the 440 band: the portrait leads the column as a small circle
-   inside the brand ring, and the intro centres under it. 132px is the cap that
-   keeps the 400x400 source from being upscaled up to DPR 3. */
-@media (width < 440px) {
   .home__portrait {
     order: -1;
-    justify-self: center;
-    width: min(132px, 40vw);
+    width: 86px;
+  }
+
+  .home__portrait::before {
+    inset: -24%;
+    filter: blur(28px);
+    opacity: 0.3;
   }
 
   .home__portrait .image-frame {
@@ -204,109 +191,133 @@
   }
 
   .home__portrait .image-frame__img {
-    display: block;
     border-radius: 50%;
+    object-position: 50% 24%;
   }
 
-  .home__portrait .image-frame__wash {
+  .home__portrait .image-frame__wash,
+  .home__portrait .image-frame__caption {
     display: none;
   }
 
-  .home__portrait .image-frame__caption {
-    padding: var(--space-2) 0 0;
-    border-top: 0;
+  .home__eyebrow {
+    align-items: center;
   }
 
-  .home__intro {
+  .home__location {
+    display: block;
+  }
+
+  .home__headline {
+    margin-top: var(--space-3);
+    font-size: clamp(30px, 8.2vw, 38px);
+  }
+
+  .home__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .home__summary {
+    max-width: 36ch;
+    font-size: 15.5px;
     text-align: center;
   }
 
-  .home__intro .typewriter {
-    justify-content: center;
+  .home__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 380px;
+    margin-top: var(--space-5);
+  }
+
+  .home__actions .button {
+    padding-inline: var(--space-3);
+  }
+
+  .home__stats {
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+    text-align: center;
+  }
+
+  .home__stat {
+    align-items: center;
+  }
+
+  .home__stat-value {
+    font-size: clamp(26px, 7.5vw, 32px);
+  }
+
+  .home__stat-detail {
+    font-size: 12px;
+  }
+
+  .home__tools-section {
+    align-items: center;
+    margin-top: var(--space-6);
+  }
+
+  .home__tools-eyebrow {
+    text-align: center;
   }
 }
 
-.home__portrait::before {
-  position: absolute;
-  z-index: -1;
-  inset: -14% -10% -6%;
-  border-radius: 50%;
-  background: var(--brand-gradient);
-  content: '';
-  filter: blur(46px);
-  opacity: 0.28;
-  pointer-events: none;
+@media (width < 360px) {
+  .home__actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
-/* Evidence strip */
+/* Two-column intermediate band (640px-899px). */
+@media (width >= 640px) {
+  .home__hero {
+    grid-template:
+      'intro portrait' auto
+      'body  body' auto
+      / minmax(0, 1.35fr) minmax(220px, 0.85fr);
+    column-gap: clamp(24px, 4vw, 60px);
+    align-items: start;
+  }
 
-.home__stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
-  gap: 1px;
-  margin-top: clamp(40px, 6vw, 72px);
-  padding-top: var(--space-6);
-  border-top: var(--line);
+  .home__intro {
+    grid-area: intro;
+  }
+
+  .home__body {
+    grid-area: body;
+  }
+
+  .home__portrait {
+    grid-area: portrait;
+    justify-self: end;
+    width: min(296px, 100%);
+  }
 }
 
-.home__stat {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: var(--space-3) var(--space-4) var(--space-3) 0;
+/* Desktop two-column split (>= 900px). */
+@media (width >= 900px) {
+  .home__hero {
+    grid-template:
+      'intro portrait' auto
+      'body  portrait' 1fr
+      / minmax(0, 1.45fr) minmax(260px, 0.78fr);
+    column-gap: clamp(32px, 5vw, 68px);
+  }
+
+  .home__portrait {
+    align-self: center;
+    width: min(312px, 100%);
+  }
 }
 
-.home__stat-value {
-  color: var(--accent-ink);
-  font-family: var(--font-display);
-  font-size: clamp(30px, 4vw, 42px);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
-
-.home__stat-label {
-  color: var(--text);
-  font-family: var(--font-mono);
-  font-size: var(--text-eyebrow);
-  letter-spacing: var(--tracking-mono);
-}
-
-.home__stat-detail {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.45;
-  text-wrap: pretty;
-}
-
-/* The portrait on a phone held sideways.
-
-   Left alone, the 4:5 frame is sized by its grid track and the track is sized
-   by the column: at 852x393 that made the figure 312x428 — the face alone
-   taller than the whole screen, with the headline above it and the summary
-   below both off-view. The frame has to be sized by the axis that is actually
-   scarce, which in landscape is height.
-
-   One number, two consumers. --portrait-w is the width that makes the whole
-   figure — 1px border, 4:5 media, caption, 1px border — come to 55% of the
-   screen, and both the element and the track it sits in are cut from it, so
-   the portrait fills its column instead of floating centred in one nearly
-   twice its width.
-
-   58px is the caption plus the two borders, and it is two lines rather than
-   one on purpose: 'CEBU CITY, PHILIPPINES' needs a 204px-wide figure to stay
-   on one line and no screen this rule fires on is tall enough to buy that, so
-   the second line is budgeted rather than discovered.
-
-   Gated on pointer as well as height, matching the phone shell in
-   layout/page.css. A short desktop window is a short desktop window: it has a
-   mouse, it has no tab bar, and measurement says the hero is exactly the same
-   height there with this rule or without it, because the portrait spans two
-   rows whose heights are set by the intro and the body. It only pays where
-   the portrait is what is squeezing the screen. */
+/* Landscape phone height guard. */
 @media ((height < 470px) and (pointer: coarse)) {
   .home__hero {
-    --portrait-w: min(320px, calc((55svh - 58px) / 1.25 + 2px));
+    --portrait-w: min(280px, calc((55svh - 58px) / 1.25 + 2px));
   }
 
   .home__portrait {
@@ -314,11 +325,56 @@
   }
 }
 
-/* The track follows the element. grid-template-columns overrides only the
-   columns of the grid-template shorthand above, so both bands keep the areas
-   and rows they declare. */
-@media (width >= 440px) and ((height < 470px) and (pointer: coarse)) {
+@media (width >= 640px) and ((height < 470px) and (pointer: coarse)) {
   .home__hero {
     grid-template-columns: minmax(0, 1fr) var(--portrait-w);
+  }
+}
+
+/* Reduced-motion static Core Stack: snug content-hugging pills, never stretched. */
+@media (prefers-reduced-motion: reduce) {
+  .home__tools-viewport {
+    overflow: visible;
+    mask-image: none;
+  }
+
+  .home__tools-track {
+    width: 100%;
+    animation: none;
+    transform: none;
+  }
+
+  .home__tools-group {
+    flex-wrap: wrap;
+    width: 100%;
+    padding-right: 0;
+  }
+
+  @media (width < 640px) {
+    .home__tools-group {
+      justify-content: center;
+    }
+  }
+
+  @media (width >= 640px) and (width < 900px) {
+    .home__tools-group {
+      justify-content: flex-start;
+    }
+  }
+
+  @media (width >= 900px) {
+    .home__tools-group {
+      display: grid;
+      grid-template-columns: repeat(6, max-content);
+      justify-content: start;
+      justify-items: start;
+      gap: var(--space-2);
+    }
+  }
+
+  /* Declared after width rules so the duplicate marquee group stays hidden at
+     every breakpoint under reduced motion. */
+  .home__tools-group--clone {
+    display: none;
   }
 }

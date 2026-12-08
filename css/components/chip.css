@@ -1,53 +1,54 @@
-/* Mono tag chip, plus the logo variant that carries a product mark. */
+/* Mono tag chip and logo-mark variant. */
 
 .chip {
   display: inline-flex;
   gap: var(--space-2);
   align-items: center;
-  padding: var(--space-1) var(--space-3);
-  border: var(--line-soft);
-  border-radius: var(--radius-xs);
+  padding: 5px var(--space-3);
+  border: var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface-1);
   color: var(--text);
   font-family: var(--font-mono);
   font-size: 11.5px;
+  line-height: 1.3;
+  white-space: nowrap;
 }
 
 .chip--logo {
-  padding: 4px 10px 4px 5px;
+  padding: 4px 11px 4px 5px;
 }
 
 .chip--role {
-  background: var(--raised);
+  background: var(--surface-2);
   font-size: var(--text-meta);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
 }
 
 .chip__logo {
   flex: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 2px;
-
-  /* The marks are full-colour product logos drawn for a white ground, so they
-     keep one in both themes rather than washing out on the dark surface. */
+  width: 20px;
+  height: 20px;
+  padding: 2px;
+  border-radius: var(--radius-xs);
   background: var(--surface-logo);
   box-shadow: 0 0 0 1px rgba(var(--line-rgb), 0.1);
   object-fit: contain;
-  padding: 3px;
 }
 
 .chip--md {
-  padding: 5px 13px 5px 6px;
+  padding: 6px 13px 6px 6px;
+  border-radius: var(--radius-md);
   font-size: 12px;
 }
 
 .chip--md .chip__logo {
-  width: 26px;
-  height: 26px;
+  width: 22px;
+  height: 22px;
+  padding: 2px;
   border-radius: var(--radius-xs);
 }
 
-/* A wrapping row of chips. */
 .chip-row {
   display: flex;
   flex-wrap: wrap;

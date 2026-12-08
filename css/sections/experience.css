@@ -1,23 +1,34 @@
-/* Experience section: the role, the system tab strip, and the open system. */
+/* Experience section: role card, collapsible NDA lock pill, 2-column Overview
+   with recessed quick-jump card, and system detail panels. */
 
 .experience__role {
   margin-top: var(--space-6);
-  padding: clamp(20px, 3vw, 32px);
+  padding: clamp(20px, 3vw, 34px);
   border: var(--line);
   border-radius: var(--radius-xl);
-  background: var(--surface);
+  background: var(--surface-1);
   box-shadow: var(--shadow-sm);
 }
 
-.experience__role-title {
+.experience__role-head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
   margin-top: var(--space-4);
+}
+
+.experience__role-meta {
+  min-width: 0;
+}
+
+.experience__role-title {
   color: var(--text);
   font-family: var(--font-display);
-  font-size: clamp(21px, 2.6vw, 28px);
+  font-size: clamp(22px, 2.6vw, 28px);
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   line-height: var(--leading-tight);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .experience__role-org {
@@ -28,21 +39,116 @@
   letter-spacing: 0.08em;
 }
 
-/* The NDA note. Bordered on one edge rather than boxed: it is context for the
-   summary above it, not a warning. */
+/* Sleek NDA lock-icon disclosure pill. */
+.experience__nda {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.nda-pill {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  letter-spacing: 0.06em;
+  text-align: left;
+  transition:
+    border-color var(--duration-fast),
+    background var(--duration-fast),
+    color var(--duration-fast);
+}
+
+.nda-pill:hover,
+.nda-pill:focus-visible {
+  border-color: rgba(var(--accent-rgb), 0.45);
+  background: rgba(var(--accent-rgb), 0.08);
+  color: var(--text);
+}
+
+.nda-pill .icon {
+  width: 14px;
+  height: 14px;
+  color: var(--accent-ink);
+}
+
+.nda-pill__chevron {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 2px;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.nda-pill[aria-expanded='true'] .nda-pill__chevron {
+  transform: rotate(180deg);
+}
+
 .experience__disclosure {
-  margin-top: var(--space-5);
-  padding-left: var(--space-4);
-  border-left: 2px solid rgba(var(--accent-rgb), 0.4);
+  max-width: 64ch;
+  padding: var(--space-3) var(--space-4);
+  border-left: 2px solid rgba(var(--accent-rgb), 0.48);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--surface-2);
 }
 
 .experience__disclosure-body {
-  margin-top: 8px;
-  max-width: 74ch;
+  margin-top: 6px;
   color: var(--muted);
   font-size: var(--text-small);
   line-height: 1.6;
   text-wrap: pretty;
+}
+
+/* Segmented system strip. */
+.experience__tokens {
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: var(--line-soft);
+}
+
+.experience__tokens-label {
+  margin-bottom: var(--space-3);
+}
+
+.experience__panel {
+  margin-top: var(--space-6);
+}
+
+.experience__panel:focus {
+  outline: none;
+}
+
+.experience__panel:focus-visible {
+  border-radius: var(--radius-md);
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 6px;
+}
+
+/* 2-column Desktop Overview + Recessed Systems Quick-Jump Card. */
+.experience-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (width >= 900px) {
+  .experience-overview {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+    gap: clamp(28px, 4vw, 44px);
+  }
+}
+
+.experience-overview__narrative {
+  min-width: 0;
 }
 
 .experience__role-tags {
@@ -52,56 +158,123 @@
 }
 
 .experience__role-tags .chip-row {
-  margin-top: 10px;
+  margin-top: var(--space-3);
 }
 
-/* The token row, inside the role card under the title and organisation. */
-
-.experience__tokens {
-  margin-top: var(--space-5);
+.experience-overview__systems {
+  min-width: 0;
+  padding: var(--space-4);
+  border: var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
 }
 
-.experience__tokens-label {
+.experience-overview__systems > .eyebrow {
   margin-bottom: var(--space-3);
 }
 
-.system__number {
+.experience-overview__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.experience-overview__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: start;
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-3);
+  border: var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+  color: var(--text);
+  text-align: left;
+  transition:
+    border-color var(--duration-fast),
+    background var(--duration-fast),
+    transform var(--duration-fast) var(--ease-out);
+}
+
+.experience-overview__item:hover,
+.experience-overview__item:focus-visible {
+  border-color: rgba(var(--accent-rgb), 0.5);
+  background: var(--surface-2);
+  transform: translateY(-1px);
+}
+
+.experience-overview__index {
+  padding-top: 2px;
   color: var(--accent-ink);
   font-family: var(--font-mono);
   font-size: var(--text-eyebrow);
-  letter-spacing: 0.16em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
 }
 
-.system__of {
+.experience-overview__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.experience-overview__name {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.experience-overview__impact {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.experience-overview__arrow {
+  padding-top: 2px;
+  color: var(--muted);
+  font-size: 14px;
+  transition: color var(--duration-fast);
+}
+
+.experience-overview__item:hover .experience-overview__arrow,
+.experience-overview__item:focus-visible .experience-overview__arrow {
+  color: var(--accent-ink);
+}
+
+.experience-overview__meta {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: var(--line-soft);
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: var(--text-eyebrow);
-  letter-spacing: 0.16em;
+  letter-spacing: 0.08em;
 }
 
-/* The open system */
-
-.experience__panel {
-  margin-top: var(--space-5);
-}
-
-/* A tab panel needs to be focusable so a keyboard user can reach the content
-   after tabbing off the tab strip, but it is not a control and must not draw
-   a focus ring when the pointer put focus there. */
-.experience__panel:focus {
-  outline: none;
-}
-
-.experience__panel:focus-visible {
-  outline: 2px solid var(--accent-ink);
-  outline-offset: 6px;
-}
-
+/* Open system detail panel. */
 .system-detail__identity {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: var(--space-3);
   align-items: center;
+}
+
+.system__index {
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.14em;
 }
 
 .system-detail__title {
@@ -112,11 +285,20 @@
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+
+.system-detail__headline {
+  max-width: 64ch;
+  margin-top: var(--space-2);
+  color: var(--text);
+  font-size: 15.5px;
+  line-height: 1.55;
   text-wrap: pretty;
 }
 
 .system-detail__role {
-  margin-top: 8px;
+  margin-top: 6px;
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 11.5px;
@@ -131,7 +313,8 @@
 }
 
 .system-detail__column .eyebrow,
-.system-detail__notes .eyebrow {
+.system-detail__notes .eyebrow,
+.system-detail__status .eyebrow {
   margin-bottom: var(--space-3);
 }
 
@@ -144,14 +327,7 @@
   margin-top: var(--space-3);
 }
 
-.system-detail__notes {
-  margin-top: var(--space-6);
-  padding-top: var(--space-5);
-  border-top: var(--line-soft);
-}
-
-/* Identical to .system-detail__notes above: the two are the same kind of
-   labelled block and should not look like two different things. */
+.system-detail__notes,
 .system-detail__status {
   margin-top: var(--space-6);
   padding-top: var(--space-5);

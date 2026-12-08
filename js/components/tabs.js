@@ -1,8 +1,5 @@
-/* Tabs: one tab bar, used by the credentials views, the project surfaces, and
-   the Experience tokens. Follows the tab pattern properly — arrow keys move
-   between tabs and only the selected tab is in the tab order. The
-   data-tabgroup marker tells the global keyboard handler to leave left and
-   right arrows alone in here. */
+/* Tabs: shared accessible tablist for Credentials views, Experience systems,
+   and TranspiraFund surfaces. Supports bar, segmented, and equal variants. */
 
 import { el, on } from '../core/dom.js';
 
@@ -15,17 +12,15 @@ const NEXT_KEYS = ['ArrowRight', 'ArrowDown'];
  * @param {string} props.selectedId
  * @param {(id: string) => void} props.onSelect
  * @param {string} props.label Accessible name for the tab list.
- * @param {string} props.panelId Id of the element the tabs control.
- * @param {'bar'|'segmented'} [props.variant] `segmented` is one
- *   scrolling row with a filled selected token; see css/components/tabs.css.
- * @returns {{ element: HTMLElement, select: (id: string) => void, destroy: () => void }}
+ * @param {string} props.panelId Id of the controlled tabpanel.
+ * @param {'bar'|'segmented'|'equal'} [props.variant]
+ * @returns {{ element: HTMLElement, select: (id: string) => void, focusTab: (id: string) => void, destroy: () => void }}
  */
 export function createTabs({ items, selectedId, onSelect, label, panelId, variant = 'bar' }) {
   let currentId = selectedId;
 
   const buttons = items.map((item) =>
     el('button', {
-      // `target` is the 44px accessibility floor from css/utilities/a11y.css.
       class: 'tabs__tab target',
       text: item.label,
       attrs: {
@@ -65,6 +60,11 @@ export function createTabs({ items, selectedId, onSelect, label, panelId, varian
     onSelect(id);
   }
 
+  function focusTab(id) {
+    const target = buttons.find((button) => button.dataset.tab === id);
+    if (target) target.focus();
+  }
+
   function focusByOffset(offset) {
     const index = items.findIndex((item) => item.id === currentId);
     const next = (index + offset + items.length) % items.length;
@@ -84,5 +84,5 @@ export function createTabs({ items, selectedId, onSelect, label, panelId, varian
 
   render();
 
-  return { element: list, select, destroy: stopKeys };
+  return { element: list, select, focusTab, destroy: stopKeys };
 }

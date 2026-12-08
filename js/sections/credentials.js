@@ -1,8 +1,8 @@
-/* Credentials. A tab bar over four views: the degree, the certification
-   ledger, the tracks with their connector tree, and the skills beneath them.
-   Each view is built by its own module; this one only switches between them. */
+/* Credentials section: numbered head and 3-tab equal segmented bar
+   (Overview [Certifications + Education], Tracks, Skills). */
 
 import { el, replaceChildren } from '../core/dom.js';
+import { createSectionEyebrow } from '../components/sectionEyebrow.js';
 import { createSectionHead } from '../components/sectionHead.js';
 import { createTabs } from '../components/tabs.js';
 import { refreshTriggers, revealOnScroll } from '../core/animate.js';
@@ -14,6 +14,34 @@ import { createTrackTree } from './credentialsTree.js';
 
 const PANEL_ID = 'credentials-panel';
 
+function createOverviewView() {
+  const certsBlock = el('div', { class: 'credentials__block' }, [
+    el('div', { class: 'credentials__block-head' }, [
+      el('div', { class: 'credentials__block-title' }, [
+        createSectionEyebrow({ text: credentialsCopy.overviewCertsEyebrow, tone: 'accent' }),
+        el('h3', { class: 'credentials__subheading', text: credentialsCopy.overviewCertsHeading }),
+      ]),
+      el('span', {
+        class: 'credentials__count',
+        text: `${certifications.length} ${credentialsCopy.overviewCertsCountSuffix}`,
+      }),
+    ]),
+    createCertificationsView(),
+  ]);
+
+  const eduBlock = el('div', { class: 'credentials__block credentials__block--divided' }, [
+    el('div', { class: 'credentials__block-head' }, [
+      el('div', { class: 'credentials__block-title' }, [
+        createSectionEyebrow({ text: credentialsCopy.overviewEduEyebrow, tone: 'accent' }),
+        el('h3', { class: 'credentials__subheading', text: credentialsCopy.overviewEduHeading }),
+      ]),
+    ]),
+    createEducationView(),
+  ]);
+
+  return el('div', { class: 'credentials__overview' }, [certsBlock, eduBlock]);
+}
+
 /**
  * @returns {{ element: HTMLElement, armReveal: () => void, destroy: () => void }}
  */
@@ -23,13 +51,10 @@ export function createCredentialsSection() {
     attrs: { id: PANEL_ID, role: 'tabpanel', tabindex: '0' },
   });
 
-  // The tree holds the selected track, so it is built once and kept rather
-  // than rebuilt every time its tab is chosen.
   const tree = createTrackTree({ tracks });
 
   const views = {
-    education: createEducationView,
-    certifications: createCertificationsView,
+    overview: createOverviewView,
     tracks: () => tree.element,
     skills: createSkillsView,
   };
@@ -37,30 +62,26 @@ export function createCredentialsSection() {
   function show(id) {
     replaceChildren(panel, views[id]());
     panel.setAttribute('aria-labelledby', `tab-${PANEL_ID}-${id}`);
-    // The panel's height just changed, so every trigger below it is measuring
-    // against a page that no longer exists.
     refreshTriggers();
   }
 
   const tabs = createTabs({
     items: [
-      { id: 'education', label: credentialsCopy.tabs.education },
-      {
-        id: 'certifications',
-        label: `${credentialsCopy.tabs.certifications} · ${certifications.length}`,
-      },
-      { id: 'tracks', label: `${credentialsCopy.tabs.tracks} · ${tracks.length}` },
+      { id: 'overview', label: credentialsCopy.tabs.overview },
+      { id: 'tracks', label: credentialsCopy.tabs.tracks },
       { id: 'skills', label: credentialsCopy.tabs.skills },
     ],
-    selectedId: 'education',
+    selectedId: 'overview',
     onSelect: show,
     label: credentialsCopy.tabsLabel,
     panelId: PANEL_ID,
+    variant: 'equal',
   });
 
-  show('education');
+  show('overview');
 
   const head = createSectionHead({
+    index: credentialsCopy.index,
     eyebrow: credentialsCopy.eyebrow,
     heading: credentialsCopy.heading,
     lead: credentialsCopy.lead,
@@ -68,9 +89,7 @@ export function createCredentialsSection() {
   });
 
   const tabsHolder = el('div', { class: 'credentials__tabs' }, tabs.element);
-
   const element = el('div', { class: 'well credentials' }, [head, tabsHolder, panel]);
-
   let reveals = [];
 
   return {
@@ -79,7 +98,7 @@ export function createCredentialsSection() {
     armReveal() {
       reveals = [
         revealOnScroll(Array.from(head.children), { trigger: head }),
-        revealOnScroll([tabsHolder, panel], { trigger: tabsHolder, y: 24, stagger: 0.1 }),
+        revealOnScroll([tabsHolder, panel], { trigger: tabsHolder, y: 24, stagger: 0.08 }),
       ];
     },
 

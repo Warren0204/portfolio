@@ -11,7 +11,7 @@
   font-size: clamp(20px, 2.4vw, 26px);
   font-weight: 600;
   letter-spacing: -0.02em;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 .contact-form__lead {
@@ -50,9 +50,9 @@
   /* 44px is the comfortable touch target; the padding and the 16px type get
      there without a fixed height that would break when the text wraps. */
   padding: 13px var(--space-4);
-  border: 1px solid rgba(var(--line-rgb), 0.2);
+  border: 1px solid rgba(var(--line-rgb), 0.18);
   border-radius: var(--radius-lg);
-  background: var(--surface);
+  background: var(--surface-0);
   color: var(--text);
   font-family: var(--font-body);
 

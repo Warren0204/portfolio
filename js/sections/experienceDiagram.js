@@ -1,36 +1,17 @@
-/* The process diagram block: a caption, the drawing, and the scroll-scrubbed
-   reveal that plays the flow in execution order.
+/* Process diagram container: dot-grid blueprint viewport with scroll-driven
+   edge-fade masks, centered mobile spine on narrow screens, and rAF-deferred
+   GSAP scrubTimeline drawing connectors and arrowheads in execution order. */
 
-   The diagram is visible from the moment the section is, rather than sitting
-   behind a "view diagram" button as it used to. Hiding the one artefact that
-   proves the system was designed rather than assembled put the strongest
-   evidence on this page one click further away than the weakest.
-
-   Scrubbing rather than playing is the point: a static picture of a pipeline
-   cannot show which step waits on which. Tying the draw to scroll position
-   lets the reader move through the flow at their own pace, and back up. */
-
-import { el } from '../core/dom.js';
+import { el, on } from '../core/dom.js';
 import { createSectionEyebrow } from '../components/sectionEyebrow.js';
 import { scrubTimeline } from '../core/animate.js';
 import { experienceCopy } from '../data/experience.js';
 import { createDiagramSvg } from './experienceDiagramSvg.js';
 
-/**
- * Draw the flow on as the reader scrolls through it: connectors extend from
- * their source, arrowheads land when their connector arrives, and each box
- * settles in as the step that produced it completes.
- *
- * @param {HTMLElement} figure The element whose scroll position drives it.
- * @param {ReturnType<typeof createDiagramSvg>} parts
- * @returns {{ destroy: () => void }}
- */
 function animateDiagram(figure, parts) {
   const { connectors, arrows, nodes, labels } = parts;
 
   return scrubTimeline(figure, (timeline) => {
-    // Nodes first and slightly ahead of the connectors, so a line always has
-    // somewhere to arrive rather than reaching into blank space.
     timeline.from(
       nodes,
       {
@@ -45,8 +26,6 @@ function animateDiagram(figure, parts) {
     );
 
     connectors.forEach((connector, index) => {
-      // Measured here rather than at build time: getTotalLength needs the
-      // element to be laid out, and this runs a frame after mounting.
       const length = connector.getTotalLength();
       const at = 0.18 + index * 0.22;
 
@@ -57,8 +36,6 @@ function animateDiagram(figure, parts) {
         at
       );
 
-      // The arrowhead is a separate path precisely so it can wait for its
-      // connector; it appears as the line reaches its endpoint.
       timeline.from(arrows[index], { opacity: 0, duration: 0.12 }, at + 0.4);
     });
 
@@ -67,15 +44,13 @@ function animateDiagram(figure, parts) {
 }
 
 /**
- * @param {object} spec One entry from `diagrams` in js/data/experience.js.
+ * @param {object} spec
  * @param {string} caption
  * @returns {{ element: HTMLElement, destroy: () => void }}
  */
 export function createDiagram(spec, caption) {
   const parts = createDiagramSvg(spec);
 
-  // Focusable, so a keyboard can scroll the drawing sideways; the label says
-  // what the box is, since a bare scrollable region announces nothing.
   const scroller = el(
     'div',
     {
@@ -85,8 +60,10 @@ export function createDiagram(spec, caption) {
     parts.element
   );
 
+  const viewport = el('div', { class: 'diagram__viewport' }, scroller);
+
   const figure = el('figure', { class: 'diagram__figure' }, [
-    scroller,
+    viewport,
     el('figcaption', { class: 'diagram__hint eyebrow eyebrow--muted', text: spec.scrollHint }),
   ]);
 
@@ -98,11 +75,37 @@ export function createDiagram(spec, caption) {
     figure,
   ]);
 
-  /* getTotalLength() on a detached element is unreliable, and this block is
-     built before its section is mounted. One frame is enough: by the time it
-     runs, main.js has put the page together. */
+  function syncFades() {
+    const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+    viewport.classList.toggle('diagram__viewport--left', maxScroll > 2 && scroller.scrollLeft > 4);
+    viewport.classList.toggle(
+      'diagram__viewport--right',
+      maxScroll > 2 && scroller.scrollLeft < maxScroll - 4
+    );
+  }
+
+  function centerMobileSpine() {
+    const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+    if (maxScroll > 2) {
+      scroller.scrollLeft = Math.round(maxScroll / 2);
+    }
+    syncFades();
+  }
+
+  const stopScroll = on(scroller, 'scroll', syncFades, { passive: true });
+  let resizeObserver = null;
+  let stopResize = null;
+
+  if (typeof window.ResizeObserver === 'function') {
+    resizeObserver = new window.ResizeObserver(syncFades);
+    resizeObserver.observe(scroller);
+  } else {
+    stopResize = on(window, 'resize', syncFades, { passive: true });
+  }
+
   let animation = { destroy() {} };
   const armed = window.requestAnimationFrame(() => {
+    centerMobileSpine();
     animation = animateDiagram(figure, parts);
   });
 
@@ -110,6 +113,9 @@ export function createDiagram(spec, caption) {
     element,
     destroy() {
       window.cancelAnimationFrame(armed);
+      stopScroll();
+      if (resizeObserver) resizeObserver.disconnect();
+      if (stopResize) stopResize();
       animation.destroy();
     },
   };

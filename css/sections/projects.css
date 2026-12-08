@@ -1,237 +1,264 @@
-/* Projects section: the case study, open. */
+/* Projects section: TranspiraFund flagship spotlight card, interactive
+   4-Surface Architecture Snapshot, <dialog> case study internals, and 2-column
+   Bento grid with aligned desktop footers. */
 
 .projects__list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-7);
-  margin-top: var(--space-7);
+  gap: var(--space-6);
+  margin-top: var(--space-6);
 }
 
-.project__title {
-  margin-top: var(--space-4);
-  color: var(--text);
-  font-family: var(--font-display);
-  font-size: clamp(26px, 3.6vw, 38px);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: var(--leading-tight);
-}
-
-.project__summary {
-  margin-top: var(--space-4);
-  color: var(--muted);
-  font-size: var(--text-lead);
-  line-height: 1.6;
-  text-wrap: pretty;
-}
-
-.project__roles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px var(--space-3);
-  align-items: center;
-  margin-top: var(--space-5);
-}
-
-.project__roles .chip-row {
-  gap: var(--space-2);
-}
-
-.project__team {
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-eyebrow);
-  letter-spacing: 0.14em;
-}
-
-/* The line under the team count. Prose, not the label recipe directly above it:
-   that recipe is 11px and tracked out because it carries three words, and this
-   is a sentence. Family, size and tone are the summary's, so the two read as
-   the same voice.
-
-   The 100% basis gives it a row of its own inside a roles row that otherwise
-   wraps chips, and the row gap there supplies the space above it. */
-.project__team-note {
-  flex: 1 0 100%;
-  color: var(--muted);
-  font-size: var(--text-lead);
-  text-wrap: pretty;
-}
-
-/* The 74ch measure belongs to the prose, not to the block.
-
-   It used to sit on .project__header, which also holds the identity line, so the
-   case study's identity line stopped at the reading measure while the compact
-   card's ran to the card edge: one component, two widths, and the gap widened
-   with the viewport. Naming the text children leaves the measure exactly where
-   it was for everything a reader reads, and lets the identity line span the
-   card on both.
-
-   Below the three rules it narrows, not above them: these selectors outrank
-   the bare classes, and stylelint's no-descending-specificity reads a stronger
-   selector placed first as a mistake waiting to happen. */
-.project__header .project__title,
-.project__header .project__summary,
-.project__header .project__roles {
-  max-width: 74ch;
-}
-
-/* Problem beside solution. The claim of a case study is that the second one
-   answers the first, so they are set as a pair and never stack on desktop. */
-.project__narrative {
+.projects__bento {
   display: grid;
-  gap: clamp(24px, 3.5vw, 48px);
-  margin-top: var(--space-7);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
 }
 
-@media (width >= 900px) {
-  .project__narrative {
+@media (width >= 768px) {
+  .projects__bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.project__narrative-column .eyebrow {
-  margin-bottom: var(--space-3);
+.project {
+  min-width: 0;
 }
 
-/* Surfaces */
-
-.project__surfaces {
-  margin-top: var(--space-7);
-  padding: clamp(20px, 3vw, 32px);
-  border: var(--line);
-  border-radius: var(--radius-xl);
-  background: var(--surface);
+.project__title {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3.2vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  text-wrap: balance;
 }
 
-.project__surfaces > .eyebrow {
-  margin-bottom: var(--space-3);
+.project__title--compact {
+  margin-top: var(--space-4);
+  font-size: clamp(21px, 2.3vw, 25px);
 }
 
-.project__surface {
-  margin-top: var(--space-5);
+.project__summary {
+  margin-top: var(--space-3);
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.64;
+  text-wrap: pretty;
 }
 
-.project__surface:focus {
-  outline: none;
+.project__context {
+  margin-top: var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-small);
+  text-wrap: pretty;
 }
 
-.project__surface:focus-visible {
-  outline: 2px solid var(--accent-ink);
-  outline-offset: 6px;
+/* TranspiraFund Flagship Spotlight */
+
+.card--spotlight {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(22px, 3.2vw, 36px);
+  border-color: rgba(var(--accent-rgb), 0.22);
+  background-color: var(--surface-1);
+  background-image: var(--spotlight-flagship);
+  box-shadow: var(--shadow-sm);
 }
 
-.project__surface-caption {
-  color: var(--accent-ink);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  letter-spacing: 0.08em;
+.project-spotlight__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
 }
 
-.project__surface-list {
+@media (width >= 900px) {
+  .project-spotlight__grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(28px, 4vw, 44px);
+    align-items: center;
+  }
+}
+
+.project-spotlight__intro {
+  min-width: 0;
+}
+
+.project-spotlight__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
   margin-top: var(--space-4);
 }
 
-/* Stack */
-
-.project__stack {
-  margin-top: var(--space-7);
+.project-spotlight__summary {
+  max-width: 60ch;
+  margin-top: var(--space-4);
+  color: var(--muted);
+  font-size: var(--text-lead);
+  line-height: 1.65;
+  text-wrap: pretty;
 }
 
-.project__stack > .eyebrow {
+/* Recessed 4-Surface Architecture Snapshot */
+
+.project-spotlight__arch {
+  min-width: 0;
+  padding: var(--space-4);
+  border: var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+}
+
+.project-spotlight__arch > .eyebrow {
   margin-bottom: var(--space-3);
 }
 
-.project__stack-groups {
+.project-spotlight__tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
-  gap: var(--space-5);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
 }
 
-.project__stack-group .chip-row {
-  margin-top: 10px;
+.project-spotlight__tile {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--space-3);
+  border: var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+  color: var(--text);
+  text-align: left;
+  transition:
+    border-color var(--duration-fast),
+    background var(--duration-fast),
+    transform var(--duration-fast) var(--ease-out);
 }
 
-/* Status */
+.project-spotlight__tile:hover,
+.project-spotlight__tile:focus-visible {
+  border-color: rgba(var(--accent-rgb), 0.5);
+  background: var(--surface-2);
+  transform: translateY(-1px);
+}
 
-.project__status {
+.project-spotlight__tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: var(--space-1);
+}
+
+.project-spotlight__tile-mark {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  padding: 2px;
+  border-radius: var(--radius-xs);
+  background: var(--surface-logo);
+  box-shadow: 0 0 0 1px rgba(var(--line-rgb), 0.1);
+  object-fit: contain;
+}
+
+.project-spotlight__tile-arrow {
+  color: var(--muted);
+  font-size: 13px;
+  transition: color var(--duration-fast);
+}
+
+.project-spotlight__tile:hover .project-spotlight__tile-arrow,
+.project-spotlight__tile:focus-visible .project-spotlight__tile-arrow {
+  color: var(--accent-ink);
+}
+
+.project-spotlight__tile-title {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.project-spotlight__tile-stack {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+@media (width < 360px) {
+  .project-spotlight__arch {
+    padding: var(--space-3);
+  }
+
+  .project-spotlight__tile {
+    padding: 10px;
+  }
+
+  .project-spotlight__tile-title {
+    font-size: 13px;
+  }
+}
+
+.project-spotlight__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: space-between;
   margin-top: var(--space-6);
   padding-top: var(--space-5);
   border-top: var(--line-soft);
 }
 
-.project__status .eyebrow {
-  margin-bottom: var(--space-2);
+.project-spotlight__meta {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-/* Every project is one card, so the list reads as bounded objects rather than
-   a run of open blocks. The padding is a variable so the sticky strip can
-   bleed to the card's edges; clip-path rather than overflow keeps the corners
-   rounded without making the card a scroll container, which would break the
-   strip's position: sticky. */
-
-.project > .card {
-  --card-pad: clamp(20px, 3vw, 30px);
-
-  padding: var(--card-pad);
-  clip-path: inset(0 round var(--radius-md));
+.project-spotlight__cta {
+  gap: var(--space-2);
+  padding-inline: var(--space-5);
+  font-size: var(--text-small);
 }
 
-/* A phone keeps the reading column wide. */
-@media (width < 440px) {
-  .project > .card {
-    --card-pad: var(--space-4);
-  }
+.project-spotlight__cta-arrow {
+  font-size: 15px;
 }
 
-/* The identity strip that stays in view while a long card scrolls under the
-   phone header: sticky inside the card, so it leaves with the card's end.
-   Above 900px the two-column layout keeps context on its own. */
-.project__strip {
-  position: sticky;
-  top: calc(var(--header-height-phone) + env(safe-area-inset-top, 0));
-  z-index: var(--z-sticky);
-  display: flex;
-  align-items: center;
-  min-height: 38px;
-  margin: calc(-1 * var(--card-pad)) calc(-1 * var(--card-pad)) var(--space-4);
-  padding-inline: var(--card-pad);
-  border-bottom: 1px solid rgba(var(--line-rgb), 0.16);
-  background: var(--surface);
+/* Compact Bento cards */
+
+.project--compact .chip-row {
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-5);
 }
 
-@media (width >= 900px) {
-  .project__strip {
-    display: none;
-  }
-}
-
-/* The last row of every card: a hairline, then what closes it. In the case
-   study that is the status block; in the compact card the badge on the left
-   and the link on the right. That order is the convention wherever a card
-   carries both, which today is the compact card alone. */
 .project__footer {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3) var(--space-4);
   align-items: center;
   justify-content: space-between;
-  margin-top: var(--space-4);
+  margin-top: auto;
   padding-top: var(--space-4);
-  border-top: 1px solid rgba(var(--line-rgb), 0.16);
+  border-top: var(--line-soft);
 }
 
-.project__footer .project__status {
-  flex: 1 1 100%;
-  margin-top: 0;
-}
-
-/* The compact card's own rows. */
-
-/* The way in. A text link, underlined like any other in running copy, but a
-   target: the 44px floor comes from the box rather than from the type, and
-   the footer row centres the badge against it. It stays inside its <p> so the
-   underline keeps coming from the `p a` rule in base/typography.css. */
 .project__links {
   display: flex;
   flex-wrap: wrap;
@@ -244,12 +271,163 @@
   min-height: 44px;
 }
 
-.project__context {
-  margin-top: var(--space-3);
-  color: var(--muted);
-  font-size: var(--text-small);
+/* Case Study <dialog> internals */
+
+.project-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
 }
 
-.project--compact .chip-row {
+.project-dialog__meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
   margin-top: var(--space-4);
+}
+
+.project-dialog__summary {
+  max-width: 60ch;
+  margin-top: var(--space-4);
+  color: var(--muted);
+}
+
+.project__roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px var(--space-3);
+  align-items: center;
+  margin-top: var(--space-5);
+}
+
+.project__team {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.project__team-note {
+  flex: 1 0 100%;
+  max-width: 60ch;
+  color: var(--muted);
+  font-size: var(--text-small);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.project-dialog__narrative {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-top: var(--space-5);
+  border-top: var(--line-soft);
+}
+
+@media (width >= 720px) {
+  .project-dialog__narrative {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.project-dialog__inset {
+  padding: var(--space-5);
+  border: var(--line-soft);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+}
+
+.project-dialog__inset .eyebrow {
+  margin-bottom: var(--space-3);
+}
+
+.project-dialog__inset .prose {
+  max-width: 60ch;
+  line-height: 1.68;
+}
+
+.project-dialog__surfaces {
+  padding-top: var(--space-5);
+  border-top: var(--line-soft);
+  scroll-margin-top: var(--space-4);
+}
+
+.project-dialog__surfaces > .eyebrow {
+  margin-bottom: var(--space-3);
+}
+
+.project-dialog__surface-panel {
+  margin-top: var(--space-4);
+  padding: var(--space-5);
+  border: var(--line-soft);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+}
+
+.project-dialog__surface-panel:focus {
+  outline: none;
+}
+
+.project-dialog__surface-panel:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 4px;
+}
+
+.project__surface-caption {
+  max-width: 60ch;
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+}
+
+.project__surface-list {
+  max-width: 60ch;
+  margin-top: var(--space-4);
+}
+
+.project-dialog__stack {
+  padding-top: var(--space-5);
+  border-top: var(--line-soft);
+}
+
+.project-dialog__stack > .eyebrow {
+  margin-bottom: var(--space-4);
+}
+
+.project-dialog__stack-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-3);
+}
+
+.project-dialog__stack-group {
+  padding: var(--space-4);
+  border: var(--line-soft);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+}
+
+.project-dialog__stack-group .chip-row {
+  margin-top: var(--space-3);
+}
+
+.project-dialog__stack-group .chip {
+  background: var(--surface-1);
+}
+
+.project-dialog__status {
+  padding-top: var(--space-5);
+  border-top: var(--line-soft);
+}
+
+.project-dialog__status .eyebrow {
+  margin-bottom: var(--space-2);
+}
+
+.project-dialog__status .prose {
+  max-width: 60ch;
 }

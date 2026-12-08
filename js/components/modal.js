@@ -1,20 +1,10 @@
-/* The project's lightbox dialog for the certificate zoom. Backdrop click, the
-   close control, and Escape all dismiss it; focus is trapped while open and
-   restored on close; the page behind it cannot scroll. */
+/* Dialog components: full-screen certificate lightbox (.modal--zoom) and native
+   <dialog class="modal-sheet"> for case studies. */
 
 import { el, on } from '../core/dom.js';
 import { trapFocus } from '../core/focusTrap.js';
+import { createIcon } from './icon.js';
 
-/**
- * @param {object} props
- * @param {string} props.label Accessible name for the dialog.
- * @param {Node} props.header Content of the top bar, including the close control.
- * @param {Node} props.body Scrolling content.
- * @param {() => void} props.onClose
- * @param {'zoom'} [props.variant]
- * @param {HTMLElement} [props.mount] Where the dialog is attached.
- * @returns {{ element: HTMLElement, destroy: () => void }}
- */
 export function createModal({
   label,
   header,
@@ -27,12 +17,7 @@ export function createModal({
     'div',
     {
       class: `modal__dialog modal__dialog--${variant}`,
-      attrs: {
-        role: 'dialog',
-        'aria-modal': 'true',
-        'aria-label': label,
-        tabindex: '-1',
-      },
+      attrs: { role: 'dialog', 'aria-modal': 'true', 'aria-label': label, tabindex: '-1' },
     },
     [
       el('div', { class: 'modal__header', attrs: { 'data-modal-keep': '' } }, header),
@@ -46,8 +31,6 @@ export function createModal({
       class: `modal modal--${variant}`,
       on: {
         click: (event) => {
-          // Anything outside a kept region is dead space, and clicking dead
-          // space is how people expect to leave a lightbox.
           if (!event.target.closest('[data-modal-keep]')) onClose();
         },
       },
@@ -62,8 +45,6 @@ export function createModal({
     }
   });
 
-  // Attach before trapping: focus cannot move into a detached subtree, and
-  // offsetParent-based visibility checks read every node as hidden there.
   mount.appendChild(backdrop);
   const trap = trapFocus(dialog);
   document.body.classList.add('is-modal-open');
@@ -75,6 +56,90 @@ export function createModal({
       trap.release();
       document.body.classList.remove('is-modal-open');
       backdrop.remove();
+    },
+  };
+}
+
+export function createDialogModal({ id, title, eyebrow, closeAria, body, mount = document.body }) {
+  const titleId = `${id}-title`;
+  let trigger = null;
+  let trap = null;
+  const close = () => {
+    if (dialog.open) dialog.close();
+  };
+
+  const closeButton = el(
+    'button',
+    {
+      class: 'modal-sheet__close target',
+      attrs: { type: 'button', 'aria-label': closeAria },
+      on: { click: close },
+    },
+    createIcon('close', 18)
+  );
+
+  const header = el('div', { class: 'modal-sheet__header' }, [
+    el('span', { class: 'modal-sheet__handle', attrs: { 'aria-hidden': 'true' } }),
+    el('div', { class: 'modal-sheet__bar' }, [
+      el('div', { class: 'modal-sheet__heading' }, [
+        eyebrow
+          ? el('p', { class: 'eyebrow eyebrow--accent modal-sheet__eyebrow', text: eyebrow })
+          : null,
+        el('h2', { class: 'modal-sheet__title', text: title, attrs: { id: titleId } }),
+      ]),
+      closeButton,
+    ]),
+  ]);
+
+  const bodyEl = el('div', { class: 'modal-sheet__body' }, body);
+  const dialog = el(
+    'dialog',
+    {
+      class: 'modal-sheet',
+      attrs: { id, 'aria-labelledby': titleId },
+      on: {
+        click: (event) => {
+          if (event.target === dialog) close();
+        },
+      },
+    },
+    [header, bodyEl]
+  );
+
+  function teardown() {
+    if (trap) {
+      trap.release();
+      trap = null;
+    }
+    document.body.classList.remove('is-modal-open');
+    if (trigger instanceof HTMLElement && document.contains(trigger)) trigger.focus();
+    trigger = null;
+  }
+
+  const stopCancel = on(dialog, 'cancel', () => document.body.classList.remove('is-modal-open'));
+  const stopClose = on(dialog, 'close', teardown);
+  mount.appendChild(dialog);
+
+  return {
+    id,
+    dialog,
+    body: bodyEl,
+    open(source, { initialFocus } = {}) {
+      trigger = source || document.activeElement;
+      document.body.classList.add('is-modal-open');
+      if (!dialog.open) dialog.showModal();
+      if (trap) trap.release();
+      trap = trapFocus(dialog);
+      if (initialFocus instanceof HTMLElement) initialFocus.focus();
+      else closeButton.focus();
+    },
+    close,
+    destroy() {
+      stopCancel();
+      stopClose();
+      if (dialog.open) dialog.close();
+      teardown();
+      dialog.remove();
     },
   };
 }

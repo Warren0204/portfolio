@@ -1,10 +1,9 @@
-/* The certificate zoom dialog. */
+/* Dialog styles:
+   1. .modal / .modal--zoom: untouched certificate zoom lightbox.
+   2. .modal-sheet: native <dialog> centered modal (>= 920px) and mobile bottom
+      sheet (< 920px) for deep case studies. */
 
 .modal {
-  /* The ground around the dialog, on all four sides. utilities/safe-area.css
-     turns it into the inline padding and raises it for a display cutout — at
-     932px wide this clamp is only 28px against a 59px inset, so the centred
-     dialog needed the same treatment as the full-bleed zoom. */
   --edge-pad: clamp(12px, 3vw, 40px);
 
   position: fixed;
@@ -23,16 +22,6 @@
   display: flex;
   flex-direction: column;
   width: min(1000px, 100%);
-
-  /* Two terms, because 88% of the screen is not the only ceiling. svh rather
-     than vh: on iOS vh is the chrome-collapsed viewport, so 88vh on a 430px
-     landscape screen asks for more height than is actually on show. The 100%
-     resolves against .modal's content box, which already has the backdrop's
-     own padding taken out of it — without it, 88vh plus 2x28px of ground
-     overflows a short landscape screen by the difference.
-
-     The vh line above it is the fallback for an engine without svh, where the
-     whole min() would otherwise be invalid and leave no ceiling at all. */
   max-height: 88vh;
   max-height: min(88svh, 100%);
   overflow: hidden;
@@ -62,8 +51,6 @@
   padding: clamp(20px, 3vw, 30px);
 }
 
-/* The zoom fills the screen against a near-black ground so the certificate
-   itself is the only thing lit. */
 .modal--zoom {
   --edge-pad: 0px;
 
@@ -83,25 +70,12 @@
   box-shadow: none;
 }
 
-/* padding-top clears the status bar, and it carries no media query: env() is
-   already 0 where there is no inset, so gating it on a width only stopped it
-   firing on the phones that hold the lightbox sideways — which are exactly
-   the ones with a cutout to clear. */
 .modal__dialog--zoom .modal__header {
   padding-top: env(safe-area-inset-top, 0);
   border-bottom: none;
   background: transparent;
 }
 
-/* The ground around the certificate dismisses on click, so it says so.
-
-   flex: 1 is what makes the centring mean anything. As a column flex item the
-   body computed to `flex: 0 1 auto`, so whenever the certificate was smaller
-   than the space available the body was only as tall as the image and had
-   nothing to centre it in: at 393x852 the certificate sat jammed under the
-   header with 444px of empty ground beneath it. It looked right on a wide
-   screen purely by accident, because there the image overflows and shrinking
-   pulls the body back down to the free height. */
 .modal__dialog--zoom .modal__body {
   display: flex;
   flex: 1;
@@ -112,16 +86,10 @@
   cursor: zoom-out;
 }
 
-/* The certificate itself is not a dismiss target. */
 .modal__dialog--zoom .modal__body > * {
   cursor: default;
 }
 
-/* Below about 700px the bar wraps to two rows, the heading over the two
-   actions, and at the desktop padding that came to 135px of a 852px screen
-   before the certificate began — measured, and 24% of a 320x568 one. The
-   block padding steps down to the scale and the rows sit closer; the eyebrow
-   goes too, in sections/credentials.css where the zoom's own rules live. */
 @media (width < 700px) {
   .modal__dialog--zoom .modal__bar {
     row-gap: var(--space-2);
@@ -129,5 +97,171 @@
   }
 }
 
-/* Scroll is locked behind an open dialog by layout/page.css, which owns the
-   scroller. It was stated here as well, and both copies were inert. */
+/* Native <dialog class="modal-sheet"> */
+
+.modal-sheet {
+  display: none;
+  flex-direction: column;
+  width: min(920px, calc(100% - 48px));
+  max-width: none;
+  max-height: 88vh;
+  max-height: min(88dvh, 880px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(var(--line-rgb), 0.14);
+  border-radius: var(--radius-xl);
+  background: var(--surface-1);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out),
+    overlay var(--duration-base) allow-discrete,
+    display var(--duration-base) allow-discrete;
+}
+
+.modal-sheet[open] {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.modal-sheet::backdrop {
+  background: var(--sheet-scrim);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  transition:
+    opacity var(--duration-base) ease,
+    overlay var(--duration-base) allow-discrete,
+    display var(--duration-base) allow-discrete;
+}
+
+.modal-sheet[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .modal-sheet[open] {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+
+  .modal-sheet[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.modal-sheet__header {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  padding: var(--space-4) var(--space-6);
+  border-bottom: var(--line);
+  background: var(--surface-1);
+  box-shadow: 0 4px 16px -8px rgba(var(--line-rgb), 0.16);
+}
+
+.modal-sheet__handle {
+  display: none;
+}
+
+.modal-sheet__bar {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-sheet__heading {
+  min-width: 0;
+}
+
+.modal-sheet__eyebrow {
+  margin-bottom: var(--space-1);
+}
+
+.modal-sheet__title {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(19px, 2.2vw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.modal-sheet__close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  color: var(--text);
+  transition:
+    border-color var(--duration-fast),
+    background var(--duration-fast),
+    color var(--duration-fast);
+}
+
+.modal-sheet__close:hover,
+.modal-sheet__close:focus-visible {
+  border-color: rgba(var(--accent-rgb), 0.55);
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent-ink);
+}
+
+.modal-sheet__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-6);
+  overscroll-behavior: contain;
+}
+
+/* Mobile bottom sheet below 920px. */
+@media (width < 920px) {
+  .modal-sheet {
+    width: 100%;
+    height: 92vh;
+    height: 92dvh;
+    max-height: 92vh;
+    max-height: 92dvh;
+    margin: auto 0 0;
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 0;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    transform: translateY(24px);
+  }
+
+  @starting-style {
+    .modal-sheet[open] {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+  }
+
+  .modal-sheet__header {
+    padding: var(--space-2) var(--space-4) var(--space-4);
+  }
+
+  .modal-sheet__handle {
+    display: block;
+    width: 38px;
+    height: 4px;
+    margin: 0 auto var(--space-3);
+    border-radius: var(--radius-pill);
+    background: rgba(var(--line-rgb), 0.24);
+  }
+
+  .modal-sheet__body {
+    padding: var(--space-5) var(--space-4);
+  }
+}

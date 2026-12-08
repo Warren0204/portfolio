@@ -1,22 +1,30 @@
-/* The opening of a page section. Identical in all four so that crossing from
-   one subject to the next always looks the same. */
+/* Opening of a page section with numbered index (01 / PROJECTS .. 04 / CONTACT). */
 
 .section-head {
-  max-width: 74ch;
+  max-width: 64ch;
 }
 
 .section-head__eyebrow {
   display: flex;
-  gap: var(--space-3);
+  gap: var(--space-2);
   align-items: center;
 }
 
-/* A short rule trailing the eyebrow, so the label reads as a marker rather
-   than as a stray line of small text above a heading. */
+.section-head__index {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.section-head__sep {
+  color: var(--muted);
+  opacity: 0.65;
+}
+
 .section-head__eyebrow::after {
-  width: clamp(28px, 6vw, 64px);
+  width: clamp(24px, 4.5vw, 48px);
   height: 1px;
-  background: rgba(var(--accent-rgb), 0.45);
+  margin-left: var(--space-2);
+  background: rgba(var(--accent-rgb), 0.42);
   content: '';
 }
 
@@ -25,5 +33,5 @@
 }
 
 .section-head__lead {
-  margin-top: var(--space-4);
+  margin-top: var(--space-3);
 }

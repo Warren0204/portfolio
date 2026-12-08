@@ -28,11 +28,12 @@ function resolveCert(entry) {
 }
 
 function createCertificationBlock(certification, certWhy) {
+  const tone = certification.status.toLowerCase().startsWith('earned') ? 'ok' : 'accent';
   return el('div', { class: 'track-detail__block' }, [
     createSectionEyebrow({ text: credentialsCopy.trackCertEyebrow }),
     el('p', { class: 'certificate__title', text: certification.title }),
     el('p', { class: 'certificate__issuer', text: certification.issuer }),
-    createBadge({ text: certification.status }),
+    createBadge({ text: certification.status, tone }),
     certWhy ? el('p', { class: 'track-detail__why', text: certWhy }) : null,
   ]);
 }

@@ -1,21 +1,15 @@
-/* Section order, labels, icons, and routes. Index order is the reading order, which on
-   a single scrolling page is literally top to bottom. Adding a section means
-   appending one object here and one module in js/sections/.
-
-   They are still called chapters in the code. The word predates the scrolling
-   layout, and renaming it would touch every module for no behavioural gain. */
+/* Section order, labels, icons, routes, and document metadata. */
 
 export const chapters = Object.freeze([
   Object.freeze({
     id: 'home',
     label: 'Home',
     menuLabel: 'Home',
-    /* The phone tab bar's glyph, a key in js/components/icon.js. */
     icon: 'house',
     route: '#/',
-    title: 'Warren Villagonzalo Gallardo · Power Platform Developer and Data Analyst',
+    title: 'Warren Villagonzalo Gallardo · Business Systems, Automation & Data Solutions',
     description:
-      'Power Platform developer and data analyst in Cebu City. I put automation and reporting into live operations, then document and hand them over so they keep running.',
+      'AI-native builder in Cebu City shipping business automation, structured reporting, and practical software built to last in live operations.',
   }),
   Object.freeze({
     id: 'projects',
@@ -25,7 +19,7 @@ export const chapters = Object.freeze([
     route: '#/projects',
     title: 'Projects · Warren Villagonzalo Gallardo',
     description:
-      'Case studies from problem to deployment, including TranspiraFund, a monitoring platform built and validated with a city engineering department.',
+      'Case studies from problem to deployment, including TranspiraFund, MSP Service Desk Analytics, and PostgreSQL analysis work.',
   }),
   Object.freeze({
     id: 'experience',
@@ -35,7 +29,7 @@ export const chapters = Object.freeze([
     route: '#/experience',
     title: 'Experience · Warren Villagonzalo Gallardo',
     description:
-      'The Benchmark365 internship: nine cloud flows, a canvas app, and a four page Power BI report shipped into production and handed to service account ownership.',
+      'The Benchmark365 internship: nine cloud flows, a canvas app, and a four-page Power BI report shipped into production and handed to service-account ownership.',
   }),
   Object.freeze({
     id: 'credentials',
@@ -45,7 +39,7 @@ export const chapters = Object.freeze([
     route: '#/credentials',
     title: 'Credentials · Warren Villagonzalo Gallardo',
     description:
-      'BSIT from the University of Cebu, the Google AI Professional Certificate, the DataCamp SQL Associate, four development tracks, and the skills underneath them.',
+      'BSIT from the University of Cebu, Associate Data Engineer, SQL Associate, and Google AI Professional certifications, four development tracks, and core capabilities.',
   }),
   Object.freeze({
     id: 'contact',
@@ -55,7 +49,7 @@ export const chapters = Object.freeze([
     route: '#/contact',
     title: 'Contact · Warren Villagonzalo Gallardo',
     description:
-      'Open to Power Platform and automation development, data analytics, and project coordination roles. Remote, hybrid, or onsite from Cebu City.',
+      'Available in GMT+8 for roles across Microsoft Power Platform and automation development, data analytics and engineering, and IT project coordination.',
   }),
 ]);
 

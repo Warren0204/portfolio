@@ -4,28 +4,23 @@
 export const roles = Object.freeze([
   Object.freeze({
     id: 'benchmark365',
-    kind: 'INTERNSHIP',
-    period: 'FEB TO MAY 2026',
+    kind: 'Internship',
+    period: 'Feb to May 2026',
     title: 'HR and IT Intern, Benchmark365',
     organisation: 'Australian managed service provider',
     roles: Object.freeze([
       'Microsoft Power Platform Developer',
+      'Automation Developer',
+      'Automation Tester',
       'Data and Reporting Analyst',
-      'Tester',
       'Technical Writer',
     ]),
     summary:
       'As the company’s first IT intern, I worked with the People and Culture team to find where manual HR and admin work was eating time, then built the systems to remove it. I owned both sides of that work: the developer who built the automation, and the analyst who modelled the data, defined the measures, and decided what HR actually needed to see. I documented every build and handed the suite to a company service account, so it keeps running now that the internship has ended.',
 
-    /* Stated up front, before any of the detail below it.
-
-       A reader who reaches three systems with process diagrams and no
-       screenshots will otherwise wonder why. Saying so first turns an apparent
-       gap into what it actually is — a signed agreement being kept — and
-       respecting a confidentiality term is itself a thing worth demonstrating
-       to whoever reads this next. */
     disclosure: Object.freeze({
-      eyebrow: 'ON WHAT IS SHOWN HERE',
+      pillLabel: 'NDA protected · Architecture & flows only',
+      eyebrow: 'On what is shown here',
       body: 'In respect of the non-disclosure agreement signed for this internship, what follows is the architecture of each system and its process flow only. No screenshots, records, data, or working copies of the systems themselves are shown anywhere on this site.',
     }),
 
@@ -35,6 +30,7 @@ export const roles = Object.freeze([
         title: 'Contract Studio',
         tokenLabel: 'Contract generator',
         role: 'Power Apps canvas app with a generation flow',
+        impactHeadline: 'One-click versioned .docx generation with transient compensation handling',
         problem:
           'Employment contracts were manual template edits: slow, inconsistent, without version control, exposed to overwrite risk, and at risk of storing sensitive salary figures where they should not live.',
         built: Object.freeze([
@@ -64,6 +60,8 @@ export const roles = Object.freeze([
         title: 'Attendance Automation Suite',
         tokenLabel: 'Automation workflows',
         role: '4 cloud flows · Power Automate, SharePoint, Teams',
+        impactHeadline:
+          'Four scheduled flows automating daily syncs, team alerts, and 6-tier escalation',
         problem:
           'Lateness monitoring and monthly disciplinary tracking were fully manual: checking files daily, messaging team leads by hand, counting late instances per employee, and remembering which escalation stage applied. Weekend gaps and month boundaries meant lates slipped through, and enforcement was inconsistent by nature.',
         built: Object.freeze([
@@ -88,6 +86,8 @@ export const roles = Object.freeze([
         title: 'Recruitment Analytics and Referral Dashboard',
         tokenLabel: 'Power BI dashboard',
         role: 'ATS sync flow, Office Scripts, and a Power BI report',
+        impactHeadline:
+          'Automated daily ATS sync powering a 4-page Power BI report and referral raffle',
         problem:
           'There was no live visibility into the recruitment pipeline or the employee referral program. Reporting meant manual exports, and the referral raffle was administered by hand.',
         built: Object.freeze([
@@ -486,24 +486,25 @@ export const diagrams = Object.freeze({
 });
 
 export const experienceCopy = Object.freeze({
-  eyebrow: 'WHERE I HAVE SHIPPED',
+  index: '02',
+  eyebrow: 'Experience',
   heading: 'Experience',
   lead: 'One internship, and the systems it left running. Pick one to read how it works.',
   systemsLine: 'Three systems, all in production',
+  systemsQuickTitle: 'Systems in production',
+  systemsQuickMeta: 'Service-account ownership · Handed over',
   systemsTabsLabel: 'Delivered systems',
   overviewLabel: 'Overview',
   diagramScrollLabel: 'Diagram, scrolls sideways',
-  inProduction: 'IN PRODUCTION',
-  systemLabel: 'SYSTEM',
-  ofLabel: 'OF',
+  inProduction: 'In production',
   eyebrows: Object.freeze({
-    role: 'MY ROLE',
-    problem: 'THE PROBLEM',
-    solution: 'THE SOLUTION',
-    built: 'WHAT I BUILT',
-    stack: 'BUILT WITH',
-    notes: 'WHAT MADE IT HOLD',
-    status: 'STATUS',
-    diagram: 'HOW IT FITS TOGETHER',
+    role: 'My role',
+    problem: 'The problem',
+    solution: 'The solution',
+    built: 'What I built',
+    stack: 'Built with',
+    notes: 'What made it hold',
+    status: 'Status',
+    diagram: 'How it fits together',
   }),
 });

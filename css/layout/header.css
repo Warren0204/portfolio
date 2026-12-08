@@ -1,33 +1,12 @@
-/* The section bar: wordmark, section nav, theme switch, and a scroll progress
-   hairline. Below 920px the nav moves to the bottom tab bar and this becomes a
-   slim title bar — 920 is where the five mono labels stop fitting beside the
-   wordmark and the switch, measured rather than guessed. A short touch screen
-   takes the same slim bar whatever its width; see layout/page.css.
+/* Sticky section header. Full-bleed ground, hairline border, and scroll
+   progress bar; inner [wordmark, controls] locked to the shared .well axis. */
 
-   The bar is translucent now that live content scrolls beneath it rather than
-   being clipped by a fixed stage. The blur is an enhancement: the background
-   colour underneath is opaque enough on its own that text never collides with
-   text where backdrop-filter is unsupported. */
-
-/* Sticky, not fixed. A fixed element is laid out against the initial containing
-   block, which includes the classic scrollbar gutter — at 834px that put the
-   theme toggle's right edge at 835px inside an 819px readable viewport, so the
-   scrollbar sat on top of it. Sticky stays in normal flow, so it is the width
-   of the content and the problem cannot arise. It also means the header
-   occupies its own space at the top of the page instead of the first section
-   having to reserve room for it. */
 .header {
-  /* The bar's own gutter. utilities/safe-area.css turns it into the inline
-     padding, taking whichever is larger of this and a display cutout. */
-  --edge-pad: clamp(20px, 4vw, 40px);
-
   position: sticky;
   top: 0;
   z-index: var(--z-header);
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
   height: var(--header-height);
   padding-block: 0;
   border-bottom: var(--line-soft);
@@ -35,8 +14,17 @@
   backdrop-filter: blur(14px) saturate(140%);
 }
 
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: 100%;
+}
+
 .header__wordmark {
   display: flex;
+  flex: none;
   align-items: center;
   gap: 10px;
   padding: var(--space-1) 0;
@@ -52,7 +40,7 @@
 .header__name {
   color: var(--text);
   font-family: var(--font-display);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.02em;
   white-space: nowrap;
@@ -61,13 +49,14 @@
 .header__controls {
   display: flex;
   align-items: center;
-  gap: clamp(14px, 2.4vw, 28px);
+  gap: clamp(10px, 1.8vw, 22px);
+  min-width: 0;
 }
 
 .header__nav {
   display: flex;
   align-items: center;
-  gap: clamp(6px, 1.2vw, 14px);
+  gap: clamp(4px, 0.9vw, 10px);
 }
 
 .header__link {
@@ -79,6 +68,7 @@
   font-size: 11.5px;
   letter-spacing: var(--tracking-mono);
   text-transform: uppercase;
+  white-space: nowrap;
   transition:
     background var(--duration-base),
     color var(--duration-base);
@@ -90,10 +80,6 @@
   color: var(--accent-ink);
 }
 
-/* The current section is marked by an underline rather than a filled pill.
-   The active state changes continuously as someone scrolls, and a block of
-   solid colour sliding between five items every few seconds is a flicker;
-   a 2px rule reads at a glance and does not flash. */
 .header__link--current {
   color: var(--text);
 }
@@ -109,8 +95,7 @@
   content: '';
 }
 
-/* Scroll progress through the whole document. Scaled from the left rather than
-   animated as a width, so it never triggers layout. */
+/* Full-bleed scroll progress hairline. */
 .header__progress {
   position: absolute;
   right: 0;
@@ -129,12 +114,12 @@
   transform-origin: left center;
 }
 
-/* Theme switch. Lives in the header rather than in components/ because there is
-   exactly one of it, wired to the one place the theme can be changed. */
+/* Theme switch. */
 .header__theme {
   display: flex;
+  flex: none;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   padding: var(--space-2);
   border-radius: var(--radius-sm);
   transition: background var(--duration-base);
@@ -142,7 +127,7 @@
 
 .header__theme:hover,
 .header__theme:focus-visible {
-  background: var(--raised);
+  background: var(--surface-2);
 }
 
 .header__theme-label {
@@ -158,9 +143,9 @@
   flex: none;
   width: 36px;
   height: 20px;
-  border: 1px solid rgba(var(--line-rgb), 0.14);
+  border: 1px solid rgba(var(--line-rgb), 0.16);
   border-radius: var(--radius-pill);
-  background: var(--raised);
+  background: var(--surface-2);
 }
 
 .header__theme-thumb {
@@ -174,55 +159,52 @@
   transition: left var(--duration-base) var(--ease-out);
 }
 
-/* aria-checked mirrors "is light", matching the switch's accessible meaning. */
 .header__theme[aria-checked='true'] .header__theme-thumb {
   left: 18px;
 }
 
-/* Availability chip. The compact twin of the contact section's card, reading
-   from the same data. A pill is one of the two shapes allowed to be one: a
-   status strip. */
+/* Subtle Linear-style availability pill inside a 44px-tall link target. */
 .header__availability {
   display: inline-flex;
   flex: none;
-  gap: 8px;
   align-items: center;
-  padding: 6px 12px;
   min-height: 44px;
-  border: 1px solid rgba(var(--ok-rgb), 0.35);
+  padding-block: 6px;
   border-radius: var(--radius-pill);
-  background: rgba(var(--ok-rgb), 0.08);
+  text-decoration: none;
+}
+
+.header__availability-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border: 1px solid rgba(var(--ok-rgb), 0.34);
+  border-radius: var(--radius-pill);
+  background: rgba(var(--ok-rgb), 0.06);
+  color: var(--ok-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  white-space: nowrap;
   transition:
     border-color var(--duration-base),
     background var(--duration-base);
 }
 
-.header__availability:hover,
-.header__availability:focus-visible {
-  border-color: rgba(var(--ok-rgb), 0.55);
-  background: rgba(var(--ok-rgb), 0.14);
-}
-
-.header__availability-label {
-  color: var(--ok-ink);
-  font-family: var(--font-mono);
-  font-size: var(--text-eyebrow);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
+.header__availability:hover .header__availability-pill,
+.header__availability:focus-visible .header__availability-pill {
+  border-color: rgba(var(--ok-rgb), 0.56);
+  background: rgba(var(--ok-rgb), 0.12);
 }
 
 .header__name--short {
   display: none;
 }
 
-/* The wordmark drops to the short name from 1280px rather than 1080px.
-
-   That is what pays for the availability chip. The bar had 71px of slack at
-   1080px and the chip needs about 130px; switching to the short name there
-   frees 108px, which covers it with room to spare. The trade is deliberate:
-   "Warren Gallardo" instead of the full name on mid-size screens, in exchange
-   for the one piece of information a recruiter is actually scanning for. */
+/* Switch to short name below 1280px so full nav, availability pill, and theme
+   toggle stay cleanly single-row across 1100px-1440px. */
 @media (width < 1280px) {
   .header__name--full {
     display: none;
@@ -233,19 +215,12 @@
   }
 }
 
-/* Below this the nav is still present but the bar has no room to spare. */
 @media (width < 1080px) {
   .header__availability {
     display: none;
   }
 }
 
-/* On phones the section nav lives in the bottom tab bar, so the header slims
-   to a title bar: short wordmark, theme switch, and the status-bar inset.
-
-   The condition is the phone shell's, stated once in layout/page.css. A phone
-   held sideways is wider than 920 and still a phone, and it is the case that
-   most needs this bar rather than the desktop one. */
 @media (width < 920px), ((height < 470px) and (pointer: coarse)) {
   .header__nav {
     display: none;
@@ -256,18 +231,18 @@
   }
 
   .header {
-    --edge-pad: var(--space-4);
-
-    gap: var(--space-2);
-    height: calc(var(--header-height-phone) + env(safe-area-inset-top, 0));
+    height: calc(var(--header-height-phone) + env(safe-area-inset-top, 0px));
     padding-block: env(safe-area-inset-top, 0) 0;
+  }
+
+  .header__inner {
+    gap: var(--space-2);
   }
 
   .header__controls {
     gap: var(--space-2);
   }
 
-  /* The label is redundant next to the switch once space is tight. */
   .header__theme-label {
     display: none;
   }

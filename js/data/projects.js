@@ -1,13 +1,6 @@
-/* Project case studies. Adding a project means appending one object here —
-   no component or stylesheet changes. This copy is the authoritative wording;
-   the section renders whatever is here and adds nothing of its own.
+/* Project spotlight case study and compact bento cards. Display order matches
+   array order. All strings stay sentence case; CSS applies uppercase labels. */
 
-   An entry with `kind: 'compact'` renders as one card rather than a full case
-   study: for work that is real but small. Tags and periods are sentence case
-   here and uppercased by the stylesheet. */
-
-/* The notebook behind the guided project. One constant, so it can be swapped
-   in one line. */
 const DATACAMP_NOTEBOOK_URL =
   'https://www.datacamp.com/datalab/w/c51273ae-41ff-47f6-b2ad-df3bc716c6a8';
 
@@ -17,13 +10,14 @@ export const projects = Object.freeze([
     tag: 'Capstone project',
     period: '2025 to 2026',
     title: 'TranspiraFund',
+    badge: Object.freeze({ text: 'Validated · Cebu City DEPW', tone: 'ok' }),
     team: 'Team of four',
-    /* One line under the team count, on how the four of us were actually run.
-       Set as prose rather than as a label: the mono recipe beside it is for
-       three words, and this is a sentence. */
     teamNote:
       'Ran the team from a Google Sheets task board: Apps Script assigned tasks and an HTML confirm button logged each acknowledgement.',
     roles: Object.freeze(['Project Manager', 'Full Stack Web Developer', 'QA Tester']),
+
+    spotlightSummary:
+      'Cross-platform infrastructure monitoring system giving Cebu City DEPW one audited workflow from project creation through geotagged field proof to AI-assisted review.',
 
     summary:
       'A cross-platform monitoring system, web and mobile, giving a city engineering department one place to track barangay infrastructure projects from creation through field submission to review, with AI assisted milestone planning and photo verification.',
@@ -37,10 +31,12 @@ export const projects = Object.freeze([
     status:
       'Completed and validated with the Construction Services Division under the Cebu City Department of Engineering and Public Works, against the monitoring workflows that office actually follows.',
 
-    /* The surface switcher. Each surface is one tab. */
     surfaces: Object.freeze([
       Object.freeze({
         id: 'web',
+        tabLabel: 'Web',
+        stackLabel: 'React · Firebase',
+        logoLabel: 'React',
         label: 'Web dashboard',
         caption: 'For the Head of the Construction Services Division',
         items: Object.freeze([
@@ -53,8 +49,11 @@ export const projects = Object.freeze([
       }),
       Object.freeze({
         id: 'mobile',
+        tabLabel: 'Mobile',
+        stackLabel: 'React Native · TS',
+        logoLabel: 'TypeScript',
         label: 'Mobile app',
-        caption: 'For assigned Project Engineers in the field',
+        caption: 'React Native and TypeScript app for assigned Project Engineers in the field',
         items: Object.freeze([
           'Geotagged proof of work capture',
           'AI assisted milestone planning',
@@ -62,10 +61,11 @@ export const projects = Object.freeze([
           'Notice to Proceed compliance uploads',
         ]),
       }),
-      /* The AI work under both surfaces, split out of the shared foundation
-         so it is one token rather than three lines inside another. */
       Object.freeze({
         id: 'ai-layer',
+        tabLabel: 'AI layer',
+        stackLabel: 'Claude API',
+        logoLabel: 'Claude Code',
         label: 'AI layer',
         caption: 'Milestone planning and photo verification under both surfaces',
         items: Object.freeze([
@@ -76,6 +76,9 @@ export const projects = Object.freeze([
       }),
       Object.freeze({
         id: 'foundation',
+        tabLabel: 'Shared foundation',
+        stackLabel: 'Node.js · Cloud',
+        logoLabel: 'Firebase',
         label: 'Shared foundation',
         caption: 'Shared foundation under both surfaces',
         items: Object.freeze([
@@ -134,21 +137,6 @@ export const projects = Object.freeze([
   }),
 
   Object.freeze({
-    id: 'students-mental-health',
-    kind: 'compact',
-    tag: 'Guided project',
-    title: "Analyzing Students' Mental Health",
-    summary:
-      'PostgreSQL analysis of a 286-record mental health survey from a Japanese international university, testing whether international students show higher depression risk and whether length of stay is a factor. Completed the DataCamp guided project deliverable, then extended it with a data-quality audit, a missing-value investigation, severity and connectedness banding, and a stress comparison.',
-    context: 'SQL coursework, from the Associate Data Engineer in SQL track.',
-    tags: Object.freeze(['SQL', 'PostgreSQL', 'DataCamp DataLab']),
-    links: Object.freeze([
-      Object.freeze({ label: 'Open notebook', href: DATACAMP_NOTEBOOK_URL, external: true }),
-    ]),
-    status: Object.freeze({ text: 'Completed', tone: 'ok' }),
-  }),
-
-  Object.freeze({
     id: 'msp-servicedesk-analytics',
     kind: 'compact',
     tag: 'Data analytics project',
@@ -166,20 +154,38 @@ export const projects = Object.freeze([
     ]),
     status: Object.freeze({ text: 'Live', tone: 'accent' }),
   }),
+
+  Object.freeze({
+    id: 'students-mental-health',
+    kind: 'compact',
+    tag: 'Guided project',
+    title: "Analyzing Students' Mental Health",
+    summary:
+      'PostgreSQL analysis of a 286-record mental health survey from a Japanese international university, testing whether international students show higher depression risk and whether length of stay is a factor. Completed the DataCamp guided project deliverable, then extended it with a data-quality audit, a missing-value investigation, severity and connectedness banding, and a stress comparison.',
+    context: 'SQL coursework, from the Associate Data Engineer in SQL track.',
+    tags: Object.freeze(['SQL', 'PostgreSQL', 'DataCamp DataLab']),
+    links: Object.freeze([
+      Object.freeze({ label: 'Open notebook', href: DATACAMP_NOTEBOOK_URL, external: true }),
+    ]),
+    status: Object.freeze({ text: 'Completed', tone: 'ok' }),
+  }),
 ]);
 
-/* Section furniture, kept beside the content it labels. */
 export const projectsCopy = Object.freeze({
-  eyebrow: 'WHAT I HAVE BUILT',
+  index: '01',
+  eyebrow: 'Projects',
   heading: 'Projects',
-  lead: 'Case studies from the problem through to what shipped, and who it was validated with.',
+  lead: 'Case studies from operational problem through shipped software, and who validated them.',
+  architectureEyebrow: '4-surface architecture',
+  exploreCaseStudy: 'Explore case study',
+  closeCaseStudyAria: 'Close TranspiraFund case study',
   eyebrows: Object.freeze({
-    problem: 'THE PROBLEM',
-    solution: 'OUR SOLUTION',
-    built: 'WHAT WE BUILT',
+    problem: 'The problem',
+    solution: 'Our solution',
+    built: 'What we built',
     surfaces: 'Project surfaces',
-    stack: 'BUILT WITH',
-    status: 'STATUS',
-    role: 'MY ROLE',
+    stack: 'Built with',
+    status: 'Status',
+    role: 'My role',
   }),
 });

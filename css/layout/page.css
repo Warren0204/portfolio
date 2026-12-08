@@ -1,212 +1,97 @@
-/* The scrolling page.
-
-   This file replaces the old fixed-viewport stage. Previously the document
-   never scrolled — one chapter was absolutely positioned over the others and
-   slid horizontally — which is why the shell had to be pinned. Now the document
-   itself is the scroller: it is what the header's progress bar measures, what
-   ScrollTrigger drives every reveal from, and what the browser's own scroll
-   restoration understands. */
+/* The scrolling page. One document scroller driving progress, ScrollTrigger
+   reveals, and tight flush section landings beneath the sticky header. */
 
 html {
-  /* The single source of the header offset.
+  /* Single source of the sticky header offset. No scroll-margin-top on
+     .page-section so offsets never compound. */
+  scroll-padding-top: var(--header-height);
 
-     scroll-padding-top insets the whole scrollport, so it covers every
-     scroll-into-view in the document: the router's jumps, native anchor
-     jumps, Find-in-page, and the one that is easy to forget — the browser
-     scrolling a focused element into view when someone tabs into a section.
-     A scroll-margin-top on .page-section would only have covered the first
-     two, and declaring both made them add up.
-
-     scroll-behavior is deliberately not declared. The router asks for smooth
-     scrolling per call; setting it globally would also animate scroll
-     restoration on reload, which should be instant. */
-  scroll-padding-top: calc(var(--header-height) + var(--space-5));
-
-  /* A guard against third-party markup widening the page.
-
-     hCaptcha appends its challenge container to <body>, complete with a
-     negatively positioned callout arrow and a width:100% overlay. At a 320px
-     viewport that pushed the document to 322px — a two-pixel horizontal scroll
-     across the whole site, caused by markup this project neither owns nor can
-     pin to a version.
-
-     It belongs on html, not body: html is the viewport scroller here, and a
-     rule on body left documentElement.scrollWidth untouched.
-
-     `clip`, not `hidden`: hidden on the viewport scroller would break
-     `position: sticky` on the header. `clip` refuses the overflow without
-     creating a scroll container. Nested scrollers are unaffected, so the
-     horizontal scroll on the process diagrams still works. */
+  /* Guard against third-party markup (hCaptcha overlay) widening narrow
+     viewports. `clip` avoids creating a scroll container that breaks sticky. */
   overflow-x: clip;
-
-  /* The dialog lock at the foot of this file turns this scroller off, and on a
-     platform with classic scrollbars it takes their width away with it: the
-     whole page slides sideways as a dialog opens and slides back as it closes.
-     Reserving the gutter costs nothing while the page is scrolling, which on a
-     page this long it always is, and costs exactly that jump when it stops.
-     Where scrollbars overlay the content there is no gutter and this is inert. */
   scrollbar-gutter: stable;
 }
 
 body {
-  background: var(--bg);
+  background: var(--surface-0);
 }
 
 .stage {
   position: relative;
   z-index: var(--z-stage);
-
-  /* The one place the bottom tab bar is reserved for.
-
-     The bar is fixed, so it paints over whatever the document has scrolled
-     under it. Before this, the reserve was a padding on #contact alone —
-     which kept the footer clear and left every other section to discover the
-     problem for itself. Home did: it is the one section that also has a
-     viewport-height floor, and its last row of chips sat under the bar on the
-     first screen. Stated here, no section can hit it again, and none of them
-     has to know the bar exists. */
   padding-bottom: var(--tab-bar-space);
 }
 
-/* One ambient wash for the whole page, fixed so it stays put while the content
-   moves over it. Cheap depth: it is two gradients on a pseudo-element, not a
-   canvas or a parallax layer, and it never repaints on scroll. */
-.stage::before {
-  position: fixed;
+/* Asymmetric chapter rhythm: tight 30px top padding so nav jumps land flush
+   below the sticky header with zero dead top gap, generous bottom breathing
+   room separating sections cleanly. */
+.page-section {
+  position: relative;
+  padding-block: var(--space-6) clamp(56px, 7vw, 96px);
+}
+
+/* Section hairlines match the exact inner width of .well at every viewport,
+   including safe-area display cutouts, locking all five sections to one axis. */
+.page-section + .page-section::before {
+  position: absolute;
+  top: 0;
+  right: calc(max(0px, (100% - var(--content-max)) / 2) + max(var(--well-pad), var(--safe-r)));
+  left: calc(max(0px, (100% - var(--content-max)) / 2) + max(var(--well-pad), var(--safe-l)));
+  height: 1px;
+  background: rgba(var(--line-rgb), 0.12);
+  content: '';
+}
+
+/* Home opening band with subtle top radial spotlight. */
+#home {
+  position: relative;
+  padding-top: clamp(32px, 4.5vw, 56px);
+  padding-bottom: clamp(44px, 6vw, 72px);
+}
+
+#home::before {
+  position: absolute;
   z-index: -1;
   inset: 0;
-  background:
-    radial-gradient(60vw 50vh at 82% -5%, rgba(var(--accent-rgb), 0.16), transparent 62%),
-    radial-gradient(52vw 42vh at 4% 32%, rgba(var(--ok-rgb), 0.07), transparent 66%);
+  background: var(--spotlight-hero);
   content: '';
   pointer-events: none;
 }
 
-/* No scroll-margin-top here. The header offset is stated once, as
-   scroll-padding-top on html above — declaring both made them add up, and
-   sections landed 172px down instead of 86px. */
-.page-section {
-  position: relative;
-  padding-block: var(--section-gap);
-}
-
-/* A hairline where one section ends and the next begins. On a page with no
-   page-turns left, this and the heading are the only signals that the subject
-   has changed. Drawn inside the well so it stops at the reading column rather
-   than running edge to edge. */
-.page-section + .page-section::before {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: min(var(--content-max), calc(100% - 2 * clamp(20px, 5vw, 48px)));
-  height: 1px;
-  background: rgba(var(--line-rgb), 0.16);
-  content: '';
-  transform: translateX(-50%);
-}
-
-/* Home is the landing screen: it should fill the first view without forcing a
-   scroll to see the headline. svh rather than vh so a phone's collapsing
-   address bar does not leave a gap at the bottom, and the header's own height
-   is subtracted because the sticky header sits above this in normal flow
-   rather than floating over it.
-
-   The tab bar comes out of the padding, not out of the min-height. Both put
-   the content in the same place — box-sizing is border-box, so padding is
-   inside the floor either way — but only one of them says what is true:
-   min-height is how tall the panel is, padding is what is reserved inside it.
-   Subtracting the bar from the height instead made the panel stop short of the
-   bottom of the screen and still let content run underneath the bar. */
-#home {
-  display: flex;
-  align-items: center;
-  min-height: calc(100svh - var(--header-height));
-  padding-top: var(--space-7);
-  padding-bottom: calc(var(--space-8) + var(--tab-bar-space));
-}
-
-#home > .well {
-  width: 100%;
-}
-
-/* The page's closing rhythm. The tab bar is not this section's problem any
-   more — .stage reserves it for everything that scrolls. */
 #contact {
   padding-bottom: var(--space-9);
 }
 
-/* The phone shell: narrow, or short-and-touch.
-
-   Width alone was wrong, and one device proved it. An iPhone 15 Pro Max in
-   landscape is 932 CSS px wide — above 920 — so it took the desktop bar: the
-   bottom tab bar vanished, --tab-bar-space went to 0, and the only navigation
-   left was five 34px-tall nav links on a 430px-tall touch screen, sitting
-   under the display cutout. The second branch catches it by asking what the
-   device is rather than how wide its window happens to be.
-
-   470, and the unit is the whole reason it is not a rounder number: the
-   `height` media feature reports the initial containing block — the screen
-   MINUS the browser's own chrome — not the screen. Measured that way,
-   landscape phones top out around 392 (a Pixel 9 Pro XL's 448 less a 56px
-   toolbar) and the shortest tablet is the Android 7-inch class at roughly 504
-   (a 600px panel less a tablet tab strip). 470 sits in that gap with about
-   70px either side. Taking the number from screen heights instead would have
-   landed near 560, which fires permanently on a 1024x600 tablet and pins a
-   five-tab phone bar across it.
-
-   `pointer: coarse` reports the primary input, so a laptop with a touchscreen
-   and a trackpad stays `fine` and keeps the desktop shell however short its
-   window is dragged. A short desktop window is a short desktop window.
-
-   The query is stated three times — here, components/tab-bar.css, and
-   layout/header.css — because three separate things answer to it: the space
-   reserved for the bar, the bar showing itself, and the header slimming down.
-   It is one question with one answer, and the three must not drift apart. */
+/* Phone app shell: below 920px, or short landscape touch screens. */
 @media (width < 920px), ((height < 470px) and (pointer: coarse)) {
-  /* The bar's footprint is live exactly where the bar is. */
   :root {
-    --tab-bar-space: calc(var(--tab-bar-height) + env(safe-area-inset-bottom, 0));
+    --tab-bar-space: calc(var(--tab-bar-height) + env(safe-area-inset-bottom, 0px));
   }
 
   html {
-    scroll-padding-top: calc(
-      var(--header-height-phone) + env(safe-area-inset-top, 0) + var(--space-4)
-    );
+    scroll-padding-top: calc(var(--header-height-phone) + env(safe-area-inset-top, 0px));
   }
 
+  .page-section {
+    padding-block: var(--space-5) var(--space-7);
+  }
+
+  /* No forced 100svh min-height and no redundant --tab-bar-space here
+     (.stage already reserves it), eliminating mobile bottom void. */
   #home {
-    min-height: calc(100svh - var(--header-height-phone) - env(safe-area-inset-top, 0));
-    padding-top: var(--space-6);
+    min-height: 0;
+    padding-top: var(--space-5);
+    padding-bottom: var(--space-7);
   }
 }
 
-/* A phone held sideways has little height to give, so the bar drops to 56px
-   there. Only the shell's second branch: a narrow phone upright keeps the
-   full bar. --tab-bar-space follows, because it is computed from this. */
 @media ((height < 470px) and (pointer: coarse)) {
   :root {
     --tab-bar-height: 56px;
   }
 }
 
-/* A dialog owns the screen while it is open, and the page behind it must not
-   scroll underneath.
-
-   The lock has to name html, not body, and the reason is four rules up this
-   file: overflow on body only reaches the viewport when the ROOT element's
-   own overflow is visible, and `overflow-x: clip` above means it is not. The
-   old `body.is-modal-open { overflow: hidden }` therefore did nothing at all
-   — measured, 1200px of wheel with the certificate lightbox open scrolled the
-   page 1200px, on every viewport. Worst on touch, where the lightbox covers
-   the whole screen and the page slides invisibly under the finger.
-
-   :has() rather than moving the class to documentElement, so the component
-   keeps putting its one class in one place and the scroller's business stays
-   in the file that owns the scroller.
-
-   clip rather than hidden: hidden would make the viewport a scroll container
-   again, which is exactly what the note on overflow-x above says breaks the
-   sticky header. */
+/* Lock viewport scroll while any modal or dialog sheet is open. */
 html:has(> body.is-modal-open) {
   overflow-y: clip;
 }

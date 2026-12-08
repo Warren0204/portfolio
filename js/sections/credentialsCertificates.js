@@ -1,6 +1,5 @@
-/* The Certifications view, and the zoom dialog its proof image opens into.
-   A certification with an image renders as a featured row with a click-to-
-   enlarge proof; without one it renders as a compact card. */
+/* Certifications list with green earned badges, >= 44px direct verify links,
+   and untouched .modal--zoom certificate lightbox. */
 
 import { el } from '../core/dom.js';
 import { createBadge } from '../components/badge.js';
@@ -50,8 +49,6 @@ function openCertificateZoom(certification) {
     variant: 'zoom',
     label: credentialsCopy.zoomLabel,
     header: createZoomHeader(certification, close),
-    // The certificate itself is not dead space: clicking it should let you
-    // keep reading it, not dismiss what you just opened.
     body: el('img', {
       class: 'zoom__image',
       attrs: {
@@ -76,8 +73,6 @@ function createFeaturedCertification(certification) {
       el('img', {
         class: 'certificate__image',
         attrs: {
-          // src stays the full scan, so a browser without srcset support
-          // still gets a correct image rather than none.
           src: certification.image.src,
           srcset: certification.image.thumbSrcset,
           sizes: certification.image.thumbSizes,
@@ -94,15 +89,33 @@ function createFeaturedCertification(certification) {
     ]
   );
 
+  const meta = el('div', { class: 'certificate__meta' }, [
+    createBadge({ text: certification.status, tone: 'ok' }),
+    certification.verify
+      ? el(
+          'p',
+          { class: 'certificate__verify-wrap' },
+          el(
+            'a',
+            {
+              class: 'certificate__verify',
+              attrs: { href: certification.verify, target: '_blank', rel: 'noopener noreferrer' },
+            },
+            [credentialsCopy.verifyLabel, createIcon('external', 14, { inline: true })]
+          )
+        )
+      : null,
+  ]);
+
   return createCard({
     modifier: 'certificate',
     children: [
       el('div', { class: 'certificate__body' }, [
         createSectionEyebrow({ text: certification.scope }),
-        el('h3', { class: 'certificate__title', text: certification.title }),
+        el('h4', { class: 'certificate__title', text: certification.title }),
         el('p', { class: 'certificate__issuer', text: certification.issuer }),
         el('p', { class: 'prose', text: certification.why }),
-        createBadge({ text: certification.status }),
+        meta,
       ]),
       thumbnail,
     ],
@@ -116,7 +129,7 @@ function createCompactCertification(certification) {
       createSectionEyebrow({ text: certification.scope }),
       el('p', { class: 'certificate__title', text: certification.title }),
       el('p', { class: 'certificate__issuer', text: certification.issuer }),
-      createBadge({ text: certification.status }),
+      createBadge({ text: certification.status, tone: 'ok' }),
     ],
   });
 }
@@ -127,7 +140,6 @@ export function createCertificationsView() {
   const compact = certifications.filter((entry) => !entry.image);
 
   return el('div', { class: 'certificates' }, [
-    el('h3', { class: 'credentials__subheading', text: credentialsCopy.certificationsHeading }),
     ...featured.map(createFeaturedCertification),
     compact.length
       ? el('div', { class: 'certificates__grid' }, compact.map(createCompactCertification))

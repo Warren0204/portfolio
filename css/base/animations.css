@@ -146,3 +146,14 @@
     transform: scale(1);
   }
 }
+
+/* Home core stack marquee: translates one full group width seamlessly. */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}

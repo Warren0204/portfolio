@@ -1,10 +1,5 @@
-/* Chip: a mono tag. With a recognised tool name it gains the logo variant and
-   carries that product's mark. Maps a label to an asset path — presentation,
-   not copy, so it belongs here rather than in js/data/.
-
-   A caller can decline the mark with `mark: false`, for a block that should
-   read as one uniform inventory rather than a row where the few labels that
-   happen to be in the map above are singled out by carrying a logo. */
+/* Chip and shared product mark helper. Maps recognised tool labels to local
+   192x192 pure VP8 WebP marks under /assets/img/logos/. */
 
 import { el } from '../core/dom.js';
 
@@ -19,46 +14,63 @@ const LOGO_SLUG_BY_LABEL = Object.freeze({
   'Word automation': 'word',
   'Microsoft Forms': 'forms',
   JavaScript: 'javascript',
+  TypeScript: 'typescript',
   React: 'react',
   Firebase: 'firebase',
   SQL: 'sql',
   Python: 'python',
+  'Claude Code': 'claude-code',
+  Antigravity: 'antigravity',
 });
 
-/* Internal: createChip is the only thing that needs a mark, and a caller
-   building its own <img> would bypass the sizing rules in chip.css.
-   @returns {string|null} asset path for a tool label, or null when unknown. */
 function logoPathFor(label) {
   const slug = LOGO_SLUG_BY_LABEL[label];
   return slug ? `/assets/img/logos/${slug}.webp` : null;
 }
 
 /**
+ * Build a decorative product mark <img> for a recognised tool label.
+ *
+ * @param {string} label
+ * @param {object} [options]
+ * @param {number} [options.size] Intrinsic and rendered square size in px.
+ * @param {boolean} [options.eager] Load eagerly for above-the-fold marks.
+ * @param {string} [options.className]
+ * @returns {HTMLElement|null}
+ */
+export function createToolMark(label, { size = 20, eager = false, className = 'chip__logo' } = {}) {
+  const logo = logoPathFor(label);
+  if (!logo) return null;
+
+  return el('img', {
+    class: className,
+    attrs: {
+      src: logo,
+      alt: '',
+      'aria-hidden': 'true',
+      loading: eager ? 'eager' : 'lazy',
+      decoding: 'async',
+      width: size,
+      height: size,
+    },
+  });
+}
+
+/**
  * @param {object} props
  * @param {string} props.label
- * @param {'sm'|'md'} [props.size] md carries a larger mark, used on Home.
+ * @param {'sm'|'md'} [props.size] md carries a 22px mark for Home marquee.
  * @param {boolean} [props.mark] False renders plain text with no product mark.
+ * @param {boolean} [props.eager] Load product mark eagerly.
  * @returns {HTMLElement}
  */
-export function createChip({ label, size = 'sm', mark = true }) {
-  const logo = mark ? logoPathFor(label) : null;
-  const classes = ['chip'];
-  if (logo) classes.push('chip--logo', `chip--${size}`);
-
-  const logoImage = logo
-    ? el('img', {
-        class: 'chip__logo',
-        attrs: {
-          src: logo,
-          alt: '',
-          'aria-hidden': 'true',
-          loading: size === 'md' ? 'eager' : 'lazy',
-          decoding: 'async',
-          width: size === 'md' ? 26 : 22,
-          height: size === 'md' ? 26 : 22,
-        },
-      })
+export function createChip({ label, size = 'sm', mark = true, eager = false }) {
+  const markSize = size === 'md' ? 22 : 20;
+  const logoImage = mark
+    ? createToolMark(label, { size: markSize, eager: eager || size === 'md' })
     : null;
+  const classes = ['chip'];
+  if (logoImage) classes.push('chip--logo', `chip--${size}`);
 
   return el('span', { class: classes.join(' ') }, [
     logoImage,

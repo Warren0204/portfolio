@@ -107,12 +107,16 @@
   transform: scale(0.94);
 }
 
-/* Credentials is 57px wide at 11px and a 320px screen gives a tab 56px of
-   room, measured from the face's advance widths. Half a point less fits with
-   a pixel to spare; from 360px the tab has the room. */
+/* Keep strict 11px type floor below 360px while fitting Credentials comfortably
+   inside a 64px column at 320px via tighter inline padding and tracking. */
 @media (width < 360px) {
+  .tab-bar__tab {
+    padding-inline: 2px;
+  }
+
   .tab-bar__label {
-    font-size: 10.5px;
+    font-size: 11px;
+    letter-spacing: -0.02em;
   }
 }
 

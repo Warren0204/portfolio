@@ -1,14 +1,6 @@
-/* The fixed section bar.
-
-   Nav entries stay real links to their hash routes, so they behave like links —
-   middle-click, copy link, open in a new tab. The click handler only takes over
-   the plain left-click, to trade the browser's instant jump for a smooth
-   scroll; anything with a modifier key falls through to the browser untouched.
-
-   The hairline under the bar is scroll progress through the whole page. On a
-   document this tall it is the only thing telling a reader how much is left,
-   and it is deliberately not gated on the motion preference: it reports a
-   position rather than performing an animation. */
+/* Sticky section header. Wordmark, section nav, Linear-style availability
+   pill, theme toggle, and full-bleed scroll progress hairline. Inner row
+   aligns cleanly onto the shared .well axis. */
 
 import { el, isModifiedClick } from '../core/dom.js';
 import { createThemeToggle } from './themeToggle.js';
@@ -27,8 +19,6 @@ export function createHeader({ mount, store, onNavigate }) {
   const wordmark = el(
     'a',
     {
-      // `target` is the 44px accessibility floor from css/utilities/a11y.css.
-      // The wordmark is the one control on a phone header that was under it.
       class: 'header__wordmark target',
       attrs: { href: chapters[0].route, 'aria-label': profile.homeLabel },
       on: {
@@ -44,8 +34,6 @@ export function createHeader({ mount, store, onNavigate }) {
         class: 'header__mark',
         attrs: { src: '/assets/favicon/favicon.svg', alt: '', width: 26, height: 26 },
       }),
-      // Both are rendered and one is shown per breakpoint, so the wordmark never
-      // has to reflow or re-measure when the viewport changes.
       el('span', { class: 'header__name header__name--full', text: profile.name }),
       el('span', { class: 'header__name header__name--short', text: profile.shortName }),
     ]
@@ -73,19 +61,6 @@ export function createHeader({ mount, store, onNavigate }) {
     links
   );
 
-  /* The availability chip. Same fact as the contact section's chip and read
-     from the same object in js/data/profile.js, so the two can never drift.
-
-     Shown from 1080px only. Measured, not guessed: the bar has 37px of slack
-     at 920px and 71px at 1080px, and this needs about 130px. It fits at 1080
-     because the wordmark drops to the short name from 1280px down, which frees
-     108px, see css/layout/header.css. Below 1080px it is hidden outright
-     rather than collapsed to a bare dot: an unlabelled dot tells a sighted
-     visitor nothing, and it would be a third tab stop to Contact alongside the
-     nav link and the bottom tab bar.
-
-     The dot it used to open with is gone. The label was always the thing that
-     said what the chip meant. */
   const contactIndex = chapters.findIndex((chapter) => chapter.id === 'contact');
   const availability = el(
     'a',
@@ -103,7 +78,7 @@ export function createHeader({ mount, store, onNavigate }) {
         },
       },
     },
-    el('span', { class: 'header__availability-label', text: profile.availability.short })
+    el('span', { class: 'header__availability-pill', text: profile.availability.short })
   );
 
   const themeToggle = createThemeToggle({ store });
@@ -113,6 +88,8 @@ export function createHeader({ mount, store, onNavigate }) {
     themeToggle.element,
   ]);
 
+  const inner = el('div', { class: 'well header__inner' }, [wordmark, controls]);
+
   const progressBar = el('span', { class: 'header__progress-bar' });
   const progress = el(
     'span',
@@ -120,7 +97,7 @@ export function createHeader({ mount, store, onNavigate }) {
     progressBar
   );
 
-  mount.replaceChildren(wordmark, controls, progress);
+  mount.replaceChildren(inner, progress);
 
   function markCurrent(index) {
     links.forEach((link, linkIndex) => {

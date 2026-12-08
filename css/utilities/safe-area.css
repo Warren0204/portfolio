@@ -1,39 +1,41 @@
-/* The display cutout.
+/* Display cutout and home-indicator safe areas. Strictly the final @import in
+   css/main.css so these longhands outrank component padding shorthands.
 
-   index.html sets viewport-fit=cover, so the page paints edge to edge and the
-   physical inset becomes ours to answer. In portrait that inset is at the top
-   and the bottom, and the header, the tab bar, and the zoom lightbox each
-   already carry it. Turn the phone sideways and it moves to the sides — 47 to
-   59px on a notched iPhone — and nothing in this project answered that at
-   all: the wordmark, the first and last tab, the reading column, and the
-   certificate lightbox all painted underneath the cutout.
-
-   One rule, because it is one question. Every element that spans the full
-   width of the viewport states the gutter it wants as --edge-pad, in its own
-   file next to the rest of its layout, and this takes the larger of that and
-   the physical inset. Where there is no cutout every max() resolves to the
-   gutter itself and nothing moves, which is why this needs no media query and
-   no feature test.
-
-   THE INVARIANT, and it is load-bearing: this file is imported last, so these
-   longhands beat the padding shorthand of every rule below at equal
-   specificity — including rules inside media queries, which contribute no
-   specificity of their own. Any rule anywhere that sets inline padding on one
-   of these four selectors must therefore declare its own --edge-pad, or it
-   will silently lose to this one. .modal--zoom is the case that proves it:
-   it zeroes its padding so the lightbox sits flush against the screen edges,
-   and without an --edge-pad of its own it took the centred dialog's gutter
-   instead of running edge to edge. */
+   .header is intentionally omitted: .header__inner carries .well and owns the
+   horizontal safe-area gutter once so padding is never doubled. */
 
 :root {
   --safe-l: env(safe-area-inset-left, 0px);
   --safe-r: env(safe-area-inset-right, 0px);
 }
 
-.header,
 .tab-bar,
 .well,
 .modal {
   padding-right: max(var(--edge-pad, 0px), var(--safe-r));
   padding-left: max(var(--edge-pad, 0px), var(--safe-l));
+}
+
+.modal-sheet__header {
+  padding-right: max(var(--space-6), var(--safe-r));
+  padding-left: max(var(--space-6), var(--safe-l));
+}
+
+.modal-sheet__body {
+  padding-right: max(var(--space-6), var(--safe-r));
+  padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
+  padding-left: max(var(--space-6), var(--safe-l));
+}
+
+@media (width < 920px) {
+  .modal-sheet__header {
+    padding-right: max(var(--space-4), var(--safe-r));
+    padding-left: max(var(--space-4), var(--safe-l));
+  }
+
+  .modal-sheet__body {
+    padding-right: max(var(--space-4), var(--safe-r));
+    padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+    padding-left: max(var(--space-4), var(--safe-l));
+  }
 }

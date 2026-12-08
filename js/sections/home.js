@@ -1,92 +1,88 @@
-/* Home. The landing screen: who this is, what he does, proof, and the one
-   thing to do next.
+/* Home section: positioning intro, portrait (with >= 640px parallax guard),
+   2 CTAs, frameless KPI row, and 12-tool Core Stack marquee. */
 
-   Ordered for the phone and re-placed by grid areas above 900px, so neither
-   arrangement is the accidental by-product of the other. The three "explore"
-   shortcut cards that used to close this section are gone — on a single
-   scrolling page they were a second navigation for destinations the visitor
-   reaches by doing nothing at all. */
-
-import { el } from '../core/dom.js';
-import { createTypewriter } from '../components/typewriter.js';
-import { createChip } from '../components/chip.js';
+import { el, on } from '../core/dom.js';
+import { BREAKPOINTS } from '../core/constants.js';
 import { createImageFrame } from '../components/imageFrame.js';
-import { parallax, revealNow, revealOnScroll } from '../core/animate.js';
+import { parallax, revealNow } from '../core/animate.js';
 import { profile } from '../data/profile.js';
-import { heroTools } from '../data/skills.js';
-import { createActions, createHeadline, createStats } from './homeIntro.js';
+import { createActions, createHeadline, createStats, createToolsMarquee } from './homeIntro.js';
 
 /**
  * @param {object} options
- * @param {(index: number) => void} options.onNavigate Moves the page to a
- *   chapter by index, for the two calls to action that jump down the page.
+ * @param {(index: number) => void} options.onNavigate
  * @returns {{ element: HTMLElement, armReveal: () => void, destroy: () => void }}
  */
 export function createHomeSection({ onNavigate }) {
-  const typewriter = createTypewriter({ phrases: profile.heroPhrases });
+  const roleLine = el('div', { class: 'home__eyebrow' }, [
+    el('p', { class: 'eyebrow eyebrow--accent home__role', text: profile.role }),
+    el('p', { class: 'eyebrow eyebrow--muted home__location', text: profile.portrait.location }),
+  ]);
+
   const headline = createHeadline();
   const summary = el('p', { class: 'home__summary', text: profile.summary });
   const actions = createActions({ onNavigate });
-
-  const tools = el(
-    'div',
-    { class: 'home__tools' },
-    heroTools.map((tool) => createChip({ label: tool, size: 'md' }))
-  );
+  const stats = createStats();
+  const tools = createToolsMarquee();
 
   const portrait = createImageFrame({
     src: profile.portrait.src,
     alt: profile.portrait.alt,
     width: profile.portrait.width,
     height: profile.portrait.height,
+    caption: profile.portrait.location,
     figureLabel: profile.portrait.figureLabel,
     eager: true,
   });
 
-  const stats = createStats();
-
-  /* Three blocks rather than two, and the split is load-bearing.
-
-     On a phone this is the reading order: who is speaking, then the face, then
-     what he does and what to do about it. Keeping the portrait inside one long
-     lead column pushed it below everything — a visitor on a 390px screen met
-     six paragraphs before they met a person.
-
-     Above 900px the grid puts intro and body in the left column and spans the
-     portrait down the right, so the desktop composition is unchanged and
-     neither layout is the accidental by-product of the other. */
-  const element = el('div', { class: 'well well--home home' }, [
+  const element = el('div', { class: 'well home' }, [
     el('div', { class: 'home__hero' }, [
-      el('div', { class: 'home__intro' }, [typewriter.element, headline.element]),
+      el('div', { class: 'home__intro' }, [roleLine, headline.element]),
       el('div', { class: 'home__portrait' }, portrait),
-      el('div', { class: 'home__body' }, [summary, actions, tools]),
+      el('div', { class: 'home__body' }, [summary, actions]),
     ]),
     stats.element,
+    tools,
   ]);
 
+  const desktopQuery = window.matchMedia(`(min-width: ${BREAKPOINTS.heroColumns}px)`);
+  let parallaxHandle = null;
+  let stopQuery = null;
   let reveals = [];
+  let armed = false;
+
+  function syncParallax(matches) {
+    if (parallaxHandle) {
+      parallaxHandle.destroy();
+      parallaxHandle = null;
+      portrait.style.removeProperty('transform');
+    }
+    if (armed && matches) {
+      parallaxHandle = parallax(portrait, 36);
+    }
+  }
 
   return {
     element,
 
-    /* Armed by the caller once the preloader is out of the way. Arming at
-       construction would spend the entrance behind the curtain, where nobody
-       is there to see it. */
     armReveal() {
+      armed = true;
       reveals = [
-        // The hero is already on screen, so it plays rather than waits. Words
-        // first and tightly staggered: the headline should read as one line
-        // assembling, not as thirteen separate arrivals.
-        revealNow(headline.words, { y: 34, stagger: 0.035, duration: 0.7 }),
-        revealNow(typewriter.element, { delay: 0.1, y: 14 }),
-        revealNow([summary, actions, tools], { delay: 0.35, stagger: 0.1 }),
-        parallax(portrait, 50),
-        revealOnScroll(stats.items, { trigger: stats.element, y: 24, stagger: 0.09 }),
+        revealNow(headline.words, { y: 28, stagger: 0.032, duration: 0.65 }),
+        revealNow(roleLine, { delay: 0.08, y: 12 }),
+        revealNow([summary, actions], { delay: 0.28, stagger: 0.08 }),
+        revealNow(stats.items, { delay: 0.36, y: 18, stagger: 0.07 }),
+        revealNow(tools, { delay: 0.44, y: 14 }),
       ];
+
+      syncParallax(desktopQuery.matches);
+      stopQuery = on(desktopQuery, 'change', (event) => syncParallax(event.matches));
     },
 
     destroy() {
-      typewriter.destroy();
+      if (stopQuery) stopQuery();
+      if (parallaxHandle) parallaxHandle.destroy();
+      portrait.style.removeProperty('transform');
       reveals.forEach((reveal) => reveal.destroy());
     },
   };

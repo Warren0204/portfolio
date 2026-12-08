@@ -58,6 +58,13 @@ const PATHS = Object.freeze({
   /* A medal over a swallow-tailed ribbon. */
   award:
     'M12 2.5a6.5 6.5 0 1 1 0 13a6.5 6.5 0 1 1 0-13Zm0 2a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0-9ZM8.5 14.2h7L17 22l-5-2.8L7 22l1.5-7.8Z',
+
+  /* Padlock for NDA disclosure controls. */
+  lock: 'M7 10V7a5 5 0 0 1 10 0v3h1.5A1.5 1.5 0 0 1 20 11.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20.5v-9A1.5 1.5 0 0 1 5.5 10H7Zm2 0h6V7a3 3 0 0 0-6 0v3Zm-3 2v8h12v-8H6Z',
+
+  /* Downward chevron for disclosures and accordions. */
+  chevron:
+    'M6.7 9.3a1 1 0 0 1 1.4 0L12 13.17l3.88-3.87a1 1 0 1 1 1.42 1.41l-4.59 4.59a1 1 0 0 1-1.42 0L6.7 10.71a1 1 0 0 1 0-1.41Z',
 });
 
 /**
