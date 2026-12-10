@@ -27,6 +27,23 @@
   padding-left: max(var(--space-6), var(--safe-l));
 }
 
+.modal-sheet--cert .modal-sheet__body {
+  padding-right: 0;
+  padding-bottom: 0;
+  padding-left: 0;
+}
+
+.cert-modal__canvas {
+  padding-right: max(var(--space-5), var(--safe-r));
+  padding-left: max(var(--space-5), var(--safe-l));
+}
+
+.cert-modal__footer {
+  padding-right: max(var(--space-6), var(--safe-r));
+  padding-bottom: calc(var(--space-2) + env(safe-area-inset-bottom, 0px));
+  padding-left: max(var(--space-6), var(--safe-l));
+}
+
 @media (width < 920px) {
   .modal-sheet__header {
     padding-right: max(var(--space-4), var(--safe-r));
@@ -36,6 +53,23 @@
   .modal-sheet__body {
     padding-right: max(var(--space-4), var(--safe-r));
     padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+    padding-left: max(var(--space-4), var(--safe-l));
+  }
+
+  .modal-sheet--cert .modal-sheet__body {
+    padding-right: 0;
+    padding-bottom: 0;
+    padding-left: 0;
+  }
+
+  .cert-modal__canvas {
+    padding-right: max(var(--space-3), var(--safe-r));
+    padding-left: max(var(--space-3), var(--safe-l));
+  }
+
+  .cert-modal__footer {
+    padding-right: max(var(--space-4), var(--safe-r));
+    padding-bottom: calc(var(--space-2) + env(safe-area-inset-bottom, 0px));
     padding-left: max(var(--space-4), var(--safe-l));
   }
 }

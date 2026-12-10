@@ -65,6 +65,14 @@ const PATHS = Object.freeze({
   /* Downward chevron for disclosures and accordions. */
   chevron:
     'M6.7 9.3a1 1 0 0 1 1.4 0L12 13.17l3.88-3.87a1 1 0 1 1 1.42 1.41l-4.59 4.59a1 1 0 0 1-1.42 0L6.7 10.71a1 1 0 0 1 0-1.41Z',
+
+  /* Magnifying glass with plus: enlarges document inspection view to 2x. */
+  zoomIn:
+    'M10.5 3a7.5 7.5 0 1 1 0 15a7.5 7.5 0 1 1 0-15Zm0 2a5.5 5.5 0 1 0 0 11a5.5 5.5 0 1 0 0-11ZM16 14.6l5 5-1.4 1.4-5-5 1.4-1.4ZM9.6 7.5h1.8v2.1h2.1v1.8h-2.1v2.1H9.6v-2.1H7.5V9.6h2.1V7.5Z',
+
+  /* Magnifying glass with minus: resets document inspection view to 1x fit. */
+  zoomOut:
+    'M10.5 3a7.5 7.5 0 1 1 0 15a7.5 7.5 0 1 1 0-15Zm0 2a5.5 5.5 0 1 0 0 11a5.5 5.5 0 1 0 0-11ZM16 14.6l5 5-1.4 1.4-5-5 1.4-1.4ZM7.5 9.6h6v1.8h-6V9.6Z',
 });
 
 /**

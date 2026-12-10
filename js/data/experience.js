@@ -24,6 +24,17 @@ export const roles = Object.freeze([
       body: 'In respect of the non-disclosure agreement signed for this internship, what follows is the architecture of each system and its process flow only. No screenshots, records, data, or working copies of the systems themselves are shown anywhere on this site.',
     }),
 
+    certificate: Object.freeze({
+      pillLabel: 'Certificate of completion',
+      eyebrow: 'Verified completion',
+      title: 'Internship Certificate of Completion',
+      meta: '500 hours · Issued May 22, 2026',
+      src: '/assets/img/experience/benchmark365-certificate.webp',
+      width: 2338,
+      height: 1700,
+      alt: 'Certificate of Completion awarded to Warren Villagonzalo Gallardo for completing 500 hours of the HR and IT Internship Program with Benchmark365, issued May 22, 2026',
+    }),
+
     systems: Object.freeze([
       Object.freeze({
         id: 'contract-studio',
@@ -506,5 +517,16 @@ export const experienceCopy = Object.freeze({
     notes: 'What made it hold',
     status: 'Status',
     diagram: 'How it fits together',
+  }),
+  certDialog: Object.freeze({
+    closeAria: 'Close completion certificate viewer',
+    zoomInScale: '2x',
+    zoomInWord: 'Zoom',
+    zoomOutScale: '1x',
+    zoomOutWord: 'Fit',
+    zoomInAria: '2x zoom on certificate',
+    zoomOutAria: '1x fit certificate to screen',
+    zoomHint: 'Double-tap or click image to toggle zoom',
+    zoomedHint: 'Scroll or drag to pan · Double-tap or click to fit',
   }),
 });

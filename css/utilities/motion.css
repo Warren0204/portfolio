@@ -36,6 +36,8 @@
   .certificate__thumb:active,
   .project-spotlight__tile:active,
   .experience-overview__item:active,
+  .cert-pill:active,
+  .cert-modal__zoom:active,
   .nda-pill:active {
     transform: none;
   }

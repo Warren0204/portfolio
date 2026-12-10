@@ -257,6 +257,157 @@
     max-height: 88vh;
     max-height: min(88dvh, 760px);
   }
+
+  .modal-sheet--cert {
+    width: min(1040px, calc(100% - 48px));
+    height: 88vh;
+    height: min(88dvh, 840px);
+    max-height: 88vh;
+    max-height: min(88dvh, 840px);
+  }
+}
+
+/* Completion certificate inspection modal (.modal-sheet--cert). */
+.modal-sheet--cert .modal-sheet__header {
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+
+.modal-sheet--cert .modal-sheet__heading {
+  flex: 1 1 auto;
+}
+
+.modal-sheet--cert .modal-sheet__subtitle {
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+
+.modal-sheet--cert .modal-sheet__body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+}
+
+.cert-modal__zoom {
+  display: inline-flex;
+  flex: none;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    border-color var(--duration-fast),
+    background var(--duration-fast),
+    color var(--duration-fast);
+}
+
+.cert-modal__zoom:hover,
+.cert-modal__zoom:focus-visible {
+  border-color: rgba(var(--accent-rgb), 0.55);
+  background: rgba(var(--accent-rgb), 0.1);
+  color: var(--accent-ink);
+}
+
+.cert-modal__zoom[aria-pressed='true'] {
+  border-color: rgba(var(--accent-rgb), 0.6);
+  background: var(--tab-bar-pill);
+  color: var(--accent-ink);
+}
+
+.cert-modal__zoom-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.cert-modal__stage {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--seg-track);
+  overscroll-behavior: contain;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+
+.cert-modal__stage[data-zoomed='true'] {
+  overflow: auto;
+}
+
+.cert-modal__canvas {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--space-5);
+}
+
+.cert-modal__stage[data-zoomed='true'] .cert-modal__canvas {
+  flex: none;
+  width: max-content;
+  height: max-content;
+  min-width: 100%;
+  min-height: 100%;
+  margin: auto;
+}
+
+.cert-modal__image {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  min-width: 0;
+  min-height: 0;
+  width: auto;
+  height: auto;
+  border: 1px solid rgba(var(--line-rgb), 0.14);
+  border-radius: var(--radius-sm);
+  background: var(--surface-logo);
+  box-shadow: var(--shadow-md);
+  object-fit: contain;
+  cursor: zoom-in;
+  user-select: none;
+}
+
+.cert-modal__stage[data-zoomed='true'] .cert-modal__image {
+  max-width: none;
+  max-height: none;
+  height: auto;
+  cursor: grab;
+}
+
+.cert-modal__stage[data-dragging='true'] .cert-modal__image {
+  cursor: grabbing;
+}
+
+.cert-modal__footer {
+  flex: none;
+  padding: var(--space-2) var(--space-6);
+  border-top: var(--line);
+  background: var(--surface-1);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  letter-spacing: 0.06em;
+  text-align: center;
 }
 
 /* Mobile bottom sheet below 920px. */
@@ -314,21 +465,65 @@
   .modal-sheet--booking .modal-sheet__body {
     padding-top: var(--space-4);
   }
+
+  .modal-sheet--cert .modal-sheet__bar {
+    gap: var(--space-2);
+  }
+
+  .modal-sheet--cert .modal-sheet__header {
+    padding-top: var(--space-2);
+    padding-bottom: var(--space-3);
+  }
+
+  .modal-sheet--cert .modal-sheet__title {
+    font-size: 16.5px;
+  }
+
+  .cert-modal__canvas {
+    padding: var(--space-3);
+  }
+
+  .cert-modal__footer {
+    padding: var(--space-2) var(--space-4);
+  }
+}
+
+@media (width < 520px) {
+  .modal-sheet--cert .modal-sheet__eyebrow {
+    display: none;
+  }
+}
+
+@media (width < 380px) {
+  .cert-modal__zoom {
+    padding: 0 var(--space-2);
+  }
+
+  .cert-modal__zoom-word {
+    display: none;
+  }
 }
 
 /* Short touch landscape (e.g., 852x393): tighten vertical header chrome for
-   maximum calendar height without overriding safe-area insets. */
+   maximum calendar and certificate height without overriding safe-area insets. */
 @media (height < 470px) and (pointer: coarse) {
-  .modal-sheet--booking .modal-sheet__handle {
+  .modal-sheet--booking .modal-sheet__handle,
+  .modal-sheet--cert .modal-sheet__handle {
     margin-bottom: var(--space-2);
   }
 
-  .modal-sheet--booking .modal-sheet__header {
+  .modal-sheet--booking .modal-sheet__header,
+  .modal-sheet--cert .modal-sheet__header {
     padding-top: var(--space-2);
     padding-bottom: var(--space-2);
   }
 
   .modal-sheet--booking .modal-sheet__body {
     padding-top: var(--space-3);
+  }
+
+  .modal-sheet--cert .modal-sheet__eyebrow,
+  .modal-sheet--cert .modal-sheet__subtitle {
+    display: none;
   }
 }
