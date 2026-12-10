@@ -312,17 +312,32 @@
 
 /* hCaptcha widget container and narrow-phone scaling guard inside the card. */
 .contact-form__captcha {
+  display: flex;
+  flex: none;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
   min-height: 78px;
 }
 
-.contact-form__captcha:empty {
-  min-height: 0;
+.contact-form__captcha iframe {
+  display: block;
+  flex: none;
 }
 
-@media (width < 390px) {
+.contact-form__captcha:empty {
+  display: none;
+}
+
+@media (width < 380px) {
   .contact-form__captcha {
+    height: 64px;
+    min-height: 0;
     overflow: hidden;
-    transform: scale(0.84);
+  }
+
+  .contact-form__captcha iframe {
+    transform: scale(0.81);
     transform-origin: left center;
   }
 }
@@ -486,6 +501,7 @@ a.route .route__value {
   }
 
   .contact-form__form {
+    flex: 1;
     gap: var(--space-4);
     margin-top: var(--space-4);
   }
@@ -494,13 +510,17 @@ a.route .route__value {
     gap: 6px;
   }
 
+  .contact-form .field:has(.field__control--area) {
+    flex: 1 0 auto;
+  }
+
   .contact-form .field__control {
     padding: 11px var(--space-4);
   }
 
   .contact-form .field__control--area {
-    height: 118px;
-    min-height: 116px;
+    flex: 1 0 auto;
+    min-height: 184px;
   }
 
   .contact-booking {

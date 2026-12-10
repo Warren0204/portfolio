@@ -73,6 +73,8 @@ export function createContactForm() {
     attrs: { type: 'submit' },
   });
 
+  const actions = el('div', { class: 'contact-form__actions' }, [captchaSlot, submit]);
+
   /* One live region for the whole form. Announcing per-field errors here as
      well as beside the control would read every message twice. */
   const status = el('p', {
@@ -83,8 +85,7 @@ export function createContactForm() {
   const form = el('form', { class: 'contact-form__form', attrs: { novalidate: '' } }, [
     ...ordered.map((field) => field.element),
     honeypot,
-    captchaSlot,
-    submit,
+    actions,
     status,
   ]);
 
@@ -170,7 +171,9 @@ export function createContactForm() {
       { rootMargin: '400px 0px' }
     );
 
-    watcher.observe(captchaSlot);
+    /* Observe the visible actions row rather than captchaSlot itself, because
+       .contact-form__captcha:empty is display:none and never intersects. */
+    watcher.observe(actions);
   }
 
   /** Swap the form for a confirmation, with a way back to it. */

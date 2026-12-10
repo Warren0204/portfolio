@@ -116,15 +116,31 @@
   white-space: nowrap;
 }
 
-.contact-form__submit {
-  align-self: flex-start;
-  padding-inline: var(--space-6);
+.contact-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
 }
 
-/* One column on a phone means one full-width action. */
-@media (width < 560px) {
+.contact-form__submit {
+  flex: none;
+  padding-inline: var(--space-6);
+  white-space: nowrap;
+}
+
+/* Below 640px, stack cleanly with a full-width action below hCaptcha. */
+@media (width < 640px) {
+  .contact-form__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
   .contact-form__submit {
-    align-self: stretch;
+    width: 100%;
+    min-height: 48px;
   }
 }
 
