@@ -193,6 +193,14 @@
   text-wrap: balance;
 }
 
+.modal-sheet__subtitle {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
 .modal-sheet__close {
   display: inline-flex;
   flex: none;
@@ -223,6 +231,32 @@
   overflow-y: auto;
   padding: var(--space-6);
   overscroll-behavior: contain;
+}
+
+/* Booking scheduler sheet: 960px side-by-side desktop modal (>= 920px),
+   docked 92dvh bottom sheet below 920px. Header and body rules override only
+   block-start/block-end longhands so safe-area.css keeps control of left,
+   right, and bottom insets. */
+.modal-sheet--booking .modal-sheet__header {
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+
+.modal-sheet--booking .modal-sheet__heading {
+  flex: 1 1 auto;
+}
+
+.modal-sheet--booking .modal-sheet__body {
+  padding-top: var(--space-4);
+  touch-action: pan-y;
+}
+
+@media (width >= 920px) {
+  .modal-sheet--booking {
+    width: min(960px, calc(100% - 48px));
+    max-height: 88vh;
+    max-height: min(88dvh, 760px);
+  }
 }
 
 /* Mobile bottom sheet below 920px. */
@@ -263,5 +297,38 @@
 
   .modal-sheet__body {
     padding: var(--space-5) var(--space-4);
+  }
+
+  /* Keep the booking hint desktop-only so mid-widths (700-820px), landscape
+     phones (852x393), and portrait phones never wrap awkwardly or crowd the
+     calendar vertically. */
+  .modal-sheet--booking .modal-sheet__subtitle {
+    display: none;
+  }
+
+  .modal-sheet--booking .modal-sheet__header {
+    padding-top: var(--space-2);
+    padding-bottom: var(--space-3);
+  }
+
+  .modal-sheet--booking .modal-sheet__body {
+    padding-top: var(--space-4);
+  }
+}
+
+/* Short touch landscape (e.g., 852x393): tighten vertical header chrome for
+   maximum calendar height without overriding safe-area insets. */
+@media (height < 470px) and (pointer: coarse) {
+  .modal-sheet--booking .modal-sheet__handle {
+    margin-bottom: var(--space-2);
+  }
+
+  .modal-sheet--booking .modal-sheet__header {
+    padding-top: var(--space-2);
+    padding-bottom: var(--space-2);
+  }
+
+  .modal-sheet--booking .modal-sheet__body {
+    padding-top: var(--space-3);
   }
 }

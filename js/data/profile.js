@@ -161,6 +161,36 @@ export const profile = Object.freeze({
     honeypotLabel: 'Leave this field empty',
   }),
 
+  contactBooking: Object.freeze({
+    calLink: 'warren-gallardo/interview',
+    durations: Object.freeze([15, 30, 45, 60]),
+    defaultDuration: 15,
+    tabs: Object.freeze({ message: 'Send a message', book: 'Book a call' }),
+    tabsAria: 'Contact mode',
+    eyebrow: 'Book a call',
+    heading: 'Schedule a call',
+    durationLabel: 'Meeting length',
+    specPlatformsLabel: 'Platforms',
+    platformsNote:
+      'Google Meet, Zoom, or Cal Video. Using Microsoft Teams? Select "Somewhere else" in Location to paste your link.',
+    longSessionNote:
+      'For 45m or 60m sessions, select Google Meet, Cal Video, or "Somewhere else" for your Microsoft Teams or corporate Zoom link.',
+    specSchedulingLabel: 'Timezone & confirmation',
+    approvalNote:
+      'Times convert automatically to your local timezone. Requests require email verification and confirmation.',
+    ctaPrefix: 'Choose a ',
+    ctaSuffix: 'm time slot',
+    dialogTitle: 'Schedule a call',
+    dialogHint: 'Microsoft Teams? Choose "Somewhere else" in Location.',
+    dialogCloseAria: 'Close booking scheduler',
+    loadingLabel: 'Loading available slots...',
+    fallbackTitle: 'Booking calendar blocked by browser or network',
+    fallbackBody:
+      'Open the scheduling page directly to pick a 15m to 60m slot and confirm your meeting platform.',
+    openDirectLabel: 'Open booking page',
+    directBaseUrl: 'https://cal.com/',
+  }),
+
   themeToggleLabel: 'Switch between dark and light mode',
   themeLabels: Object.freeze({ light: 'LIGHT', dark: 'DARK' }),
   homeLabel: 'Warren Gallardo, home',

@@ -48,6 +48,20 @@
     color: var(--text);
   }
 
+  .contact-booking__pill:hover {
+    color: var(--muted);
+  }
+
+  .contact-booking__pill--selected:hover {
+    color: var(--text);
+  }
+
+  .modal-sheet__close:hover {
+    border: var(--line-strong);
+    background: var(--surface-2);
+    color: var(--text);
+  }
+
   .experience-overview__item:hover {
     border-color: rgba(var(--line-rgb), 0.09);
     background: var(--surface-1);
@@ -87,6 +101,7 @@
 .button:active,
 .card--interactive:active,
 .tabs__tab:active,
+.contact-booking__pill:active,
 .certificate__thumb:active,
 .project-spotlight__tile:active,
 .experience-overview__item:active,
@@ -100,6 +115,7 @@
 
 a,
 button,
-[role='tab'] {
+[role='tab'],
+[role='radio'] {
   -webkit-tap-highlight-color: transparent;
 }

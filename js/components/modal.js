@@ -1,5 +1,5 @@
 /* Dialog components: full-screen certificate lightbox (.modal--zoom) and native
-   <dialog class="modal-sheet"> for case studies. */
+   <dialog class="modal-sheet"> for case studies and booking. */
 
 import { el, on } from '../core/dom.js';
 import { trapFocus } from '../core/focusTrap.js';
@@ -60,13 +60,14 @@ export function createModal({
   };
 }
 
-export function createDialogModal({ id, title, eyebrow, closeAria, body, mount = document.body }) {
+export function createDialogModal(opts) {
+  const { id, title, eyebrow, subtitle, headerControl, closeAria, body, variant, onClose } = opts;
+  const mount = opts.mount || document.body;
   const titleId = `${id}-title`;
   let trigger = null;
   let trap = null;
-  const close = () => {
-    if (dialog.open) dialog.close();
-  };
+  let isOpen = false;
+  const close = () => dialog.open && dialog.close();
 
   const closeButton = el(
     'button',
@@ -78,42 +79,40 @@ export function createDialogModal({ id, title, eyebrow, closeAria, body, mount =
     createIcon('close', 18)
   );
 
+  const heading = el('div', { class: 'modal-sheet__heading' }, [
+    eyebrow
+      ? el('p', { class: 'eyebrow eyebrow--accent modal-sheet__eyebrow', text: eyebrow })
+      : null,
+    el('h2', { class: 'modal-sheet__title', text: title, attrs: { id: titleId } }),
+    subtitle ? el('p', { class: 'modal-sheet__subtitle', text: subtitle }) : null,
+  ]);
+
   const header = el('div', { class: 'modal-sheet__header' }, [
     el('span', { class: 'modal-sheet__handle', attrs: { 'aria-hidden': 'true' } }),
-    el('div', { class: 'modal-sheet__bar' }, [
-      el('div', { class: 'modal-sheet__heading' }, [
-        eyebrow
-          ? el('p', { class: 'eyebrow eyebrow--accent modal-sheet__eyebrow', text: eyebrow })
-          : null,
-        el('h2', { class: 'modal-sheet__title', text: title, attrs: { id: titleId } }),
-      ]),
-      closeButton,
-    ]),
+    el('div', { class: 'modal-sheet__bar' }, [heading, headerControl, closeButton]),
   ]);
 
   const bodyEl = el('div', { class: 'modal-sheet__body' }, body);
+  const sheetClass = variant ? `modal-sheet modal-sheet--${variant}` : 'modal-sheet';
   const dialog = el(
     'dialog',
     {
-      class: 'modal-sheet',
+      class: sheetClass,
       attrs: { id, 'aria-labelledby': titleId },
-      on: {
-        click: (event) => {
-          if (event.target === dialog) close();
-        },
-      },
+      on: { click: (event) => event.target === dialog && close() },
     },
     [header, bodyEl]
   );
 
   function teardown() {
-    if (trap) {
-      trap.release();
-      trap = null;
-    }
+    const wasOpen = isOpen;
+    isOpen = false;
+    trap?.release();
+    trap = null;
     document.body.classList.remove('is-modal-open');
     if (trigger instanceof HTMLElement && document.contains(trigger)) trigger.focus();
     trigger = null;
+    if (wasOpen) onClose?.();
   }
 
   const stopCancel = on(dialog, 'cancel', () => document.body.classList.remove('is-modal-open'));
@@ -126,9 +125,10 @@ export function createDialogModal({ id, title, eyebrow, closeAria, body, mount =
     body: bodyEl,
     open(source, { initialFocus } = {}) {
       trigger = source || document.activeElement;
+      isOpen = true;
       document.body.classList.add('is-modal-open');
       if (!dialog.open) dialog.showModal();
-      if (trap) trap.release();
+      trap?.release();
       trap = trapFocus(dialog);
       if (initialFocus instanceof HTMLElement) initialFocus.focus();
       else closeButton.focus();
@@ -137,7 +137,7 @@ export function createDialogModal({ id, title, eyebrow, closeAria, body, mount =
     destroy() {
       stopCancel();
       stopClose();
-      if (dialog.open) dialog.close();
+      close();
       teardown();
       dialog.remove();
     },

@@ -1,16 +1,20 @@
 /* Contact section: 04 / CONTACT heading, synced Available · GMT+8 card,
-   elevated hairline-bordered form card wrapping untouched contactForm.js,
-   and 1-tap direct routes. */
+   elevated hairline-bordered card with segmented tabs switching between the
+   untouched Web3Forms contactForm.js and the two-step Cal.com booking setup
+   panel, plus 1-tap direct routes. */
 
 import { el } from '../core/dom.js';
 import { createIcon } from '../components/icon.js';
 import { createSectionEyebrow } from '../components/sectionEyebrow.js';
 import { createSectionHead } from '../components/sectionHead.js';
-import { revealOnScroll } from '../core/animate.js';
+import { createTabs } from '../components/tabs.js';
+import { refreshTriggers, revealOnScroll } from '../core/animate.js';
 import { profile } from '../data/profile.js';
+import { createContactBooking } from './contactBooking.js';
 import { createContactForm } from './contactForm.js';
 
-const { contact, availability } = profile;
+const { contact, availability, contactBooking } = profile;
+const CARD_PANEL_ID = 'contact-card-panel';
 
 function createAvailability() {
   return el('div', { class: 'availability' }, [
@@ -69,7 +73,47 @@ export function createContactSection() {
 
   const availabilityCard = createAvailability();
   const form = createContactForm();
-  const formCard = el('div', { class: 'contact__form-card' }, form.element);
+  const booking = createContactBooking({ onLayoutChange: refreshTriggers });
+  booking.element.hidden = true;
+
+  const cardPanel = el(
+    'div',
+    {
+      class: 'contact__panel',
+      attrs: {
+        id: CARD_PANEL_ID,
+        role: 'tabpanel',
+        'aria-labelledby': `tab-${CARD_PANEL_ID}-message`,
+      },
+    },
+    [form.element, booking.element]
+  );
+
+  function showMode(id) {
+    const isBook = id === 'book';
+    form.element.hidden = isBook;
+    booking.element.hidden = !isBook;
+    cardPanel.setAttribute('aria-labelledby', `tab-${CARD_PANEL_ID}-${id}`);
+    refreshTriggers();
+  }
+
+  const modeTabs = createTabs({
+    items: [
+      { id: 'message', label: contactBooking.tabs.message },
+      { id: 'book', label: contactBooking.tabs.book },
+    ],
+    selectedId: 'message',
+    onSelect: showMode,
+    label: contactBooking.tabsAria,
+    panelId: CARD_PANEL_ID,
+    variant: 'equal',
+  });
+  modeTabs.element.classList.add('tabs--segmented');
+
+  const formCard = el('div', { class: 'contact__form-card' }, [
+    el('div', { class: 'contact__mode-tabs' }, modeTabs.element),
+    cardPanel,
+  ]);
   const routes = createRoutes();
 
   /* Natural DOM order matches mobile reading flow (head -> availability ->
@@ -92,7 +136,9 @@ export function createContactSection() {
     },
 
     destroy() {
+      modeTabs.destroy();
       form.destroy();
+      booking.destroy();
       reveals.forEach((reveal) => reveal.destroy());
     },
   };
