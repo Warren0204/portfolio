@@ -15,7 +15,9 @@
   }
 
   .modal-sheet,
-  .modal-sheet::backdrop {
+  .modal-sheet::backdrop,
+  .cv-viewer,
+  .cv-viewer::backdrop {
     transition: none !important;
     transform: none !important;
   }

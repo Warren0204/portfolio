@@ -73,3 +73,17 @@
     padding-left: max(var(--space-4), var(--safe-l));
   }
 }
+
+@media (width < 768px) {
+  .cv-viewer__bar {
+    padding-top: calc(var(--space-3) + env(safe-area-inset-top, 0px));
+    padding-right: max(var(--space-4), var(--safe-r));
+    padding-left: max(var(--space-4), var(--safe-l));
+  }
+
+  .cv-viewer__body {
+    padding-right: max(var(--space-3), var(--safe-r));
+    padding-bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+    padding-left: max(var(--space-3), var(--safe-l));
+  }
+}

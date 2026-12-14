@@ -59,18 +59,13 @@ export const profile = Object.freeze({
     viewerTitle: 'Warren Gallardo, CV',
     viewerDownload: 'Download PDF',
     viewerCloseAria: 'Close CV viewer',
-    pageAspectRatio: '1819 / 2573',
-    pageSizes: '(width >= 600px) min(888px, calc(100vw - 80px)), calc(100vw - 32px)',
+    pageWidth: 2550,
+    pageHeight: 3300,
+    pageAspectRatio: '2550 / 3300',
     pages: Object.freeze([
       Object.freeze({
         src: '/assets/img/cv/cv-page-1.webp',
-        srcset: '/assets/img/cv/cv-page-1-800.webp 800w, /assets/img/cv/cv-page-1.webp 1819w',
-        alt: 'CV page 1 of 2',
-      }),
-      Object.freeze({
-        src: '/assets/img/cv/cv-page-2.webp',
-        srcset: '/assets/img/cv/cv-page-2-800.webp 800w, /assets/img/cv/cv-page-2.webp 1819w',
-        alt: 'CV page 2 of 2',
+        alt: 'CV page 1 of 1',
       }),
     ]),
   }),
