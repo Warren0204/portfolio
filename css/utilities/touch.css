@@ -25,7 +25,8 @@
 .modal-sheet__close:active,
 .nda-pill:active,
 .diagram__action:active,
-.chip--stack:active {
+.chip--stack:active,
+.system-detail__pager-btn:active {
   transform: scale(0.97);
 }
 

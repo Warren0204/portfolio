@@ -1,50 +1,17 @@
-/* Experience detail panels: compact persistent role overview band, contextual
-   blueprint cockpit action control, and system detail panels docking the
-   interactive tech stack strip atop the one-shot SVG blueprint cockpit. */
+/* Experience detail panels: compact persistent role overview, 2-zone system
+   header with production/handover status, SVG blueprint cockpit, 2x2
+   architectural reading grid, and bottom Prev/Next system pager. */
 
 import { el } from '../core/dom.js';
 import { createBadge } from '../components/badge.js';
 import { createBulletList } from '../components/bulletList.js';
-import { createIcon } from '../components/icon.js';
 import { createSectionEyebrow } from '../components/sectionEyebrow.js';
 import { diagrams, experienceCopy } from '../data/experience.js';
+import { createCockpitAction, createSystemPager } from './experienceControls.js';
 import { createDiagram } from './experienceDiagram.js';
 import { createExperienceStack } from './experienceStack.js';
 
 const { eyebrows } = experienceCopy;
-
-function createCockpitAction() {
-  let handler = null;
-  const replayIcon = createIcon('replay', 13);
-  const clearIcon = createIcon('close', 13);
-  const label = el('span');
-  const pill = el('span', { class: 'diagram__action-pill' }, [replayIcon, label]);
-  const button = el(
-    'button',
-    {
-      class: 'diagram__action target',
-      attrs: { type: 'button' },
-      on: { click: () => handler?.() },
-    },
-    pill
-  );
-
-  function setPinned(isPinned) {
-    button.classList.toggle('diagram__action--clear', isPinned);
-    button.classList.toggle('diagram__action--replay', !isPinned);
-    button.setAttribute(
-      'aria-label',
-      isPinned ? experienceCopy.clearHighlightAria : experienceCopy.replayDiagramAria
-    );
-    label.textContent = isPinned
-      ? experienceCopy.clearHighlightLabel
-      : experienceCopy.replayDiagramLabel;
-    pill.replaceChildren(isPinned ? clearIcon : replayIcon, label);
-  }
-
-  setPinned(false);
-  return { button, setPinned, onAction: (fn) => (handler = fn) };
-}
 
 export function createRoleOverview(role) {
   return el('div', { class: 'experience__role-overview' }, [
@@ -60,7 +27,14 @@ export function createRoleOverview(role) {
   ]);
 }
 
-export function createSystemPanel(system, position, { animateEntry = false } = {}) {
+function createDetailCell(modifier, eyebrowProps, body) {
+  return el('div', { class: `system-detail__cell system-detail__cell--${modifier}` }, [
+    createSectionEyebrow(eyebrowProps),
+    body,
+  ]);
+}
+
+export function createSystemPanel(system, position, { animateEntry = false, onNavigate } = {}) {
   const diagram = system.diagram
     ? createDiagram(diagrams[system.diagram], system.diagramCaption, { immediate: animateEntry })
     : null;
@@ -69,54 +43,49 @@ export function createSystemPanel(system, position, { animateEntry = false } = {
     ? createExperienceStack({ tools: system.stack, diagram, action, animateEntry })
     : null;
 
-  const children = [
-    el('div', { class: 'system-detail__head' }, [
-      el('div', { class: 'system-detail__identity' }, [
-        el('span', { class: 'system__index', text: `${position.index} / ${position.total}` }),
-        createBadge({ text: experienceCopy.inProduction, tone: 'ok' }),
-      ]),
+  const header = el('div', { class: 'system-detail__head' }, [
+    el('div', { class: 'system-detail__intro' }, [
       el('h4', { class: 'system-detail__title', text: system.title }),
       system.impactHeadline
         ? el('p', { class: 'system-detail__headline', text: system.impactHeadline })
         : null,
       el('p', { class: 'system-detail__role', text: system.role }),
     ]),
-  ];
+    el('div', { class: 'system-detail__meta' }, [
+      createBadge({ text: experienceCopy.inProduction, tone: 'ok' }),
+      el('p', { class: 'system-detail__status-text', text: system.status }),
+    ]),
+  ]);
 
+  const children = [header];
   if (diagram && stack) diagram.mountToolbar(stack.element);
   if (diagram) children.push(diagram.element);
   else if (stack) children.push(stack.element);
 
-  children.push(
-    el('div', { class: 'system-detail__grid' }, [
-      el('div', { class: 'system-detail__column' }, [
-        createSectionEyebrow({ text: eyebrows.problem }),
-        el('p', { class: 'prose', text: system.problem }),
-        createSectionEyebrow({ text: eyebrows.solution }),
-        el('p', { class: 'prose', text: system.impact }),
-      ]),
-      el('div', { class: 'system-detail__column' }, [
-        createSectionEyebrow({ text: eyebrows.built }),
-        createBulletList({ items: system.built }),
-      ]),
-    ])
-  );
-
+  const cells = [
+    createDetailCell(
+      'problem',
+      { text: eyebrows.problem },
+      el('p', { class: 'prose', text: system.problem })
+    ),
+    createDetailCell(
+      'solution',
+      { text: eyebrows.solution, tone: 'accent' },
+      el('p', { class: 'prose', text: system.impact })
+    ),
+    createDetailCell('built', { text: eyebrows.built }, createBulletList({ items: system.built })),
+  ];
   if (system.notes) {
-    children.push(
-      el('div', { class: 'system-detail__notes' }, [
-        createSectionEyebrow({ text: eyebrows.notes }),
-        el('p', { class: 'prose', text: system.notes }),
-      ])
+    cells.push(
+      createDetailCell(
+        'notes',
+        { text: eyebrows.notes },
+        el('p', { class: 'prose', text: system.notes })
+      )
     );
   }
-
-  children.push(
-    el('div', { class: 'system-detail__status' }, [
-      createSectionEyebrow({ text: eyebrows.status }),
-      el('p', { class: 'prose', text: system.status }),
-    ])
-  );
+  children.push(el('div', { class: 'system-detail__grid' }, cells));
+  children.push(createSystemPager(position, onNavigate));
 
   return {
     element: el('div', { class: 'system-detail' }, children),

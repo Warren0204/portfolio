@@ -62,6 +62,8 @@
   .diagram__cockpit,
   .diagram__action-pill,
   .system-detail__stack,
+  .system-detail__cell,
+  .system-detail__pager-btn,
   .chip--stack,
   .project-spotlight__stage,
   .project-frame,
@@ -96,5 +98,9 @@
   .contact-booking__pill--selected,
   .card--track-selected {
     border: 2px solid Highlight;
+  }
+
+  .system-detail__cell--solution {
+    border-left: 3px solid Highlight;
   }
 }

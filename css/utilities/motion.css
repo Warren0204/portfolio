@@ -42,6 +42,10 @@
     }
   }
 
+  .system-detail__pager-arrow {
+    transition: none;
+  }
+
   .card:hover,
   .card:focus-visible,
   .card--track-selected,
@@ -58,7 +62,9 @@
   .modal-sheet__close:active,
   .nda-pill:active,
   .diagram__action:active,
-  .chip--stack:active {
+  .chip--stack:active,
+  .system-detail__pager-btn:active,
+  .system-detail__pager-btn:hover .system-detail__pager-arrow {
     transform: none;
   }
 

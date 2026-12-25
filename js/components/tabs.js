@@ -132,9 +132,9 @@ export function createTabs({ items, selectedId, onSelect, label, panelId, varian
   return {
     element: list,
     select,
-    focusTab(id) {
+    focusTab(id, { preventScroll = false } = {}) {
       const target = buttons.find((button) => button.dataset.tab === id);
-      if (target) target.focus();
+      if (target) target.focus({ preventScroll });
     },
     syncThumb: () => positionThumb(false),
     destroy() {

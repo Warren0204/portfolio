@@ -34,18 +34,18 @@ nothing else; its order (`base` -> `layout` -> `components` -> `sections` ->
 
 ### Module inventory
 
-The live site comprises **66 ES modules** (plus 2 vendored GSAP UMD bundles) and
+The live site comprises **68 ES modules** (plus 2 vendored GSAP UMD bundles) and
 **35 CSS partials** imported by `css/main.css`:
 
 - **Entry (`js/`, 2):** `intro.js`, `main.js`
 - **Vendor (`js/vendor/`, 1 facade + 2 UMD):** `gsap.js` over classic-deferred `gsap.min.js` and `ScrollTrigger.min.js`
 - **Data (`js/data/`, 6):** `credentials.js`, `experience.js`, `navigation.js`, `profile.js`, `projects.js`, `skills.js`
-- **Core (`js/core/`, 12):** `animate.js`, `booking.js`, `captcha.js`, `config.js`, `constants.js`, `dom.js`, `focusTrap.js`, `format.js`, `motion.js`, `router.js`, `storage.js`, `store.js`
+- **Core (`js/core/`, 13):** `animate.js`, `booking.js`, `captcha.js`, `config.js`, `constants.js`, `dom.js`, `focusTrap.js`, `format.js`, `motion.js`, `router.js`, `scroll.js`, `storage.js`, `store.js`
 - **Components (`js/components/`, 18):** `badge.js`, `bulletList.js`, `card.js`, `chip.js`, `cvViewer.js`, `formField.js`, `header.js`, `icon.js`, `identityLine.js`, `imageFrame.js`, `modal.js`, `preloader.js`, `sectionEyebrow.js`, `sectionHead.js`, `tabBar.js`, `tabs.js`, `themeToggle.js`, `typewriter.js`
-- **Sections (`js/sections/`, 27):**
+- **Sections (`js/sections/`, 28):**
   - Home (2): `home.js`, `homeIntro.js`
   - Projects (8): `projects.js`, `projectsCard.js`, `projectsCardVisual.js`, `projectsCaseStudy.js`, `projectsDialog.js`, `projectsPreview.js`, `projectsPreviewArch.js`, `projectsPreviewFrames.js`
-  - Experience (7): `experience.js`, `experienceCert.js`, `experienceCertDialog.js`, `experienceDiagram.js`, `experienceDiagramSvg.js`, `experiencePanel.js`, `experienceStack.js`
+  - Experience (8): `experience.js`, `experienceCert.js`, `experienceCertDialog.js`, `experienceControls.js`, `experienceDiagram.js`, `experienceDiagramSvg.js`, `experiencePanel.js`, `experienceStack.js`
   - Credentials (6): `credentials.js`, `credentialsCertificates.js`, `credentialsEducation.js`, `credentialsSkills.js`, `credentialsTrackDetail.js`, `credentialsTree.js`
   - Contact (4): `contact.js`, `contactBooking.js`, `contactBookingDialog.js`, `contactForm.js`
 - **CSS partials (`css/`, 35):** `base/` (4: `reset`, `tokens`, `typography`, `animations`), `layout/` (3: `page`, `header`, `containers`), `components/` (19), `sections/` (5), `utilities/` (4: `a11y`, `touch`, `motion`, `safe-area`)
@@ -83,12 +83,13 @@ index fragments as separate pages.
 fact:
 
 - a nav click, a deep link, or the back button **scrolls** to that section
-  using a cancellable `requestAnimationFrame` ease-out loop (writing
-  `behavior: 'instant'` per frame so Chromium never locks a compositor smooth
-  scroll); any `wheel`, `touchstart`, `pointerdown`, or scroll-key input cancels
-  it immediately and re-syncs the active chapter to the viewport midpoint.
-  `restoreInitialPosition()` jumps instantly and yields if the visitor already
-  scrolled during the preloader.
+  using the shared cancellable `requestAnimationFrame` ease-out helper in
+  `js/core/scroll.js` (writing `behavior: 'instant'` per frame so Chromium
+  never locks a compositor smooth scroll); any `wheel`, `touchstart`,
+  `pointerdown`, or scroll-key input (or an overlapping programmatic scroll)
+  cancels it immediately and re-syncs the active chapter to the viewport
+  midpoint. `restoreInitialPosition()` jumps instantly and yields if the visitor
+  already scrolled during the preloader.
 - scrolling past a section **rewrites the hash** to name it, with
   `replaceState`, so scrolling the whole page once does not cost the visitor
   five presses of Back to leave
@@ -177,10 +178,22 @@ into imports.
 The Benchmark365 role card is split across dedicated section modules so each
 concern stays focused and under the 150-line logic target:
 
+- `js/sections/experience.js` mounts the compact 2-zone role header (title and
+  role metadata beside the certificate and NDA pills on wide desktop), full-width
+  3-column segmented system switcher (`01 · Contract Studio`, `02 · Attendance
+Suite`, `03 · Recruitment Analytics` at `>= 640px`, single-line vertical stack
+  below `640px`), and bottom pager navigation via `js/core/scroll.js` and
+  `tabs.focusTab(..., { preventScroll: true })`.
 - `js/sections/experiencePanel.js` renders the persistent compact role overview
-  band, the per-system detail panels, and the contextual cockpit action control
-  (`Replay flow` in resting state, hidden under reduced motion; `Clear
-highlight` whenever a tool is pinned, visible in both motion modes).
+  band, the unified 2-zone system header (title/role left, production badge and
+  handover status right), the blueprint cockpit, and the 2x2 architectural
+  reading grid (Problem recessed `--surface-2`, Solution elevated `--surface-1`
+  with `--ring-accent` and left accent hairline, What I built on `--surface-1`,
+  What made it hold recessed `--surface-2`).
+- `js/sections/experienceControls.js` builds the contextual cockpit action
+  control (`Replay flow` in resting state, hidden under reduced motion; `Clear
+highlight` whenever a tool is pinned, visible in both motion modes) and the
+  bottom wrapping Prev/Next system pager strip (`.system-detail__pager`).
 - `js/sections/experienceStack.js` docks the full-color `Built with` toolbar
   directly atop the SVG canvas with left-aligned viewer instruction copy,
   bidirectional stack-pill to SVG-node cross-highlighting, WAAPI entry stagger

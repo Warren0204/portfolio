@@ -417,6 +417,19 @@ tablet, and phone viewports:
   `.diagram__scroll` and `.tabs--segmented`, added `{ preventScroll: true }` to
   dialog focus open/close transitions, and restored full-color Core Stack logos
   at rest on the `42s` marquee in `css/sections/home.css`.
+- **Experience layout, 2x2 grid, and pager refinement (unstaged on `7f1341c`):**
+  Updated `roles[0].summary` in `js/data/experience.js` to match calibrated CV
+  positioning, shortened system labels shared by the full-width 3-column top
+  switcher (`>= 640px`, single-line stack `< 640px`) and bottom wrapping
+  Prev/Next pager, tightened the 2-zone role header and overview grid, combined
+  system status into a unified 2-zone header above the dot-grid cockpit, and
+  reorganized Problem/Solution/What I built/What made it hold into a balanced
+  2x2 architectural grid matching `#case-study-transprafund` optical polarity.
+  Extracted the cancellable rAF scroller into `js/core/scroll.js` (used by both
+  `js/core/router.js` and `js/sections/experience.js`), extracted cockpit and
+  pager controls into `js/sections/experienceControls.js`, added
+  `preventScroll` support to `tabs.focusTab()`, and updated forced-colors,
+  active press, and reduced-motion utilities.
 
 ### The log so far
 

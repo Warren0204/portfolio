@@ -65,10 +65,10 @@ export function createRoleControls(role, { onOpenCert, onToggleNda }) {
   const certPill = role.certificate ? createCertPill(role.certificate, onOpenCert) : null;
   const nda = role.disclosure ? createNdaParts(role.disclosure, onToggleNda) : null;
   if (!certPill && !nda) return null;
-  return el('div', { class: 'experience__nda' }, [
-    el('div', { class: 'experience__role-actions' }, [certPill, nda?.pill]),
-    nda?.note,
-  ]);
+  return {
+    actions: el('div', { class: 'experience__role-actions' }, [certPill, nda?.pill]),
+    note: nda?.note || null,
+  };
 }
 
 export function createCertZoomButton(copy, onClick) {

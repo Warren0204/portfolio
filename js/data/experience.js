@@ -16,7 +16,7 @@ export const roles = Object.freeze([
       'Technical Writer',
     ]),
     summary:
-      'As the company’s first IT intern, I worked with the People and Culture team to find where manual HR and admin work was eating time, then built the systems to remove it. I owned both sides of that work: the developer who built the automation, and the analyst who modelled the data, defined the measures, and decided what HR actually needed to see. I documented every build and handed the suite to a company service account, so it keeps running now that the internship has ended.',
+      'Partnered with the People and Culture team to audit manual HR and administrative workflows, then built and tested production automation and reporting systems to remove recurring bottlenecks. Handled both the Power Platform build and the data modeling and DAX reporting layer, documenting each system and transferring it to a company service account so everything runs continuously after the internship.',
 
     disclosure: Object.freeze({
       pillLabel: 'NDA protected · Architecture & flows only',
@@ -39,7 +39,7 @@ export const roles = Object.freeze([
       Object.freeze({
         id: 'contract-studio',
         title: 'Contract Studio',
-        tokenLabel: 'Contract generator',
+        tokenLabel: 'Contract Studio',
         role: 'Power Apps canvas app with a generation flow',
         impactHeadline: 'One-click versioned .docx generation with transient compensation handling',
         problem:
@@ -69,7 +69,7 @@ export const roles = Object.freeze([
       Object.freeze({
         id: 'attendance-suite',
         title: 'Attendance Automation Suite',
-        tokenLabel: 'Automation workflows',
+        tokenLabel: 'Attendance Suite',
         role: '4 cloud flows · Power Automate, SharePoint, Teams',
         impactHeadline:
           'Four scheduled flows automating daily syncs, team alerts, and 6-tier escalation',
@@ -95,7 +95,7 @@ export const roles = Object.freeze([
       Object.freeze({
         id: 'recruitment-analytics',
         title: 'Recruitment Analytics and Referral Dashboard',
-        tokenLabel: 'Power BI dashboard',
+        tokenLabel: 'Recruitment Analytics',
         role: 'ATS sync flow, Office Scripts, and a Power BI report',
         impactHeadline:
           'Automated daily ATS sync powering a 4-page Power BI report and referral raffle',
@@ -533,6 +533,13 @@ export const experienceCopy = Object.freeze({
   clearHighlightAria: 'Clear active tool highlight',
   stackHint: 'Hover or select a tool to trace its steps',
   inProduction: 'In production',
+  pager: Object.freeze({
+    navLabel: 'Switch between delivered systems',
+    previous: 'Previous',
+    next: 'Next',
+    previousAria: 'Previous system',
+    nextAria: 'Next system',
+  }),
   eyebrows: Object.freeze({
     role: 'My role',
     problem: 'The problem',

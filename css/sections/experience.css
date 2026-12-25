@@ -1,10 +1,11 @@
-/* Experience section: Benchmark365 role card with compact persistent overview,
-   certificate + NDA pills, gliding 3-system switcher (compact vertical stack
-   on mobile), one-shot SVG blueprints, and elevated interactive tech stack. */
+/* Experience section: Benchmark365 role card with compact 2-zone header,
+   certificate + NDA pills, full-width gliding 3-system switcher (compact
+   vertical stack on mobile), SVG blueprint cockpit, 2x2 architectural reading
+   grid, and bottom Prev/Next system pager. */
 
 .experience__role {
   margin-top: var(--space-6);
-  padding: clamp(20px, 2.8vw, 32px);
+  padding: clamp(20px, 2.6vw, 30px);
   border: 0;
   border-radius: var(--radius-xl);
   background: var(--surface-1);
@@ -21,7 +22,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  margin-top: var(--space-4);
+  margin-top: var(--space-3);
 }
 
 .experience__role-meta {
@@ -39,7 +40,7 @@
 }
 
 .experience__role-org {
-  margin-top: 6px;
+  margin-top: 4px;
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 11.5px;
@@ -47,20 +48,26 @@
 }
 
 /* Role header action pills (completion certificate + collapsible NDA lock). */
-.experience__nda {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  align-items: flex-start;
-  width: 100%;
-}
-
 .experience__role-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
   align-items: center;
   width: 100%;
+}
+
+@media (width >= 1080px) {
+  .experience__role-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-3) var(--space-5);
+    align-items: start;
+  }
+
+  .experience__role-actions {
+    justify-content: flex-end;
+    width: auto;
+  }
 }
 
 .cert-pill,
@@ -167,7 +174,8 @@
 }
 
 .experience__disclosure {
-  max-width: 64ch;
+  max-width: 72ch;
+  margin-top: var(--space-3);
   padding: var(--space-3) var(--space-4);
   border-left: 2px solid rgba(var(--accent-rgb), 0.48);
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
@@ -187,16 +195,16 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
-  margin-top: var(--space-4);
-  padding-top: var(--space-4);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
   border-top: var(--line-soft);
 }
 
 .experience__role-summary {
-  max-width: 66ch;
+  max-width: 60ch;
   color: var(--muted);
   font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.58;
 }
 
 .experience__role-tags {
@@ -209,16 +217,16 @@
 
 @media (width >= 900px) {
   .experience__role-overview {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
-    gap: clamp(24px, 3.5vw, 40px);
+    grid-template-columns: minmax(0, min(60ch, 58%)) minmax(0, 1fr);
+    gap: clamp(20px, 2.8vw, 36px);
     align-items: start;
   }
 }
 
-/* Segmented 3-system strip + handover metadata. */
+/* Full-width 3-column top system switcher + handover metadata. */
 .experience__tokens {
   margin-top: var(--space-4);
-  padding-top: var(--space-4);
+  padding-top: var(--space-3);
   border-top: var(--line-soft);
 }
 
@@ -228,7 +236,7 @@
   gap: var(--space-1) var(--space-4);
   align-items: baseline;
   justify-content: space-between;
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-2);
 }
 
 .experience__tokens-meta {
@@ -240,8 +248,40 @@
   text-transform: uppercase;
 }
 
-/* Mobile (< 640px): balanced full-width action pills and compact single-line
-   vertical 3-system switcher so all three labels stay 100% unclipped. */
+@media (width >= 640px) {
+  .experience__tokens .tabs--segmented {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .experience__tokens .tabs--segmented .tabs__tab {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 10px var(--space-3);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (width >= 640px) and (width < 840px) {
+  .experience__tokens .tabs--segmented .tabs__tab {
+    padding: 10px var(--space-2);
+    letter-spacing: 0.06em;
+  }
+}
+
+@media (width >= 640px) and (width < 760px) {
+  .experience__tokens .tabs--segmented .tabs__tab {
+    line-height: 1.3;
+    text-align: center;
+    white-space: normal;
+  }
+}
+
+/* Mobile (< 640px): full-width action pills and compact single-line vertical
+   3-system switcher so all three labels stay 100% unclipped. */
 @media (width < 640px) {
   .experience__role-actions {
     flex-direction: column;
@@ -257,12 +297,6 @@
   .cert-pill__action,
   .nda-pill__chevron {
     margin-left: auto;
-  }
-
-  .experience__role-overview {
-    gap: var(--space-3);
-    margin-top: var(--space-3);
-    padding-top: var(--space-3);
   }
 
   .experience__role-summary {
@@ -288,20 +322,21 @@
     width: 100%;
     min-height: 44px;
     padding: 10px var(--space-3);
+    font-variant-numeric: tabular-nums;
     text-align: left;
     white-space: nowrap;
   }
 }
 
-@media (width >= 768px) {
-  .experience__tokens .tabs--segmented {
-    overflow: visible;
-    scroll-snap-type: none;
+@media (width < 360px) {
+  .experience__tokens .tabs--segmented .tabs__tab {
+    padding-inline: 10px;
+    letter-spacing: 0.06em;
   }
 }
 
 .experience__panel {
-  margin-top: var(--space-5);
+  margin-top: var(--space-4);
 }
 
 .experience__panel:focus {
@@ -314,28 +349,22 @@
   outline-offset: 6px;
 }
 
-/* Open system detail panel. */
-.system-detail__identity {
+/* Unified 2-zone system header (title/role left, status + handover right). */
+.system-detail__head {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  align-items: center;
+  flex-direction: column;
+  gap: var(--space-2);
 }
 
-.system__index {
-  color: var(--accent-ink);
-  font-family: var(--font-mono);
-  font-size: var(--text-eyebrow);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.14em;
+.system-detail__intro {
+  min-width: 0;
 }
 
 .system-detail__title {
-  margin-top: var(--space-3);
+  margin-top: 0;
   color: var(--text);
   font-family: var(--font-display);
-  font-size: clamp(20px, 2.4vw, 26px);
+  font-size: clamp(20px, 2.3vw, 25px);
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: var(--leading-tight);
@@ -344,19 +373,50 @@
 
 .system-detail__headline {
   max-width: 64ch;
-  margin-top: var(--space-2);
+  margin-top: 6px;
   color: var(--text);
-  font-size: 15.5px;
-  line-height: 1.55;
+  font-size: 15px;
+  line-height: 1.5;
   text-wrap: pretty;
 }
 
 .system-detail__role {
-  margin-top: 6px;
+  margin-top: 4px;
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: 11.5px;
   letter-spacing: 0.08em;
+}
+
+.system-detail__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  min-width: 0;
+  text-align: left;
+}
+
+.system-detail__status-text {
+  max-width: 34ch;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+@media (width >= 840px) {
+  .system-detail__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(210px, 34ch);
+    gap: var(--space-2) var(--space-5);
+    align-items: start;
+  }
+
+  .system-detail__meta {
+    align-items: flex-end;
+    text-align: right;
+  }
 }
 
 /* Interactive tech stack strip (docked seamlessly atop the blueprint cockpit
@@ -459,29 +519,192 @@
   }
 }
 
+/* 2x2 architectural reading grid beneath the blueprint cockpit. */
 .system-detail__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-  gap: clamp(24px, 3.5vw, 44px);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
   margin-top: var(--space-5);
-  padding-top: var(--space-5);
+}
+
+@media (width >= 900px) {
+  .system-detail__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    align-items: stretch;
+  }
+}
+
+.system-detail__cell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--space-4) var(--space-5);
+  border: 0;
+  border-radius: var(--radius-lg);
+}
+
+@media (width < 640px) {
+  .system-detail__cell {
+    padding: var(--space-4);
+  }
+}
+
+.system-detail__cell--problem,
+.system-detail__cell--notes {
+  background: var(--surface-2);
+  box-shadow: var(--ring-surface);
+}
+
+.system-detail__cell--solution {
+  background: var(--surface-1);
+  box-shadow:
+    var(--ring-accent),
+    inset 3px 0 0 var(--accent-ink);
+}
+
+.system-detail__cell--built {
+  background: var(--surface-1);
+  box-shadow: var(--ring-surface);
+}
+
+.system-detail__cell .eyebrow {
+  margin-bottom: var(--space-2);
+}
+
+.system-detail__cell .prose {
+  max-width: 60ch;
+  font-size: 15px;
+  line-height: 1.62;
+}
+
+.system-detail__cell .bullet-list {
+  gap: 10px;
+}
+
+.system-detail__cell .bullet-list__text {
+  font-size: 15px;
+  line-height: 1.58;
+}
+
+/* Bottom Prev/Next system switcher footer strip. */
+.system-detail__pager {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  align-items: center;
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
   border-top: var(--line-soft);
 }
 
-.system-detail__column .eyebrow,
-.system-detail__notes .eyebrow,
-.system-detail__status .eyebrow {
-  margin-bottom: var(--space-3);
+.system-detail__pager-pos {
+  order: -1;
+  justify-self: center;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
-.system-detail__column .prose + .eyebrow,
-.system-detail__column .bullet-list + .eyebrow {
-  margin-top: var(--space-5);
+.system-detail__pager-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px var(--space-4);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  color: var(--text);
+  text-align: left;
+  box-shadow: var(--ring-surface);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-micro) var(--ease-out-expo),
+    box-shadow var(--dur-micro) var(--ease-out-expo),
+    transform var(--dur-micro) var(--ease-out-expo);
 }
 
-.system-detail__notes,
-.system-detail__status {
-  margin-top: var(--space-5);
-  padding-top: var(--space-5);
-  border-top: var(--line-soft);
+.system-detail__pager-btn:focus-visible {
+  background: rgba(var(--accent-rgb), 0.08);
+  box-shadow: var(--ring-accent);
+}
+
+.system-detail__pager-dir {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color var(--dur-micro) var(--ease-out-expo);
+}
+
+.system-detail__pager-arrow {
+  display: inline-block;
+  transition: transform var(--dur-micro) var(--ease-out-expo);
+}
+
+.system-detail__pager-title {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+@media (width >= 640px) {
+  .system-detail__pager {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .system-detail__pager-pos {
+    order: 0;
+  }
+
+  .system-detail__pager-btn--prev {
+    align-items: flex-start;
+    justify-self: start;
+    width: auto;
+    max-width: 100%;
+  }
+
+  .system-detail__pager-btn--next {
+    align-items: flex-end;
+    justify-self: end;
+    width: auto;
+    max-width: 100%;
+    text-align: right;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .system-detail__pager-btn:hover {
+    background: rgba(var(--accent-rgb), 0.08);
+    box-shadow: var(--ring-accent);
+  }
+
+  .system-detail__pager-btn:hover .system-detail__pager-dir {
+    color: var(--accent-ink);
+  }
+
+  .system-detail__pager-btn--prev:hover .system-detail__pager-arrow {
+    transform: translateX(-2px);
+  }
+
+  .system-detail__pager-btn--next:hover .system-detail__pager-arrow {
+    transform: translateX(2px);
+  }
 }
