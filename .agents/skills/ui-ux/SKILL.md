@@ -59,6 +59,22 @@ scale(0.97); }` press feedback to primary/outline buttons, pills, and interactiv
    `createBadge`, `createTabs`, `createDialogModal`, `createIdentityLine`, `createIcon`) with
    modifiers.
 
+### Light-Mode Surface & Border Rules
+
+- **Neutral gray recessed surfaces:** Keep Light-mode canvas, recessed cards, and segmented tracks
+  strictly neutral architectural gray (`#f7f7f8`, `#f2f2f3`, `#f3f3f4`, `--line-rgb: 24, 24, 27`,
+  zero blue cast) with neutral `--text`/`--muted` inks and a neutral `--surface-1` /
+  `--ring-surface` shell on the `Available · GMT+8` badge.
+- **No blue hover washes on secondary controls:** Use neutral `--surface-2` + `--ring-elevated` (or
+  transparent fill inside segmented tracks) for hover and `:focus-visible` states on tabs, routes,
+  stack pills, diagram actions, and pager buttons; reserve `--accent-ink` and `--ring-accent` on
+  `--surface-1` strictly for active pinned selections.
+- **Single-declaration layered `box-shadow`:** Always compose ring shadows and inset left rails in
+  one comma-separated `box-shadow` declaration (for example,
+  `var(--ring-surface), inset 3px 0 0 var(--problem-rail)` or
+  `var(--ring-accent), inset 3px 0 0 var(--accent-ink)`) so later rules never overwrite the base
+  ring.
+
 ## Accessibility & Responsive Floors
 
 - **Semantic landmarks and controls:** `<header>`, `<main>`, `<section aria-labelledby>`,

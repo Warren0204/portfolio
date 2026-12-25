@@ -10,8 +10,8 @@ in plain HTML, CSS, and ES2022 modules. **No framework, no build step**, and one
 vendored runtime dependency (GSAP). The source is what gets deployed.
 
 - **Live:** <https://portfolio-beta-coral-24.vercel.app>
-- **Repo:** `github.com/Warren0204/portfolio`, branch `ui-craft-overhaul` (production deploys from `main`)
-- **Latest verified checkpoint:** `ui-craft-overhaul` (`7f1341c` plus unstaged scroll-smoothness fix and full-color 42s Core Stack logos)
+- **Repo:** `github.com/Warren0204/portfolio`, branch `main`
+- **Latest verified checkpoint:** `main` (`fae22b0`, `Neutralize light surfaces`)
 
 ## Setting up on a new machine
 
@@ -364,11 +364,10 @@ and interactive architecture:
   `1x Fit` / `2x Zoom`, focal scroll centering, touch double-tap zoom, and
   desktop drag-to-pan.
 
-### 2026-12-25: UI craft overhaul (`ui-craft-overhaul`)
+### 2026-12-25: UI craft overhaul and light-surface pass (`main`, `fae22b0`)
 
-Delivered on `ui-craft-overhaul` (`d9ebbb5` through `c0bc077` plus the final
-forensic and ergonomics pass) across Dark and Light themes and seven desktop,
-tablet, and phone viewports:
+Merged onto `main` through `fae22b0` (`d9ebbb5` through `fae22b0`) across Dark
+and Light themes and seven desktop, tablet, and phone viewports:
 
 - **1-page US Letter CV and streamlined viewer (`d9ebbb5`):** Rebuilt the CV
   bundle to a 1-page ATS PDF paired with a crisp 300 DPI `2550x3300` lossless
@@ -405,7 +404,7 @@ tablet, and phone viewports:
   Experience `Replay flow` / `Clear highlight` control inside the docked
   `Built with` toolbar beside left-aligned viewer instructions, and synced
   `docs/ARCHITECTURE.md` and `docs/HANDOFF.md`.
-- **Mouse-wheel scroll smoothness and full-color Core Stack logos (unstaged on `7f1341c`):**
+- **Mouse-wheel scroll smoothness and full-color Core Stack logos (`32e1176`):**
   Replaced native uninterruptible smooth scrolling in `js/core/router.js` with a
   clamped, cancellable `requestAnimationFrame` scroller that cancels on Tick 0
   for `wheel`/`touchstart`/`pointerdown`/scroll-key input and guards
@@ -417,7 +416,7 @@ tablet, and phone viewports:
   `.diagram__scroll` and `.tabs--segmented`, added `{ preventScroll: true }` to
   dialog focus open/close transitions, and restored full-color Core Stack logos
   at rest on the `42s` marquee in `css/sections/home.css`.
-- **Experience layout, 2x2 grid, and pager refinement (unstaged on `7f1341c`):**
+- **Experience layout, 2x2 grid, and pager refinement (`66c7943`):**
   Updated `roles[0].summary` in `js/data/experience.js` to match calibrated CV
   positioning, shortened system labels shared by the full-width 3-column top
   switcher (`>= 640px`, single-line stack `< 640px`) and bottom wrapping
@@ -430,7 +429,7 @@ tablet, and phone viewports:
   pager controls into `js/sections/experienceControls.js`, added
   `preventScroll` support to `tabs.focusTab()`, and updated forced-colors,
   active press, and reduced-motion utilities.
-- **Portrait deterrence, inline NDA notice, and row-unified breakdown (unstaged on `ui-craft-overhaul`):**
+- **Portrait deterrence, inline NDA notice, and row-unified breakdown (`2541cda`):**
   Added silent casual save deterrence strictly scoped to the `#home` portrait
   (`draggable="false"`, default cursor, `user-select: none`,
   `-webkit-user-drag: none`, `-webkit-touch-callout: none`, and a scoped
@@ -442,7 +441,7 @@ tablet, and phone viewports:
   (`What I built` and `What made it hold`) on `--surface-1` and added a matching
   muted-slate left rail to `The problem` in both Experience and
   `#case-study-transprafund`, with forced-colors and reduced-motion updates.
-- **Scroll-hover guard, form autofill bleed fix, and wrapped case-study chips (unstaged on `ui-craft-overhaul`):**
+- **Scroll-hover guard, form autofill bleed fix, and wrapped case-study chips (`2541cda`):**
   Hardened `createScrollHoverGuard()` in `js/core/motion.js` (configured via
   `SCROLL_HOVER` in `js/core/constants.js` with `settleMs: 140`, mounted in
   `js/main.js` and `js/sections/experienceStack.js`) and coordinated it via
@@ -466,6 +465,25 @@ tablet, and phone viewports:
   (sets `tabindex="0"` only when horizontally scrollable), and enabled
   clean wrapping inside `.project-dialog__stack-group` in
   `css/sections/projects.css`.
+- **Light-mode neutral architectural gray palette (`fae22b0`):** Shifted
+  `:root` Light-mode tokens in `css/base/tokens.css` away from cool blue-slate
+  tints to neutral architectural gray (`--surface-0: #f7f7f8`,
+  `--header-bg: rgba(247, 247, 248, 0.92)`, `--surface-1: #fff`,
+  `--surface-2: #f2f2f3`, `--seg-track: #f3f3f4`, `--seg-active: #fff`,
+  `--text: #111113`, `--muted: #48484d`, `--line-rgb: 24, 24, 27`, and
+  `--sheet-scrim: rgba(var(--line-rgb), 0.46)`), and synced
+  `CSS_VARS_PER_THEME.light['cal-bg-emphasis']` in `js/core/booking.js` to
+  `#f2f2f3`. Neutralized the `Available · GMT+8` badge (`.availability` in
+  `css/sections/contact.css`) to `background: var(--surface-1)` and
+  `box-shadow: var(--ring-surface)` while keeping `.availability__status` text
+  on `var(--ok-ink)`. Removed blue `rgba(var(--accent-rgb), ...)` hover and
+  `:focus-visible` washes on secondary controls (`css/components/diagram.css`,
+  `css/components/tabs.css`, `css/sections/contact.css`,
+  `css/sections/experience.css`), moved `.tabs__tab--selected` to `--surface-2`
+  - `--text` + `--ring-elevated` with transparent segmented tab hover, and
+    reserved `--accent-ink` + `--ring-accent` on `--surface-1` for active pinned
+    states (`.chip--stack.chip--stack-active`,
+    `.diagram__action--clear .diagram__action-pill`).
 
 ### The log so far
 
@@ -473,6 +491,11 @@ Read newest first. Use these as the pattern for anything new.
 
 | Message                                     | What it covered                                                                                                                                                                                                                                                                                                                         |
 | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Neutralize light surfaces`                 | Shifted Light-mode tokens to neutral gray (`#f7f7f8`, `#f2f2f3`, `#f3f3f4`, `#111113`, `#48484d`, `--line-rgb: 24, 24, 27`), synced Cal.com `cal-bg-emphasis`, neutralized the `Available · GMT+8` badge shell, and removed blue hover washes on secondary controls                                                                     |
+| `Polish portrait and scroll`                | Added scoped `#home` portrait save deterrence, replaced the NDA drawer with an inline notice plus `View certificate` outline button, unified Experience Row 2 on `--surface-1` with a left rail on Problem cards, hardened `createScrollHoverGuard()`, fixed autofill bleed, and removed click-to-focus traps                           |
+| `Refine experience layout`                  | Extracted `js/core/scroll.js` and `js/sections/experienceControls.js`, tightened the Experience header and 2x2 architectural grid, added wrapping Prev/Next system pager, and added `preventScroll` to `tabs.focusTab()`                                                                                                                |
+| `Fix scroll and logos`                      | Added cancellable rAF smooth scrolling in `js/core/router.js`, reserved `.contact-form__captcha` height, added `ScrollTrigger.config({ ignoreMobileResize: true })`, and restored full-color Core Stack logos on the 42s marquee                                                                                                        |
+| `Fix scroll and polish`                     | Added initial `createScrollHoverGuard()`, removed `saturate(140%)` header bleed, unified `Explore case study` executive brief overlay, moved `Replay flow` / `Clear highlight` into the docked `Built with` toolbar, and cleared GSAP inline props                                                                                      |
 | `Polish UI and blueprint`                   | Docked Experience `Built with` bar into a single-screen desktop blueprint cockpit, polished Bento and spotlight stage framing, and refined Credentials/Contact spacing                                                                                                                                                                  |
 | `Polish widescreen and projects`            | Added `1320px` widescreen `.well` step (`>= 1600px`), `.header--scrolled` elevation, TranspiraFund Live Surface Preview frames (`projectsPreviewFrames.js`, `projectsPreviewArch.js`), and Telemetry/Editorial Bento visual plates (`projectsCardVisual.js`)                                                                            |
 | `Save hero craft baseline`                  | Introduced translucent `--ring-*` surface tokens, `--ease-out-expo` motion, 2D gliding `.tabs__thumb`, WAAPI `crossfadePanel`, Centered Portrait Editorial Triptych hero, one-shot Experience SVG draw-in + `experienceStack.js` tracing, and updated UI/UX + diagram skills                                                            |
