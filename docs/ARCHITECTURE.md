@@ -34,7 +34,7 @@ nothing else; its order (`base` -> `layout` -> `components` -> `sections` ->
 
 ### Module inventory
 
-The live site comprises **61 ES modules** (plus 2 vendored GSAP UMD bundles) and
+The live site comprises **66 ES modules** (plus 2 vendored GSAP UMD bundles) and
 **35 CSS partials** imported by `css/main.css`:
 
 - **Entry (`js/`, 2):** `intro.js`, `main.js`
@@ -42,10 +42,10 @@ The live site comprises **61 ES modules** (plus 2 vendored GSAP UMD bundles) and
 - **Data (`js/data/`, 6):** `credentials.js`, `experience.js`, `navigation.js`, `profile.js`, `projects.js`, `skills.js`
 - **Core (`js/core/`, 12):** `animate.js`, `booking.js`, `captcha.js`, `config.js`, `constants.js`, `dom.js`, `focusTrap.js`, `format.js`, `motion.js`, `router.js`, `storage.js`, `store.js`
 - **Components (`js/components/`, 18):** `badge.js`, `bulletList.js`, `card.js`, `chip.js`, `cvViewer.js`, `formField.js`, `header.js`, `icon.js`, `identityLine.js`, `imageFrame.js`, `modal.js`, `preloader.js`, `sectionEyebrow.js`, `sectionHead.js`, `tabBar.js`, `tabs.js`, `themeToggle.js`, `typewriter.js`
-- **Sections (`js/sections/`, 22):**
+- **Sections (`js/sections/`, 27):**
   - Home (2): `home.js`, `homeIntro.js`
-  - Projects (4): `projects.js`, `projectsCard.js`, `projectsCaseStudy.js`, `projectsDialog.js`
-  - Experience (6): `experience.js`, `experienceCert.js`, `experienceCertDialog.js`, `experienceDiagram.js`, `experienceDiagramSvg.js`, `experiencePanel.js`
+  - Projects (8): `projects.js`, `projectsCard.js`, `projectsCardVisual.js`, `projectsCaseStudy.js`, `projectsDialog.js`, `projectsPreview.js`, `projectsPreviewArch.js`, `projectsPreviewFrames.js`
+  - Experience (7): `experience.js`, `experienceCert.js`, `experienceCertDialog.js`, `experienceDiagram.js`, `experienceDiagramSvg.js`, `experiencePanel.js`, `experienceStack.js`
   - Credentials (6): `credentials.js`, `credentialsCertificates.js`, `credentialsEducation.js`, `credentialsSkills.js`, `credentialsTrackDetail.js`, `credentialsTree.js`
   - Contact (4): `contact.js`, `contactBooking.js`, `contactBookingDialog.js`, `contactForm.js`
 - **CSS partials (`css/`, 35):** `base/` (4: `reset`, `tokens`, `typography`, `animations`), `layout/` (3: `page`, `header`, `containers`), `components/` (19), `sections/` (5), `utilities/` (4: `a11y`, `touch`, `motion`, `safe-area`)
@@ -104,23 +104,40 @@ The nav's active state follows the reader, not the last thing they clicked:
 `onSectionChange` in `js/core/animate.js` reports whichever section covers the
 middle of the screen.
 
-## Motion
+## Motion and surface craft
 
-`js/core/animate.js` is the whole motion layer and the only importer of GSAP.
-Sections ask for an effect by name and get a `destroy()` back.
+`js/core/animate.js` is the GSAP scroll-motion layer and the only importer of
+GSAP, paired with `js/core/motion.js` for Web Animations API UI polish
+(`crossfadePanel`, `createScrollHoverGuard`, `staggerEntrance`). Sections ask
+for an effect by name and get a `destroy()` back.
 
-Two rules hold it together:
+Design-system tokens in `css/base/tokens.css` use translucent ring shadows
+(`--ring-surface`, `--ring-elevated`, `--ring-hover`, `--ring-sheet`,
+`--ring-track`, `--ring-pill`, `--ring-accent`, with dark-mode top specular
+hairlines) and physics-tuned timing (`--ease-out-expo: cubic-bezier(0.23, 1,
+0.32, 1)`, `--dur-exit: 140ms`, `--dur-micro: 150ms`, `--dur-header: 180ms`,
+`--dur-ui: 220ms`). All hover states live natively inside
+`@media (hover: hover) and (pointer: fine)`, paired with tactile `scale(0.97)`
+press feedback and `@media (forced-colors: active)` system borders.
 
-**Motion is additive.** Every animated element is fully visible and readable
-with no JavaScript at all. The helpers animate _from_ an offset state that GSAP
-applies itself at creation time. A failed script or a blocked vendor file leaves
-a plain, complete page rather than a blank one.
+Three rules hold the motion layer together:
+
+**Motion is additive and settles cleanly.** Every animated element is fully
+visible and readable with no JavaScript at all. `revealOnScroll()` and
+`revealNow()` animate _from_ an offset state that GSAP applies at creation time
+and clear `transform` and `opacity` on completion (`clearProps`) so settled
+cards return to normal document painting without lingering compositor layers.
+
+**Segmented tabs and dialogs animate on GPU-composited properties only.**
+`js/components/tabs.js` mounts a 2D gliding `.tabs__thumb` measured via
+`ResizeObserver` (`translate3d(x, y, 0)`), tab panel swaps use the interruptible
+160ms WAAPI `crossfadePanel()` (`fill: 'none'`), and native `<dialog>` sheets
+enter/exit via CSS `@starting-style` and `allow-discrete`.
 
 **Reduced motion is answered once, at the source.** Under
-`prefers-reduced-motion: reduce` nothing is tweened and no ScrollTrigger is
-created; every helper returns the same shape either way, so callers never
-branch. CSS suppressing an animation that has already started still costs the
-layout thrash that started it.
+`prefers-reduced-motion: reduce`, GSAP creates no tweens or ScrollTriggers and
+spatial motion/blur/marquee travel are stripped while preserving calm 150ms
+opacity dissolves and explicit user controls.
 
 GSAP is committed to `js/vendor/` and loaded by classic `<script defer>` tags in
 `index.html`, **not** imported from a module. The `.min.js` files are UMD, and a
@@ -128,14 +145,41 @@ UMD wrapper evaluated as a module throws on its own global-assignment fallback.
 `js/vendor/README.md` has the full explanation; do not "tidy" those script tags
 into imports.
 
-### Experience panels, NDA controls, and process diagrams
+### Home editorial triptych and Projects showcase
+
+- **Home (`js/sections/home.js`, `js/sections/homeIntro.js`):** Renders a
+  Centered Portrait Editorial Triptych at `>= 1024px` (centered display header
+  above narrative + CTAs on the left, framed portrait centered, and a vertical
+  frameless KPI ledger on the right), transitioning to a centered-header
+  two-column layout (`640px-1023px`) and a compact centered circular-portrait
+  hero (`< 640px`), closed by the 12-tool Core Stack marquee.
+- **Projects (`js/sections/projects*.js`):**
+  - The TranspiraFund flagship spotlight pairs outcome specs with an interactive
+    4-surface Live Surface Preview Stage (`projectsPreview.js`,
+    `projectsPreviewFrames.js`, `projectsPreviewArch.js`) supporting `Web`,
+    `Mobile`, `AI layer`, and `Shared foundation` frames (plus optional
+    `previewImage` hooks for drop-in screenshots). A single context-aware footer
+    CTA (`Explore case study`) opens `#case-study-transprafund` at scroll top
+    with the currently viewed surface already pre-selected.
+  - Secondary projects render in a 2-column Bento grid (`projectsCard.js`,
+    `projectsCardVisual.js`) with distinct Telemetry Instrument and Editorial
+    Folio visual proof plates.
+
+### Experience blueprint cockpit, NDA controls, and process diagrams
 
 The Benchmark365 role card is split across dedicated section modules so each
-concern stays focused and under the module size target:
+concern stays focused and under the 150-line logic target:
 
-- `js/sections/experiencePanel.js` renders the two-column Overview panel (with
-  its recessed "Systems in production" quick-jump list) and the per-system
-  detail panels.
+- `js/sections/experiencePanel.js` renders the persistent compact role overview
+  band, the per-system detail panels, and the contextual cockpit action control
+  (`Replay flow` in resting state, hidden under reduced motion; `Clear
+highlight` whenever a tool is pinned, visible in both motion modes).
+- `js/sections/experienceStack.js` docks the full-color `Built with` toolbar
+  directly atop the SVG canvas with left-aligned viewer instruction copy,
+  bidirectional stack-pill to SVG-node cross-highlighting, WAAPI entry stagger
+  (`staggerEntrance`), and a passive scroll-hover cooldown
+  (`createScrollHoverGuard`) that clears/ignores transient unpinned hover while
+  scrolling without ever dropping an explicit pinned selection.
 - `js/sections/experienceCert.js` builds the role header action pills (the
   completion certificate pill and the collapsible NDA disclosure pill) plus the
   certificate viewer sub-controls.
@@ -143,10 +187,12 @@ concern stays focused and under the module size target:
   certificate viewer dialog (see [Overlays and dialogs](#overlays-and-dialogs)).
 - The three process diagrams in Experience are data, not pictures: `diagrams` in
   `js/data/experience.js` is a set of node/edge specs,
-  `js/sections/experienceDiagramSvg.js` renders one to SVG, and
-  `js/sections/experienceDiagram.js` scrubs it on scroll so the flow draws
-  itself in execution order. Both arrays in a spec are authored in execution
-  order; reordering an array reorders the animation.
+  `js/sections/experienceDiagramSvg.js` renders one to SVG with `data-tools`
+  cross-highlight metadata, and `js/sections/experienceDiagram.js` wraps the
+  docked toolbar and dot-grid SVG canvas into a single-screen desktop blueprint
+  cockpit (`>= 920px`, horizontally pannable below `920px`) driven by one-shot
+  execution-order playback (`playTimelineOnScroll`). Both arrays in a spec are
+  authored in execution order; reordering an array reorders the animation.
 
 Arrowheads are their own paths rather than SVG markers, because a marker paints
 the instant its line exists and would hang in space ahead of a connector that is
@@ -157,18 +203,25 @@ exported system files anywhere in the repository.
 
 ## The shell changes shape, not just size
 
+All five sections, section dividers, and the sticky header inner row lock to one
+unified `.well` layout axis (`--content-max: 1200px` up through `1599px`,
+stepping to `1320px` at `>= 1600px` for balanced widescreen framing). The header
+opens flat on `--surface-0` and elevates via `.header--scrolled` (`scrollY > 8`,
+translucent `--header-bg`, `backdrop-filter: blur(12px)`, subtle shadow, and an
+`--accent-ink` scroll progress hairline).
+
 Below 920px (and on short touch landscape screens under 470px tall) the site is
 built as an app, not as a narrowed page. 920 is where the five nav labels stop
 fitting beside the wordmark and the theme switch; measured, not guessed.
 
-|                 | phone (< 920px)                               | 920px and up                                      |
-| --------------- | --------------------------------------------- | ------------------------------------------------- |
-| Navigation      | bottom tab bar, in the thumb arc              | section nav in the header                         |
-| Header          | slim title bar (56px): short wordmark + theme | full header (64px): wordmark + nav + pill + theme |
-| Modal sheets    | 92dvh docked bottom sheet with drag handle    | centred native `<dialog class="modal-sheet">`     |
-| CV viewer       | full-screen dialog (below 600px)              | centred dialog (600px and up)                     |
-| Home            | single column, portrait centred (< 640px)     | two columns with portrait parallax (640px and up) |
-| Calls to action | one full-width action per row (< 560px)       | inline row                                        |
+|                 | phone (< 920px)                               | 920px and up                                       |
+| --------------- | --------------------------------------------- | -------------------------------------------------- |
+| Navigation      | bottom tab bar, in the thumb arc              | section nav in the header                          |
+| Header          | slim title bar (56px): short wordmark + theme | full header (64px): wordmark + nav + pill + theme  |
+| Modal sheets    | 92dvh docked bottom sheet with drag handle    | centred native `<dialog class="modal-sheet">`      |
+| CV viewer       | full-screen dialog (below 768px)              | centred dialog (768px and up)                      |
+| Home            | centered circular portrait (< 640px)          | 2-col (640-1023px) / centered triptych (>= 1024px) |
+| Calls to action | stacked or 2-up compact grid (< 640px)        | inline row                                         |
 
 The header is `position: sticky`, not `fixed`. A fixed element is laid out
 against the initial containing block, which includes the classic scrollbar
@@ -191,10 +244,15 @@ by `html:has(> body.is-modal-open) { overflow-y: clip; }` in
    backdrop click and Escape dismissal, and modifier variants in
    `css/components/modal.css`. Renders centred on desktop (`>= 920px`) and as a
    `92dvh` docked bottom sheet below `920px`. Three section modules use it:
-   - **TranspiraFund case study (`js/sections/projectsDialog.js`, `#case-study-transprafund`):**
-     Opened from the flagship spotlight CTA or any of the 4-surface architecture
-     tiles (`js/sections/projectsCaseStudy.js`), pre-selecting and focusing the
-     chosen surface tab when launched from a tile.
+   - **TranspiraFund case study (`js/sections/projectsDialog.js`, `#case-study-transprafund`, `.modal-sheet--case-study`):**
+     `clamp(860px, 68vw, 1020px)` executive overlay on desktop (`>= 1024px`)
+     with thin scrollbar styling, a 2-column brief header (summary + leadership
+     note left, hairline-framed recessed Project Snapshot right), optically
+     differentiated Problem (recessed `--surface-2`) vs Solution (elevated
+     `--surface-1` with `--ring-accent` and left accent hairline) cards, and
+     gliding 4-surface tabs. Opened solely by `Explore case study` in the
+     spotlight footer, pre-selecting the currently viewed preview surface while
+     landing cleanly at the top (`scrollTop = 0`).
    - **Cal.com booking scheduler (`js/sections/contactBookingDialog.js`, `#contact-booking-dialog`, `.modal-sheet--booking`):**
      `960px` wide desktop dialog / `92dvh` mobile sheet. Hosts compact duration
      pills (`15m` to `60m`) in the header synced two-way with the Contact setup
@@ -217,8 +275,9 @@ by `html:has(> body.is-modal-open) { overflow-y: clip; }` in
    `.modal--panel` variant has been removed.
 3. **CV viewer (`createCvViewer()` in `js/components/cvViewer.js`):**
    Standalone native `<dialog class="cv-viewer">` opened from Home (`View CV`).
-   Lazy-loads responsive `srcset`/`sizes` renders of the two CV pages on first
-   open and exposes the direct PDF download link in its toolbar.
+   Lazy-loads the 300 DPI lossless 1-page US Letter CV render (`2550x3300`) at
+   fit-width reading scale on first open and exposes the direct PDF download
+   link in its toolbar.
 
 ## Theme
 

@@ -314,11 +314,14 @@ export const projectsCopy = Object.freeze({
   lead: 'Case studies from operational problem through shipped software, and who validated them.',
   architectureEyebrow: '4-surface architecture',
   previewTabsLabel: 'TranspiraFund architecture surfaces',
-  deepDiveLabel: 'Deep dive',
-  deepDiveAriaPrefix: 'Inspect ',
-  deepDiveAriaSuffix: ' details in case study',
   exploreCaseStudy: 'Explore case study',
   closeCaseStudyAria: 'Close TranspiraFund case study',
+  snapshot: Object.freeze({
+    eyebrow: 'Project snapshot',
+    period: 'Period',
+    status: 'Validation',
+    team: 'Team',
+  }),
   eyebrows: Object.freeze({
     problem: 'The problem',
     solution: 'Our solution',

@@ -42,6 +42,7 @@ export function revealOnScroll(targets, options = {}) {
     delay: options.delay ?? 0,
     stagger: options.stagger ?? 0.08,
     ease: 'power3.out',
+    clearProps: 'transform,opacity',
     scrollTrigger: {
       trigger: options.trigger || list[0],
       start: options.start || ENTER_AT,
@@ -70,6 +71,7 @@ export function revealNow(targets, options = {}) {
     delay: options.delay ?? 0,
     stagger: options.stagger ?? 0.07,
     ease: 'power3.out',
+    clearProps: 'transform,opacity',
   });
 
   return handleFor(tween);

@@ -169,69 +169,6 @@
   box-shadow: var(--ring-surface);
 }
 
-.project-spotlight__stage-head {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--space-3);
-  align-items: center;
-  justify-content: space-between;
-  min-width: 0;
-}
-
-.project-preview__deep-dive {
-  display: inline-flex;
-  flex: none;
-  gap: 5px;
-  align-items: center;
-  min-height: 44px;
-  margin-block: -10px;
-  padding: 0 var(--space-2);
-  margin-right: calc(var(--space-2) * -1);
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: var(--accent-ink);
-  font-family: var(--font-mono);
-  font-size: var(--text-eyebrow);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  transition:
-    background-color var(--dur-micro) var(--ease-out-expo),
-    color var(--dur-micro) var(--ease-out-expo),
-    transform var(--dur-micro) var(--ease-out-expo);
-}
-
-.project-preview__deep-dive-arrow {
-  display: inline-block;
-  font-size: 13px;
-  transition: transform var(--dur-micro) var(--ease-out-expo);
-}
-
-.project-preview__deep-dive:focus-visible {
-  background: rgba(var(--accent-rgb), 0.1);
-  color: var(--accent-ink-hover);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .project-preview__deep-dive:hover {
-    background: rgba(var(--accent-rgb), 0.1);
-    color: var(--accent-ink-hover);
-  }
-
-  .project-preview__deep-dive:hover .project-preview__deep-dive-arrow {
-    transform: translateX(2px);
-  }
-}
-
-@media (width < 420px) {
-  .project-preview__deep-dive {
-    margin-block: 0 -6px;
-    margin-left: calc(var(--space-2) * -1);
-  }
-}
-
 /* Fill 100% of the recessed segmented track proportionally across desktop and
    tablet (>= 560px) so zero dead void trails Shared foundation. */
 .project-spotlight__stage .tabs--segmented,
@@ -1282,61 +1219,109 @@
 .project-dialog {
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-5);
 }
 
-.project-dialog__meta-row {
+/* 2-column executive brief header above Problem / Solution. */
+.project-dialog__brief {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+@media (width >= 768px) {
+  .project-dialog__brief {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    gap: var(--space-5);
+  }
+}
+
+.project-dialog__lead {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-3);
-  align-items: center;
-}
-
-.project__period {
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-eyebrow);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
 }
 
 .project-dialog__summary {
-  max-width: 60ch;
-  margin-top: var(--space-4);
-  color: var(--muted);
+  max-width: 58ch;
+  color: var(--text);
+  font-size: 15.5px;
+  line-height: 1.62;
 }
 
-.project__roles {
+.project-dialog__team-note {
+  max-width: 58ch;
+  padding-left: var(--space-3);
+  border-left: 2px solid rgba(var(--accent-rgb), 0.42);
+  color: var(--muted);
+  font-size: var(--text-small);
+  line-height: 1.56;
+  text-wrap: pretty;
+}
+
+.project-dialog__snapshot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  box-shadow: var(--ring-surface);
+}
+
+.project-dialog__facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.project-dialog__fact {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px var(--space-3);
+  gap: var(--space-1) var(--space-3);
   align-items: center;
-  margin-top: var(--space-5);
+  justify-content: space-between;
 }
 
-.project__team {
+.project-dialog__fact-label {
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: var(--text-eyebrow);
-  letter-spacing: 0.12em;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-.project__team-note {
-  flex: 1 0 100%;
-  max-width: 60ch;
-  color: var(--muted);
-  font-size: var(--text-small);
-  line-height: 1.6;
-  text-wrap: pretty;
+.project-dialog__fact-value {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.project-dialog__snapshot-roles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: var(--line-soft);
+}
+
+.project-dialog__snapshot-roles .chip--role {
+  background: var(--surface-1);
 }
 
 .project-dialog__narrative {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
-  padding-top: var(--space-5);
+  padding-top: var(--space-4);
   border-top: var(--line-soft);
 }
 
@@ -1347,24 +1332,37 @@
 }
 
 .project-dialog__inset {
-  padding: var(--space-5);
+  padding: var(--space-4) var(--space-5);
   border: 0;
   border-radius: var(--radius-lg);
   background: var(--surface-2);
   box-shadow: var(--ring-surface);
 }
 
+.project-dialog__inset--problem {
+  background: var(--surface-2);
+  box-shadow: var(--ring-surface);
+}
+
+.project-dialog__inset--solution {
+  background: var(--surface-1);
+  box-shadow:
+    var(--ring-accent),
+    inset 3px 0 0 var(--accent-ink);
+}
+
 .project-dialog__inset .eyebrow {
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-2);
 }
 
 .project-dialog__inset .prose {
   max-width: 60ch;
-  line-height: 1.68;
+  font-size: 15px;
+  line-height: 1.62;
 }
 
 .project-dialog__surfaces {
-  padding-top: var(--space-5);
+  padding-top: var(--space-4);
   border-top: var(--line-soft);
   scroll-margin-top: var(--space-4);
 }

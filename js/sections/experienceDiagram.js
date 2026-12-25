@@ -1,10 +1,9 @@
 /* Process diagram container: unified blueprint cockpit with docked Built with
-   tool bar atop the dot-grid SVG canvas, desktop single-screen fit, one-shot
-   ~1.0s execution-order draw-in, and Replay flow action. */
+   tool bar atop the dot-grid SVG canvas, desktop single-screen fit, and
+   one-shot ~1.0s execution-order draw-in playback. */
 
 import { el, on } from '../core/dom.js';
 import { prefersReducedMotion } from '../core/motion.js';
-import { createIcon } from '../components/icon.js';
 import { createSectionEyebrow } from '../components/sectionEyebrow.js';
 import { playTimelineOnScroll, refreshTriggers } from '../core/animate.js';
 import { experienceCopy } from '../data/experience.js';
@@ -21,9 +20,14 @@ function animateDiagram(figure, parts, immediate) {
   const { element: svgEl, connectors, arrows, nodes, labels } = parts;
   const settle = () => {
     svgEl.classList.remove(DRAWING);
+    svgEl.dataset.drawn = 'true';
     clearStyles([...nodes, ...arrows, ...labels], ['opacity', 'transform']);
     clearStyles(connectors, ['stroke-dasharray', 'stroke-dashoffset', 'opacity']);
   };
+  if (prefersReducedMotion()) {
+    settle();
+    return NOOP;
+  }
   return playTimelineOnScroll(
     figure,
     (tl) => {
@@ -46,7 +50,6 @@ function animateDiagram(figure, parts, immediate) {
 
 export function createDiagram(spec, caption, { immediate = false } = {}) {
   const parts = createDiagramSvg(spec);
-  let replayHandler = null;
   let animation = NOOP;
 
   const toolbarSlot = el('div', { class: 'diagram__toolbar', attrs: { hidden: '' } });
@@ -59,34 +62,14 @@ export function createDiagram(spec, caption, { immediate = false } = {}) {
     parts.element
   );
   const viewport = el('div', { class: 'diagram__viewport' }, scroller);
-  const cockpit = el('div', { class: 'diagram__cockpit' }, [toolbarSlot, viewport]);
   const figure = el('figure', { class: 'diagram__figure' }, [
-    cockpit,
+    el('div', { class: 'diagram__cockpit' }, [toolbarSlot, viewport]),
     el('figcaption', { class: 'diagram__hint eyebrow eyebrow--muted', text: spec.scrollHint }),
   ]);
 
-  const replayBtn = el(
-    'button',
-    {
-      class: 'diagram__replay target',
-      attrs: { type: 'button', 'aria-label': experienceCopy.replayDiagramAria },
-      on: {
-        click: () => {
-          replayHandler?.();
-          parts.element.classList.add(DRAWING);
-          animation.replay();
-        },
-      },
-    },
-    [createIcon('replay', 13), el('span', { text: experienceCopy.replayDiagramLabel })]
-  );
-
   const element = el('div', { class: 'diagram' }, [
     el('div', { class: 'diagram__head' }, [
-      el('div', { class: 'diagram__head-row' }, [
-        createSectionEyebrow({ text: experienceCopy.eyebrows.diagram }),
-        replayBtn,
-      ]),
+      createSectionEyebrow({ text: experienceCopy.eyebrows.diagram }),
       el('p', { class: 'diagram__caption', text: caption }),
     ]),
     figure,
@@ -106,6 +89,7 @@ export function createDiagram(spec, caption, { immediate = false } = {}) {
   if (ro) ro.observe(scroller);
   const stopResize = ro ? null : on(window, 'resize', syncFades, { passive: true });
 
+  if (!prefersReducedMotion()) parts.element.classList.add(DRAWING);
   const armed = window.requestAnimationFrame(() => {
     syncFades();
     animation = animateDiagram(figure, parts, immediate);
@@ -129,11 +113,16 @@ export function createDiagram(spec, caption, { immediate = false } = {}) {
       const left = Math.max(0, Math.min(max, Math.round(center - scroller.clientWidth / 2)));
       scroller.scrollTo({ left, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     },
+    replay() {
+      delete parts.element.dataset.drawn;
+      parts.element.classList.add(DRAWING);
+      animation.replay();
+    },
     finishAnimation() {
       parts.element.classList.remove(DRAWING);
+      parts.element.dataset.drawn = 'true';
       animation.finish();
     },
-    onReplay: (fn) => (replayHandler = fn),
     destroy() {
       window.cancelAnimationFrame(armed);
       stopScroll();

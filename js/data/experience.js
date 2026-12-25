@@ -529,7 +529,9 @@ export const experienceCopy = Object.freeze({
   diagramScrollLabel: 'Diagram, scrolls sideways',
   replayDiagramLabel: 'Replay flow',
   replayDiagramAria: 'Replay process diagram animation',
-  stackHint: 'Hover or select a tool to trace its steps in the flow',
+  clearHighlightLabel: 'Clear highlight',
+  clearHighlightAria: 'Clear active tool highlight',
+  stackHint: 'Hover or select a tool to trace its steps',
   inProduction: 'In production',
   eyebrows: Object.freeze({
     role: 'My role',

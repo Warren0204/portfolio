@@ -26,7 +26,7 @@
   padding-bottom: env(safe-area-inset-bottom, 0);
   border-top: 1px solid rgba(var(--line-rgb), 0.16);
   background: var(--header-bg);
-  backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(12px);
 }
 
 /* The whole column is the target: 63px tall under the hairline at the full

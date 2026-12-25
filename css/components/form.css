@@ -89,6 +89,43 @@
   border-color: rgba(var(--error-rgb), 0.75);
 }
 
+/* Override Chromium's default sky-blue autofill fill with the active theme's
+   surface token while keeping focus rings and validation borders visible. */
+
+/* stylelint-disable selector-no-vendor-prefix, property-no-vendor-prefix */
+.field__control:-webkit-autofill,
+.field__control:autofill {
+  -webkit-text-fill-color: var(--text);
+  caret-color: var(--text);
+  box-shadow: 0 0 0 1000px var(--surface-0) inset;
+  transition:
+    border-color var(--duration-base),
+    box-shadow var(--duration-base),
+    background-color 9999s ease-out 0s;
+}
+
+.field__control:-webkit-autofill:focus-visible,
+.field__control:autofill:focus-visible {
+  border-color: var(--accent-ink);
+  box-shadow:
+    0 0 0 1000px var(--surface-0) inset,
+    0 0 0 3px rgba(var(--accent-rgb), 0.25);
+}
+
+.field--invalid .field__control:-webkit-autofill,
+.field--invalid .field__control:autofill {
+  border-color: rgba(var(--error-rgb), 0.75);
+}
+
+.field--invalid .field__control:-webkit-autofill:focus-visible,
+.field--invalid .field__control:autofill:focus-visible {
+  border-color: rgba(var(--error-rgb), 0.75);
+  box-shadow:
+    0 0 0 1000px var(--surface-0) inset,
+    0 0 0 3px rgba(var(--error-rgb), 0.22);
+}
+/* stylelint-enable selector-no-vendor-prefix, property-no-vendor-prefix */
+
 .field__error {
   display: flex;
   gap: 6px;

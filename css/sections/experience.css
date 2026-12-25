@@ -373,15 +373,41 @@
 .system-detail__stack-head {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1) var(--space-3);
-  align-items: baseline;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
   justify-content: space-between;
+}
+
+.system-detail__stack-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--space-2);
+  align-items: baseline;
+  min-width: 0;
+}
+
+.system-detail__stack-sep {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1;
 }
 
 .system-detail__stack-hint {
   color: var(--muted);
   font-size: 12.5px;
   line-height: 1.4;
+}
+
+@media (width < 640px) {
+  .system-detail__stack-meta {
+    flex-direction: column;
+    gap: 2px;
+    align-items: flex-start;
+  }
+
+  .system-detail__stack-sep {
+    display: none;
+  }
 }
 
 .system-detail__stack-row {

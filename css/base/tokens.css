@@ -47,8 +47,8 @@
   --ok-rgb: 8, 89, 64;
   --error-rgb: 148, 29, 23;
 
-  /* Brand gradient: restricted strictly to the scroll progress hairline and
-     phone circular portrait ring. Do not extend it elsewhere. */
+  /* Brand gradient: restricted strictly to the phone circular portrait ring.
+     Do not extend it elsewhere. */
   --brand-from: #0c9ee8;
   --brand-to: #2ac0a2;
   --brand-gradient: linear-gradient(135deg, var(--brand-from), var(--brand-to));
@@ -74,7 +74,7 @@
   --sheet-scrim: rgba(13, 19, 28, 0.46);
 
   /* Translucent sticky header and bottom tab bar ground. */
-  --header-bg: rgba(245, 247, 250, 0.86);
+  --header-bg: rgba(245, 247, 250, 0.92);
   --header-border-rest: rgba(var(--line-rgb), 0.05);
   --header-border-scrolled: rgba(var(--line-rgb), 0.13);
   --header-shadow-scrolled:
@@ -183,7 +183,7 @@
 
   --tab-bar-pill: rgba(var(--accent-rgb), 0.16);
   --sheet-scrim: rgba(4, 7, 12, 0.72);
-  --header-bg: rgba(9, 11, 15, 0.84);
+  --header-bg: rgba(9, 11, 15, 0.9);
   --header-border-rest: rgba(var(--line-rgb), 0.04);
   --header-border-scrolled: rgba(var(--line-rgb), 0.12);
   --header-shadow-scrolled:

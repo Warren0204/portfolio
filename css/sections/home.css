@@ -51,7 +51,6 @@
 
 .home__word {
   display: inline-block;
-  will-change: transform;
 }
 
 .home__summary {

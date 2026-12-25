@@ -10,36 +10,52 @@ import { createSectionEyebrow } from '../components/sectionEyebrow.js';
 import { createTabs } from '../components/tabs.js';
 import { projectsCopy } from '../data/projects.js';
 
-const { eyebrows } = projectsCopy;
+const { eyebrows, snapshot } = projectsCopy;
 
-function createMetaBlock(project) {
-  return el('div', { class: 'project-dialog__meta' }, [
-    el('div', { class: 'project-dialog__meta-row' }, [
-      project.period ? el('span', { class: 'project__period', text: project.period }) : null,
-      project.badge ? createBadge({ text: project.badge.text, tone: project.badge.tone }) : null,
-      el('span', { class: 'project__team', text: project.team }),
-    ]),
+const factRow = (label, value) =>
+  el('div', { class: 'project-dialog__fact' }, [
+    el('dt', { class: 'project-dialog__fact-label', text: label }),
+    el('dd', { class: 'project-dialog__fact-value' }, value),
+  ]);
+
+function createBriefHeader(project) {
+  const badge = project.badge
+    ? createBadge({ text: project.badge.text, tone: project.badge.tone })
+    : null;
+  const facts = [
+    project.period ? factRow(snapshot.period, project.period) : null,
+    badge ? factRow(snapshot.status, badge) : null,
+    factRow(snapshot.team, project.team),
+  ];
+
+  const lead = el('div', { class: 'project-dialog__lead' }, [
     el('p', { class: 'prose project-dialog__summary', text: project.summary }),
-    el('div', { class: 'project__roles' }, [
-      createSectionEyebrow({ text: eyebrows.role, tone: 'accent' }),
-      el(
-        'div',
-        { class: 'chip-row' },
-        project.roles.map((r) => el('span', { class: 'chip chip--role', text: r }))
-      ),
-      project.teamNote ? el('p', { class: 'project__team-note', text: project.teamNote }) : null,
+    project.teamNote
+      ? el('p', { class: 'project-dialog__team-note', text: project.teamNote })
+      : null,
+  ]);
+
+  const roleChips = project.roles.map((r) => el('span', { class: 'chip chip--role', text: r }));
+  const card = el('aside', { class: 'project-dialog__snapshot' }, [
+    createSectionEyebrow({ text: snapshot.eyebrow, tone: 'accent' }),
+    el('dl', { class: 'project-dialog__facts' }, facts),
+    el('div', { class: 'project-dialog__snapshot-roles' }, [
+      createSectionEyebrow({ text: eyebrows.role }),
+      el('div', { class: 'chip-row' }, roleChips),
     ]),
   ]);
+
+  return el('div', { class: 'project-dialog__brief' }, [lead, card]);
 }
 
 function createNarrative(project) {
   return el('div', { class: 'project-dialog__narrative' }, [
-    el('div', { class: 'project-dialog__inset' }, [
+    el('div', { class: 'project-dialog__inset project-dialog__inset--problem' }, [
       createSectionEyebrow({ text: eyebrows.problem }),
       el('p', { class: 'prose', text: project.problem }),
     ]),
-    el('div', { class: 'project-dialog__inset' }, [
-      createSectionEyebrow({ text: eyebrows.solution }),
+    el('div', { class: 'project-dialog__inset project-dialog__inset--solution' }, [
+      createSectionEyebrow({ text: eyebrows.solution, tone: 'accent' }),
       el('p', { class: 'prose', text: project.impact }),
     ]),
   ]);
@@ -83,29 +99,26 @@ function createSurfacesBlock(project) {
 }
 
 function createStackBlock(project) {
+  const groups = project.stackGroups.map((group) =>
+    el('div', { class: 'project-dialog__stack-group' }, [
+      createSectionEyebrow({ text: group.label, tone: 'accent' }),
+      el(
+        'div',
+        { class: 'chip-row' },
+        group.items.map((item) => createChip({ label: item, mark: false }))
+      ),
+    ])
+  );
   return el('div', { class: 'project-dialog__stack' }, [
     createSectionEyebrow({ text: eyebrows.stack }),
-    el(
-      'div',
-      { class: 'project-dialog__stack-groups' },
-      project.stackGroups.map((group) =>
-        el('div', { class: 'project-dialog__stack-group' }, [
-          createSectionEyebrow({ text: group.label, tone: 'accent' }),
-          el(
-            'div',
-            { class: 'chip-row' },
-            group.items.map((item) => createChip({ label: item, mark: false }))
-          ),
-        ])
-      )
-    ),
+    el('div', { class: 'project-dialog__stack-groups' }, groups),
   ]);
 }
 
 export function createProjectDialog(project) {
   const surfaces = createSurfacesBlock(project);
   const content = el('div', { class: 'project-dialog' }, [
-    createMetaBlock(project),
+    createBriefHeader(project),
     createNarrative(project),
     surfaces.element,
     createStackBlock(project),
@@ -120,22 +133,17 @@ export function createProjectDialog(project) {
     eyebrow: project.tag,
     title: project.title,
     closeAria: projectsCopy.closeCaseStudyAria,
+    variant: 'case-study',
     body: content,
   });
 
   return {
     id: sheet.id,
     open({ trigger, surfaceId } = {}) {
-      const targetSurface = surfaceId || project.surfaces[0].id;
-      surfaces.tabs.select(targetSurface);
+      surfaces.tabs.select(surfaceId || project.surfaces[0].id);
       sheet.open(trigger);
       surfaces.tabs.syncThumb();
-      if (surfaceId) {
-        surfaces.element.scrollIntoView({ behavior: 'instant', block: 'start' });
-        surfaces.tabs.focusTab(targetSurface);
-      } else {
-        sheet.body.scrollTop = 0;
-      }
+      sheet.body.scrollTop = 0;
     },
     destroy: () => (surfaces.destroy(), sheet.destroy()),
   };

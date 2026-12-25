@@ -10,8 +10,8 @@ in plain HTML, CSS, and ES2022 modules. **No framework, no build step**, and one
 vendored runtime dependency (GSAP). The source is what gets deployed.
 
 - **Live:** <https://portfolio-beta-coral-24.vercel.app>
-- **Repo:** `github.com/Warren0204/portfolio`, branch `main`
-- **Latest verified checkpoint:** `main` at `44bb45c` (UI redesign, Cal.com booking sheet, and Benchmark365 completion certificate viewer shipped)
+- **Repo:** `github.com/Warren0204/portfolio`, branch `ui-craft-overhaul` (production deploys from `main`)
+- **Latest verified checkpoint:** `ui-craft-overhaul` (`c0bc077` plus unstaged final polish pass: scroll-artifact fixes, single-CTA TranspiraFund executive overlay, integrated Experience cockpit toolbar, and docs sync)
 
 ## Setting up on a new machine
 
@@ -75,15 +75,16 @@ A component never imports a section, and `js/core/` never imports `js/data/`. Mo
 **Adding content is a one-object data edit** (a project, a system, a diagram, a
 certification, a skill group). See the table in ARCHITECTURE.md.
 
-**The CV page images and the CV PDF are one artefact.**
-`assets/img/cv/cv-page-1.webp` and `cv-page-2.webp`, with their `-800` mates,
-are renders of `assets/docs/Warren_Gallardo_CV.pdf`. They are regenerated from
-the CV source outside this repository, never from the PDF in it, so nothing here
-can rebuild them. The viewer shows the images and its download hands over the
-PDF: update the PDF alone and the two disagree, silently, with the reader seeing
-the old CV and saving the new one. Update them together. If the render size ever
-changes from 1819x2573, `pageAspectRatio` and the `1819w` descriptors in
-`js/data/profile.js` change with it.
+**The CV page image and the CV PDF are one artefact.**
+`assets/img/cv/cv-page-1.webp` (`2550x3300`, 300 DPI lossless US Letter render)
+is a direct render of `assets/docs/Warren_Gallardo_CV.pdf` (1-page ATS PDF).
+They are regenerated from the CV source outside this repository, never from the
+PDF in it, so nothing here can rebuild them. The viewer shows the image and its
+download hands over the PDF: update the PDF alone and the two disagree,
+silently, with the reader seeing the old CV and saving the new one. Update them
+together. If page count or native dimensions ever change from `2550x3300`,
+update `pageWidth`, `pageHeight`, `pageAspectRatio`, and `pages` in
+`js/data/profile.js` with it.
 
 **The theme bootstrap is duplicated on purpose.** The inline script in
 `index.html` mirrors `readStoredTheme()` in `js/components/themeToggle.js`,
@@ -363,12 +364,59 @@ and interactive architecture:
   `1x Fit` / `2x Zoom`, focal scroll centering, touch double-tap zoom, and
   desktop drag-to-pan.
 
+### 2026-12-25: UI craft overhaul (`ui-craft-overhaul`)
+
+Delivered on `ui-craft-overhaul` (`d9ebbb5` through `c0bc077` plus the final
+forensic and ergonomics pass) across Dark and Light themes and seven desktop,
+tablet, and phone viewports:
+
+- **1-page US Letter CV and streamlined viewer (`d9ebbb5`):** Rebuilt the CV
+  bundle to a 1-page ATS PDF paired with a crisp 300 DPI `2550x3300` lossless
+  WebP sheet displayed directly at fit-width reading scale in `cvViewer.js`.
+- **Editorial craft, motion, and ring-shadow system (`9e176e3`):** Migrated
+  surfaces to translucent ring shadows (`--ring-*`) with dark-mode specular top
+  edges, tuned `--ease-out-expo` micro-motion, added 2D gliding `.tabs__thumb`
+  indicators (`tabs.js`), interruptible WAAPI `crossfadePanel()` (`motion.js`),
+  and `@starting-style` native `<dialog>` transitions, reshaped Home into the
+  Centered Portrait Editorial Triptych (`>= 1024px`) with the quiet 12-tool Core
+  Stack marquee, converted Experience diagrams to one-shot `playTimelineOnScroll`
+  execution draw-in with bidirectional `experienceStack.js` tracing, and
+  removed decorative numeric `01 /` section prefixes.
+- **Widescreen 1920px calibration and interactive project proof (`c4e3b6a`, `c0bc077`):**
+  Stepped `.well` to `1320px` at `>= 1600px`, added scroll-aware elevation on
+  `.header--scrolled`, built the 4-surface TranspiraFund Live Surface Preview
+  Stage (`projectsPreview.js`, `projectsPreviewFrames.js`,
+  `projectsPreviewArch.js`, screenshot-ready via `previewImage`), differentiated
+  secondary Bento cards with Telemetry Instrument and Editorial Folio visual
+  plates (`projectsCardVisual.js`), and docked the Experience `Built with` bar
+  into a single-screen desktop blueprint cockpit (`>= 920px`).
+- **Final forensic bug scan, executive case study, and cockpit polish (unstaged):**
+  Eliminated scroll sky-blue/autofill/flash artifacts by adding
+  `createScrollHoverGuard()` in `js/core/motion.js` (suppressing synthetic
+  `mouseenter` strobing during scroll without ever dropping an explicit pinned
+  tool), removing `backdrop-filter: saturate(140%)` bleed from `.header--scrolled`
+  and `.tab-bar`, switching `.header__progress-bar` to `var(--accent-ink)`,
+  clearing GSAP inline `transform`/`opacity` via `clearProps` in `animate.js`,
+  softening the `.diagram__scroll` dot-grid `radial-gradient`, styling
+  `:autofill` / `:-webkit-autofill` in `form.css`, and neutralizing the dark-mode
+  hCaptcha mount flash. Consolidated TranspiraFund onto a single context-aware
+  `Explore case study` CTA opening the widened 2-column executive brief overlay
+  (`.modal-sheet--case-study`) with optical Problem/Solution polarity, moved the
+  Experience `Replay flow` / `Clear highlight` control inside the docked
+  `Built with` toolbar beside left-aligned viewer instructions, and synced
+  `docs/ARCHITECTURE.md` and `docs/HANDOFF.md`.
+
 ### The log so far
 
 Read newest first. Use these as the pattern for anything new.
 
 | Message                                     | What it covered                                                                                                                                                                                                                                                                                                                         |
 | ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Polish UI and blueprint`                   | Docked Experience `Built with` bar into a single-screen desktop blueprint cockpit, polished Bento and spotlight stage framing, and refined Credentials/Contact spacing                                                                                                                                                                  |
+| `Polish widescreen and projects`            | Added `1320px` widescreen `.well` step (`>= 1600px`), `.header--scrolled` elevation, TranspiraFund Live Surface Preview frames (`projectsPreviewFrames.js`, `projectsPreviewArch.js`), and Telemetry/Editorial Bento visual plates (`projectsCardVisual.js`)                                                                            |
+| `Save hero craft baseline`                  | Introduced translucent `--ring-*` surface tokens, `--ease-out-expo` motion, 2D gliding `.tabs__thumb`, WAAPI `crossfadePanel`, Centered Portrait Editorial Triptych hero, one-shot Experience SVG draw-in + `experienceStack.js` tracing, and updated UI/UX + diagram skills                                                            |
+| `Rebuild CV and viewer`                     | Replaced the 2-page CV bundle with a 1-page US Letter ATS PDF + 300 DPI `2550x3300` lossless WebP sheet rendered at fit-width reading scale in `cvViewer.js`                                                                                                                                                                            |
+| `Sync architecture handoff docs`            | Synced `docs/ARCHITECTURE.md` and `docs/HANDOFF.md` after the UI redesign, booking sheet, and completion certificate releases                                                                                                                                                                                                           |
 | `Add internship completion cert`            | Added the Benchmark365 completion certificate pill (`experienceCert.js`), lazy-loaded `1x Fit` / `2x Zoom` native dialog viewer (`experienceCertDialog.js`, `.modal-sheet--cert`), and `assets/img/experience/benchmark365-certificate.webp`                                                                                            |
 | `Align captcha submit row`                  | Aligned the hCaptcha widget and Submit button row inside `contactForm.js`, `css/components/form.css`, and `css/sections/contact.css`                                                                                                                                                                                                    |
 | `Add interview booking sheet`               | Added segmented `Send a message` / `Book a call` tabs in Contact, on-demand Cal.com embed wrapper (`js/core/booking.js`), duration radiogroup setup (`contactBooking.js`), and theme-synced `.modal-sheet--booking` dialog (`contactBookingDialog.js`)                                                                                  |

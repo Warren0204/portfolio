@@ -339,11 +339,14 @@
   min-width: 0;
   max-width: 100%;
   min-height: 78px;
+  border-radius: var(--radius-md);
+  background: var(--surface-0);
 }
 
 .contact-form__captcha iframe {
   display: block;
   flex: none;
+  color-scheme: light;
 }
 
 .contact-form__captcha:empty {

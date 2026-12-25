@@ -24,9 +24,8 @@
 .cert-modal__zoom:active,
 .modal-sheet__close:active,
 .nda-pill:active,
-.diagram__replay:active,
-.chip--stack:active,
-.project-preview__deep-dive:active {
+.diagram__action:active,
+.chip--stack:active {
   transform: scale(0.97);
 }
 

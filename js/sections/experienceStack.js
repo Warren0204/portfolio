@@ -1,46 +1,39 @@
 /* Elevated interactive Benchmark365 tech stack strip docked atop the SVG
-   blueprint cockpit: full-color WebP logos, staggered WAAPI entry cascade on
-   system switches, and bidirectional Stack <-> Flowchart Node tracing. */
+   blueprint cockpit: full-color WebP logos, scroll-guarded hover tracing,
+   staggered WAAPI entry cascade, and bidirectional Stack <-> Node tracing. */
 
 import { el, on } from '../core/dom.js';
-import { prefersReducedMotion } from '../core/motion.js';
+import { createScrollHoverGuard, staggerEntrance } from '../core/motion.js';
 import { createToolMark } from '../components/chip.js';
 import { createSectionEyebrow } from '../components/sectionEyebrow.js';
 import { experienceCopy } from '../data/experience.js';
 
 const FINE_POINTER = '(hover: hover) and (pointer: fine)';
-const EASE_OUT_EXPO = 'cubic-bezier(0.23, 1, 0.32, 1)';
-const ENTRY_KF = [
-  { opacity: 0, transform: 'translateY(4px)' },
-  { opacity: 1, transform: 'translateY(0)' },
-];
 
-export function createExperienceStack({ tools, diagram, animateEntry = false }) {
+export function createExperienceStack({ tools, diagram, action, animateEntry = false }) {
   const svgEl = diagram?.parts.element || null;
   const svgNodes = diagram?.parts.nodes || [];
-  let pinned = null;
-  let hovered = null;
-  let activeNode = null;
-  let entryFrame = 0;
-  const animations = [];
+  let [pinned, hovered, activeNode] = [null, null, null];
 
   const pills = tools.map((tool) => {
     const mark = createToolMark(tool, { size: 20 });
-    return el(
-      'button',
-      {
-        class: mark ? 'chip chip--logo chip--stack target' : 'chip chip--stack target',
-        attrs: { type: 'button', 'aria-pressed': 'false' },
-        dataset: { tool },
-      },
-      [mark, el('span', { class: 'chip__label', text: tool })]
-    );
+    const cls = mark ? 'chip chip--logo chip--stack target' : 'chip chip--stack target';
+    const attrs = { type: 'button', 'aria-pressed': 'false' };
+    return el('button', { class: cls, attrs, dataset: { tool } }, [
+      mark,
+      el('span', { class: 'chip__label', text: tool }),
+    ]);
   });
 
+  const sep = { class: 'system-detail__stack-sep', text: '·', attrs: { 'aria-hidden': 'true' } };
   const element = el('div', { class: 'system-detail__stack' }, [
     el('div', { class: 'system-detail__stack-head' }, [
-      createSectionEyebrow({ text: experienceCopy.eyebrows.stack, tone: 'accent' }),
-      el('p', { class: 'system-detail__stack-hint', text: experienceCopy.stackHint }),
+      el('div', { class: 'system-detail__stack-meta' }, [
+        createSectionEyebrow({ text: experienceCopy.eyebrows.stack, tone: 'accent' }),
+        el('span', sep),
+        el('p', { class: 'system-detail__stack-hint', text: experienceCopy.stackHint }),
+      ]),
+      action?.button || null,
     ]),
     el('div', { class: 'chip-row system-detail__stack-row' }, pills),
   ]);
@@ -51,6 +44,7 @@ export function createExperienceStack({ tools, diagram, animateEntry = false }) 
   };
 
   function sync({ panToFirst = false } = {}) {
+    action?.setPinned(Boolean(pinned));
     const syncPills = (matcher) =>
       pills.forEach((p) => {
         p.classList.toggle('chip--stack-active', matcher(p.dataset.tool));
@@ -82,9 +76,12 @@ export function createExperienceStack({ tools, diagram, animateEntry = false }) 
   }
 
   const reset = () => ((pinned = null), (hovered = null), (activeNode = null), sync());
-  const fine = () => window.matchMedia(FINE_POINTER).matches;
-  const setNode = (elNode, nodeTools) => {
-    activeNode = elNode && nodeTools.length ? { el: elNode, tools: nodeTools } : null;
+  const scrollGuard = createScrollHoverGuard(() => {
+    if (hovered || activeNode) ((hovered = null), (activeNode = null), sync());
+  });
+  const fine = () => !scrollGuard.isScrolling() && window.matchMedia(FINE_POINTER).matches;
+  const setNode = (node, list) => {
+    activeNode = node && list.length ? { el: node, tools: list } : null;
     sync();
   };
 
@@ -93,7 +90,8 @@ export function createExperienceStack({ tools, diagram, animateEntry = false }) 
       const tool = pill.dataset.tool;
       return [
         on(pill, 'mouseenter', () => fine() && ((hovered = tool), sync())),
-        on(pill, 'mouseleave', () => fine() && hovered === tool && ((hovered = null), sync())),
+        on(pill, 'pointermove', () => hovered !== tool && fine() && ((hovered = tool), sync())),
+        on(pill, 'mouseleave', () => hovered === tool && ((hovered = null), sync())),
         on(pill, 'focus', () => ((hovered = tool), sync())),
         on(pill, 'blur', () => hovered === tool && ((hovered = null), sync())),
         on(pill, 'click', () => {
@@ -109,9 +107,14 @@ export function createExperienceStack({ tools, diagram, animateEntry = false }) 
       if (!nodeTools.length) return [];
       return [
         on(node, 'mouseenter', () => fine() && setNode(node, nodeTools)),
-        on(node, 'mouseleave', () => fine() && setNode(null, [])),
+        on(
+          node,
+          'pointermove',
+          () => activeNode?.el !== node && fine() && setNode(node, nodeTools)
+        ),
+        on(node, 'mouseleave', () => activeNode?.el === node && setNode(null, [])),
         on(node, 'focus', () => setNode(node, nodeTools)),
-        on(node, 'blur', () => setNode(null, [])),
+        on(node, 'blur', () => activeNode?.el === node && setNode(null, [])),
       ];
     }),
     on(document, 'click', (e) => {
@@ -123,24 +126,19 @@ export function createExperienceStack({ tools, diagram, animateEntry = false }) 
     }),
   ];
 
-  diagram?.onReplay(reset);
+  action?.onAction(() => {
+    const hadPin = Boolean(pinned);
+    reset();
+    if (!hadPin) diagram?.replay();
+  });
 
-  if (animateEntry && !prefersReducedMotion()) {
-    entryFrame = window.requestAnimationFrame(() => {
-      entryFrame = 0;
-      pills.forEach((pill, i) => {
-        if (typeof pill.animate !== 'function') return;
-        const opts = { duration: 180, delay: i * 25, easing: EASE_OUT_EXPO, fill: 'backwards' };
-        animations.push(pill.animate(ENTRY_KF, opts));
-      });
-    });
-  }
+  const entry = animateEntry ? staggerEntrance(pills) : null;
 
   return {
     element,
     destroy() {
-      window.cancelAnimationFrame(entryFrame);
-      animations.forEach((anim) => anim.cancel());
+      entry?.destroy();
+      scrollGuard.destroy();
       stops.forEach((stop) => stop());
       clearSvg();
     },

@@ -12,60 +12,73 @@
   width: 100%;
 }
 
-.diagram__head-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
+/* Integrated cockpit toolbar action: >= 44px hit target with compact pill
+   footprint switching between Replay flow and Clear highlight. */
+.diagram__action {
+  display: inline-flex;
+  flex: none;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  min-height: 44px;
+  margin-block: -7px;
+  padding-block: 7px;
+  border: 0;
+  border-radius: var(--radius-md);
+  transition: transform var(--dur-micro) var(--ease-out-expo);
 }
 
-.diagram__replay {
+.diagram__action-pill {
   display: inline-flex;
   gap: 6px;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 0 var(--space-3);
+  min-height: 30px;
+  padding: 0 11px;
   border: 0;
   border-radius: var(--radius-md);
-  background: var(--surface-2);
+  background: var(--surface-1);
   color: var(--muted);
   font-family: var(--font-mono);
   font-size: var(--text-eyebrow);
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   white-space: nowrap;
-  box-shadow: var(--ring-surface);
+  box-shadow: var(--ring-pill);
   transition:
     background-color var(--dur-micro) var(--ease-out-expo),
     color var(--dur-micro) var(--ease-out-expo),
-    box-shadow var(--dur-micro) var(--ease-out-expo),
-    transform var(--dur-micro) var(--ease-out-expo);
+    box-shadow var(--dur-micro) var(--ease-out-expo);
 }
 
-.diagram__replay .icon {
+.diagram__action .icon {
   width: 13px;
   height: 13px;
 }
 
-.diagram__replay:focus-visible {
-  background: rgba(var(--accent-rgb), 0.1);
+.diagram__action--clear .diagram__action-pill {
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--accent-ink);
+  font-weight: 600;
+  box-shadow: var(--ring-accent);
+}
+
+.diagram__action:focus-visible .diagram__action-pill {
+  background: rgba(var(--accent-rgb), 0.14);
   color: var(--text);
   box-shadow: var(--ring-accent);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .diagram__replay:hover {
-    background: rgba(var(--accent-rgb), 0.1);
+  .diagram__action:hover .diagram__action-pill {
+    background: rgba(var(--accent-rgb), 0.14);
     color: var(--text);
     box-shadow: var(--ring-accent);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .diagram__replay {
+  .diagram__action--replay {
     display: none;
   }
 }
@@ -138,7 +151,12 @@
   overflow-x: auto;
   padding: clamp(12px, 1.6vw, 18px);
   background-color: var(--surface-0);
-  background-image: radial-gradient(rgba(var(--line-rgb), 0.14) 1px, transparent 1px);
+  background-image: radial-gradient(
+    circle,
+    rgba(var(--line-rgb), 0.14) 1px,
+    rgba(var(--line-rgb), 0) 1.5px
+  );
+  background-position: 0 0;
   background-size: 20px 20px;
   overscroll-behavior-x: contain;
   touch-action: pan-x pan-y;

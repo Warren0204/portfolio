@@ -15,7 +15,7 @@ import { createSurfacePreview } from './projectsPreview.js';
  */
 export function createCaseStudy(project) {
   const dialog = createProjectDialog(project);
-  const preview = createSurfacePreview(project, dialog);
+  const preview = createSurfacePreview(project);
 
   const specs = project.spotlightSpecs?.length
     ? el(
@@ -52,7 +52,10 @@ export function createCaseStudy(project) {
         'aria-haspopup': 'dialog',
         'aria-controls': dialog.id,
       },
-      on: { click: () => dialog.open({ trigger: exploreButton }) },
+      on: {
+        click: () =>
+          dialog.open({ trigger: exploreButton, surfaceId: preview.getActiveSurfaceId() }),
+      },
     },
     [
       el('span', { text: projectsCopy.exploreCaseStudy }),

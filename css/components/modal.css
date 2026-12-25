@@ -251,6 +251,29 @@
   overscroll-behavior: contain;
 }
 
+/* Executive case-study overlay: generous desktop proportions, calm blurred
+   backdrop, and refined thin scrollbar styling. */
+.modal-sheet--case-study::backdrop {
+  backdrop-filter: blur(10px);
+}
+
+.modal-sheet--case-study .modal-sheet__body {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--line-rgb), 0.28) transparent;
+}
+
+@media (width >= 1024px) {
+  .modal-sheet--case-study {
+    width: clamp(860px, 68vw, 1020px);
+    max-height: 90vh;
+    max-height: min(90dvh, 920px);
+  }
+
+  .modal-sheet--case-study .modal-sheet__body {
+    padding-top: var(--space-5);
+  }
+}
+
 /* Booking scheduler sheet: 960px side-by-side desktop modal (>= 920px),
    docked 92dvh bottom sheet below 920px. Header and body rules override only
    block-start/block-end longhands so safe-area.css keeps control of left,

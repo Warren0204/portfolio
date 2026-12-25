@@ -1,16 +1,50 @@
-/* Experience detail panels: compact persistent role overview band and system
-   detail panels docking the interactive full-color tech stack strip atop the
-   one-shot SVG blueprint cockpit immediately beneath the impact headline. */
+/* Experience detail panels: compact persistent role overview band, contextual
+   blueprint cockpit action control, and system detail panels docking the
+   interactive tech stack strip atop the one-shot SVG blueprint cockpit. */
 
 import { el } from '../core/dom.js';
 import { createBadge } from '../components/badge.js';
 import { createBulletList } from '../components/bulletList.js';
+import { createIcon } from '../components/icon.js';
 import { createSectionEyebrow } from '../components/sectionEyebrow.js';
 import { diagrams, experienceCopy } from '../data/experience.js';
 import { createDiagram } from './experienceDiagram.js';
 import { createExperienceStack } from './experienceStack.js';
 
 const { eyebrows } = experienceCopy;
+
+function createCockpitAction() {
+  let handler = null;
+  const replayIcon = createIcon('replay', 13);
+  const clearIcon = createIcon('close', 13);
+  const label = el('span');
+  const pill = el('span', { class: 'diagram__action-pill' }, [replayIcon, label]);
+  const button = el(
+    'button',
+    {
+      class: 'diagram__action target',
+      attrs: { type: 'button' },
+      on: { click: () => handler?.() },
+    },
+    pill
+  );
+
+  function setPinned(isPinned) {
+    button.classList.toggle('diagram__action--clear', isPinned);
+    button.classList.toggle('diagram__action--replay', !isPinned);
+    button.setAttribute(
+      'aria-label',
+      isPinned ? experienceCopy.clearHighlightAria : experienceCopy.replayDiagramAria
+    );
+    label.textContent = isPinned
+      ? experienceCopy.clearHighlightLabel
+      : experienceCopy.replayDiagramLabel;
+    pill.replaceChildren(isPinned ? clearIcon : replayIcon, label);
+  }
+
+  setPinned(false);
+  return { button, setPinned, onAction: (fn) => (handler = fn) };
+}
 
 export function createRoleOverview(role) {
   return el('div', { class: 'experience__role-overview' }, [
@@ -30,9 +64,9 @@ export function createSystemPanel(system, position, { animateEntry = false } = {
   const diagram = system.diagram
     ? createDiagram(diagrams[system.diagram], system.diagramCaption, { immediate: animateEntry })
     : null;
-
+  const action = diagram ? createCockpitAction() : null;
   const stack = system.stack?.length
-    ? createExperienceStack({ tools: system.stack, diagram, animateEntry })
+    ? createExperienceStack({ tools: system.stack, diagram, action, animateEntry })
     : null;
 
   const children = [
@@ -49,7 +83,6 @@ export function createSystemPanel(system, position, { animateEntry = false } = {
     ]),
   ];
 
-  /* Dock the interactive tech stack strip directly atop the SVG blueprint cockpit. */
   if (diagram && stack) diagram.mountToolbar(stack.element);
   if (diagram) children.push(diagram.element);
   else if (stack) children.push(stack.element);
