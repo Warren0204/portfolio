@@ -21,6 +21,8 @@ export function createPreviewMedia(img, modifier) {
       class: 'project-frame__img',
       attrs: {
         src: img.src,
+        srcset: img.srcset || null,
+        sizes: img.sizes || null,
         alt: img.alt,
         width: img.width,
         height: img.height,

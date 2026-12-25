@@ -3,7 +3,6 @@
    opens the responsive booking <dialog> synced two-way with header pills. */
 
 import { el, on } from '../core/dom.js';
-import { createSectionEyebrow } from '../components/sectionEyebrow.js';
 import { profile } from '../data/profile.js';
 import { createContactBookingDialog } from './contactBookingDialog.js';
 
@@ -88,7 +87,6 @@ export function createContactBooking({ onLayoutChange } = {}) {
 
   const element = el('div', { class: 'contact-booking' }, [
     el('div', { class: 'contact-booking__intro' }, [
-      createSectionEyebrow({ text: copy.eyebrow, tone: 'accent' }),
       el('h3', { class: 'contact-form__heading', text: copy.heading }),
     ]),
     el('div', { class: 'contact-booking__durations' }, [

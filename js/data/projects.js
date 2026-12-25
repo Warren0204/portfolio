@@ -28,6 +28,10 @@ export const projects = Object.freeze([
         label: 'Workflow',
         value: 'Project setup, geotagged field proof, AI verification, and audit trail',
       }),
+      Object.freeze({
+        label: 'Core stack',
+        value: 'React · React Native · Firebase · Claude API',
+      }),
     ]),
 
     summary:
@@ -310,8 +314,9 @@ export const projectsCopy = Object.freeze({
   lead: 'Case studies from operational problem through shipped software, and who validated them.',
   architectureEyebrow: '4-surface architecture',
   previewTabsLabel: 'TranspiraFund architecture surfaces',
-  inspectSurfacePrefix: 'Inspect ',
-  inspectSurfaceSuffix: ' in case study',
+  deepDiveLabel: 'Deep dive',
+  deepDiveAriaPrefix: 'Inspect ',
+  deepDiveAriaSuffix: ' details in case study',
   exploreCaseStudy: 'Explore case study',
   closeCaseStudyAria: 'Close TranspiraFund case study',
   eyebrows: Object.freeze({

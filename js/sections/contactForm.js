@@ -16,7 +16,6 @@
 
 import { el, on } from '../core/dom.js';
 import { createFormField } from '../components/formField.js';
-import { createSectionEyebrow } from '../components/sectionEyebrow.js';
 import { getCaptchaResponse, removeCaptcha, renderCaptcha, resetCaptcha } from '../core/captcha.js';
 import { THEMES } from '../core/constants.js';
 import {
@@ -90,7 +89,6 @@ export function createContactForm() {
   ]);
 
   const element = el('div', { class: 'contact-form' }, [
-    createSectionEyebrow({ text: copy.eyebrow, tone: 'accent' }),
     el('h3', { class: 'contact-form__heading', text: copy.heading }),
     el('p', { class: 'contact-form__lead', text: copy.lead }),
     form,

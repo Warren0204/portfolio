@@ -1,7 +1,7 @@
 /* Interactive Live Surface Preview Stage for the TranspiraFund flagship card.
    Switches intentionally via click/keyboard (no hover misfires), delegates
-   bespoke surface framing to projectsPreviewFrames.js, and deep-links directly
-   into the matching surface tab inside the full case-study dialog. */
+   bespoke surface framing to projectsPreviewFrames.js, and pairs a subtle
+   top-right Deep dive micro-affordance into the active surface tab. */
 
 import { el, replaceChildren } from '../core/dom.js';
 import { crossfadePanel } from '../core/motion.js';
@@ -17,7 +17,29 @@ import { createSurfaceFrame } from './projectsPreviewFrames.js';
  */
 export function createSurfacePreview(project, dialog) {
   const panelId = `preview-${project.id}`;
+  let activeSurface = project.surfaces[0];
   let mounted = false;
+
+  const deepDive = el(
+    'button',
+    {
+      class: 'project-preview__deep-dive target',
+      attrs: {
+        type: 'button',
+        'aria-haspopup': 'dialog',
+        'aria-controls': dialog.id,
+      },
+      on: { click: () => dialog.open({ trigger: deepDive, surfaceId: activeSurface.id }) },
+    },
+    [
+      el('span', { text: projectsCopy.deepDiveLabel }),
+      el('span', {
+        class: 'project-preview__deep-dive-arrow',
+        text: '→',
+        attrs: { 'aria-hidden': 'true' },
+      }),
+    ]
+  );
 
   const panel = el('div', {
     class: 'project-preview__panel',
@@ -27,30 +49,13 @@ export function createSurfacePreview(project, dialog) {
   function renderSurface(surfaceId) {
     const surface = project.surfaces.find((entry) => entry.id === surfaceId);
     if (!surface) return;
-
-    const inspectLabel = `${projectsCopy.inspectSurfacePrefix}${surface.tabLabel}${projectsCopy.inspectSurfaceSuffix}`;
-    const inspectButton = el(
-      'button',
-      {
-        class: 'project-preview__cta target',
-        attrs: {
-          type: 'button',
-          'aria-haspopup': 'dialog',
-          'aria-controls': dialog.id,
-        },
-        on: { click: () => dialog.open({ trigger: inspectButton, surfaceId: surface.id }) },
-      },
-      [
-        el('span', { text: inspectLabel }),
-        el('span', {
-          class: 'project-preview__cta-arrow',
-          text: '→',
-          attrs: { 'aria-hidden': 'true' },
-        }),
-      ]
+    activeSurface = surface;
+    const label = surface.tabLabel || surface.label;
+    deepDive.setAttribute(
+      'aria-label',
+      `${projectsCopy.deepDiveAriaPrefix}${label}${projectsCopy.deepDiveAriaSuffix}`
     );
-
-    replaceChildren(panel, [createSurfaceFrame(surface), inspectButton]);
+    replaceChildren(panel, createSurfaceFrame(surface));
     panel.setAttribute('aria-labelledby', `tab-${panelId}-${surfaceId}`);
     if (mounted) crossfadePanel(panel);
   }
@@ -70,11 +75,15 @@ export function createSurfacePreview(project, dialog) {
   renderSurface(project.surfaces[0].id);
   mounted = true;
 
-  const element = el('div', { class: 'project-spotlight__stage' }, [
+  const stageHead = el('div', { class: 'project-spotlight__stage-head' }, [
     createSectionEyebrow({ text: projectsCopy.architectureEyebrow, tone: 'accent' }),
+    deepDive,
+  ]);
+
+  const element = el('div', { class: 'project-spotlight__stage' }, [
+    stageHead,
     tabs.element,
     panel,
   ]);
-
   return { element, destroy: tabs.destroy };
 }

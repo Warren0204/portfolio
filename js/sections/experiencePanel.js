@@ -1,6 +1,6 @@
 /* Experience detail panels: compact persistent role overview band and system
-   detail panels placing the one-shot SVG blueprint and interactive full-color
-   tech stack strip immediately beneath the impact headline. */
+   detail panels docking the interactive full-color tech stack strip atop the
+   one-shot SVG blueprint cockpit immediately beneath the impact headline. */
 
 import { el } from '../core/dom.js';
 import { createBadge } from '../components/badge.js';
@@ -49,9 +49,10 @@ export function createSystemPanel(system, position, { animateEntry = false } = {
     ]),
   ];
 
-  /* Surface the SVG blueprint and interactive tech stack strip together first. */
+  /* Dock the interactive tech stack strip directly atop the SVG blueprint cockpit. */
+  if (diagram && stack) diagram.mountToolbar(stack.element);
   if (diagram) children.push(diagram.element);
-  if (stack) children.push(stack.element);
+  else if (stack) children.push(stack.element);
 
   children.push(
     el('div', { class: 'system-detail__grid' }, [

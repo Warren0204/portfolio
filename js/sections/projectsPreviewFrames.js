@@ -76,10 +76,20 @@ function createPhoneFrame(surface) {
     mark,
     span('project-frame__name', surface.label),
   ]);
+  const highlights = surface.items?.length
+    ? el(
+        'ul',
+        { class: 'project-frame__mobile-list' },
+        surface.items.map((item) => el('li', { class: 'project-frame__mobile-item', text: item }))
+      )
+    : null;
   const meta = el('div', { class: 'project-frame__mobile-meta' }, [
-    identity,
-    span('project-frame__stack-tag', surface.stackLabel),
+    el('div', { class: 'project-frame__mobile-head' }, [
+      identity,
+      span('project-frame__stack-tag', surface.stackLabel),
+    ]),
     el('p', { class: 'project-frame__caption', text: surface.caption }),
+    highlights,
   ]);
 
   return el('div', { class: 'project-frame project-frame--mobile' }, [device, meta]);

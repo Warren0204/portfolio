@@ -155,6 +155,7 @@ export function createDiagramSvg(spec) {
     'svg',
     {
       viewBox: spec.viewBox,
+      preserveAspectRatio: 'xMidYMid meet',
       class: 'diagram__svg',
       role: 'img',
       'aria-labelledby': `${titleId} ${descId}`,

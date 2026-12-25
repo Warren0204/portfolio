@@ -5,7 +5,6 @@ import { crossfadePanel } from '../core/motion.js';
 import { createBadge } from '../components/badge.js';
 import { createBulletList } from '../components/bulletList.js';
 import { createChip } from '../components/chip.js';
-import { createIdentityLine } from '../components/identityLine.js';
 import { createDialogModal } from '../components/modal.js';
 import { createSectionEyebrow } from '../components/sectionEyebrow.js';
 import { createTabs } from '../components/tabs.js';
@@ -15,8 +14,8 @@ const { eyebrows } = projectsCopy;
 
 function createMetaBlock(project) {
   return el('div', { class: 'project-dialog__meta' }, [
-    createIdentityLine({ kind: project.tag, period: project.period }),
     el('div', { class: 'project-dialog__meta-row' }, [
+      project.period ? el('span', { class: 'project__period', text: project.period }) : null,
       project.badge ? createBadge({ text: project.badge.text, tone: project.badge.tone }) : null,
       el('span', { class: 'project__team', text: project.team }),
     ]),

@@ -67,7 +67,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
   gap: var(--space-5);
-  align-items: start;
+  align-items: center;
   padding: clamp(20px, 2.6vw, 28px);
 }
 
@@ -78,8 +78,15 @@
   padding: 18px 20px;
 }
 
-@media (width < 800px) {
+@media (width < 920px) {
+  .card--certificate {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 240px);
+  }
+}
+
+@media (width < 720px) {
   .card--certificate {
     grid-template-columns: minmax(0, 1fr);
+    align-items: start;
   }
 }

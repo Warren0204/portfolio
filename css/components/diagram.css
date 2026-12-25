@@ -1,6 +1,6 @@
-/* Process diagrams rendered on an elevated --surface-0 dot-grid blueprint
-   canvas with scroll-driven edge-fade masks, subtle Replay flow action, and
-   cross-highlight link states synced with the tech stack strip below. */
+/* Process diagrams rendered inside a unified blueprint cockpit: docked
+   Built with tool strip directly above an elevated --surface-0 dot-grid SVG
+   canvas, fitted inside one screen on desktop (>= 920px) and pannable below. */
 
 .diagram {
   margin-top: var(--space-4);
@@ -71,26 +71,36 @@
 }
 
 .diagram__caption {
-  max-width: 64ch;
-  margin-top: var(--space-2);
+  max-width: 78ch;
+  margin-top: 6px;
   color: var(--muted);
-  font-size: 15px;
-  line-height: 1.62;
+  font-size: 14px;
+  line-height: 1.52;
   text-wrap: pretty;
 }
 
 .diagram__figure {
   position: relative;
-  margin-top: var(--space-4);
+  margin-top: var(--space-3);
 }
 
-.diagram__viewport {
-  position: relative;
+.diagram__cockpit {
   overflow: hidden;
   border: 0;
   border-radius: var(--radius-lg);
   background-color: var(--surface-0);
   box-shadow: var(--ring-surface);
+}
+
+.diagram__toolbar {
+  border-bottom: var(--line-soft);
+  background: var(--surface-2);
+}
+
+.diagram__viewport {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--surface-0);
 }
 
 .diagram__viewport::before,
@@ -126,7 +136,7 @@
 
 .diagram__scroll {
   overflow-x: auto;
-  padding: clamp(12px, 1.8vw, 22px);
+  padding: clamp(12px, 1.6vw, 18px);
   background-color: var(--surface-0);
   background-image: radial-gradient(rgba(var(--line-rgb), 0.14) 1px, transparent 1px);
   background-size: 20px 20px;
@@ -138,18 +148,37 @@
   margin-top: var(--space-2);
 }
 
-@media (width >= 1000px) {
-  .diagram__hint {
-    display: none;
-  }
-}
-
 .diagram__svg {
   display: block;
   width: 100%;
   min-width: 900px;
   height: auto;
   font-family: var(--font-body);
+}
+
+/* Desktop single-screen fit (>= 920px): center the SVG inside the blueprint
+   canvas and cap its height so the docked Built with bar + 100% of the flow
+   stay simultaneously visible without vertical scrolling. */
+@media (width >= 920px) {
+  .diagram__hint {
+    display: none;
+  }
+
+  .diagram__scroll {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(12px, 1.4vw, 18px);
+  }
+
+  .diagram__svg {
+    min-width: 0;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: clamp(390px, 53vh, 550px);
+    margin-inline: auto;
+  }
 }
 
 .diagram__edges {
@@ -176,6 +205,15 @@
 
 .diagram__node {
   transition: opacity var(--dur-ui) var(--ease-out-expo);
+}
+
+/* Suspend CSS opacity transitions during GSAP draw-in so frame-by-frame GSAP
+   updates animate nodes smoothly in execution order instead of lagging at 0. */
+.diagram__svg--drawing .diagram__node,
+.diagram__svg--drawing .diagram__edges,
+.diagram__svg--drawing .diagram__arrows,
+.diagram__svg--drawing .diagram__edge-labels {
+  transition: none;
 }
 
 .diagram__node[data-tools] {

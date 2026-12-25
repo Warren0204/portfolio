@@ -1,6 +1,6 @@
-/* Elevated interactive Benchmark365 tech stack strip beneath the SVG diagram:
-   full-color WebP logos, staggered WAAPI entry cascade on system switches, and
-   bidirectional Stack <-> Flowchart Node cross-highlighting with mobile pan. */
+/* Elevated interactive Benchmark365 tech stack strip docked atop the SVG
+   blueprint cockpit: full-color WebP logos, staggered WAAPI entry cascade on
+   system switches, and bidirectional Stack <-> Flowchart Node tracing. */
 
 import { el, on } from '../core/dom.js';
 import { prefersReducedMotion } from '../core/motion.js';

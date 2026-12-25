@@ -59,7 +59,8 @@
   .nda-pill:active,
   .diagram__replay:active,
   .chip--stack:active,
-  .project-preview__cta:active {
+  .project-preview__deep-dive:active,
+  .project-preview__deep-dive:hover .project-preview__deep-dive-arrow {
     transform: none;
   }
 
