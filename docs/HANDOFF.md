@@ -479,11 +479,11 @@ and Light themes and seven desktop, tablet, and phone viewports:
   on `var(--ok-ink)`. Removed blue `rgba(var(--accent-rgb), ...)` hover and
   `:focus-visible` washes on secondary controls (`css/components/diagram.css`,
   `css/components/tabs.css`, `css/sections/contact.css`,
-  `css/sections/experience.css`), moved `.tabs__tab--selected` to `--surface-2`
-  - `--text` + `--ring-elevated` with transparent segmented tab hover, and
-    reserved `--accent-ink` + `--ring-accent` on `--surface-1` for active pinned
-    states (`.chip--stack.chip--stack-active`,
-    `.diagram__action--clear .diagram__action-pill`).
+  `css/sections/experience.css`), moved `.tabs__tab--selected` to
+  `--surface-2`, `--text`, and `--ring-elevated` with transparent segmented tab
+  hover, and reserved `--accent-ink` and `--ring-accent` on `--surface-1` for
+  active pinned states (`.chip--stack.chip--stack-active`,
+  `.diagram__action--clear .diagram__action-pill`).
 
 ### The log so far
 
