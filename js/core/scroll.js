@@ -2,7 +2,7 @@
    system pager. Yields instantly to user input and overlapping scroll calls. */
 
 import { on } from './dom.js';
-import { prefersReducedMotion } from './motion.js';
+import { prefersReducedMotion, setProgrammaticScroll } from './motion.js';
 
 const SCROLL_KEYS = new Set([
   'ArrowUp',
@@ -25,6 +25,7 @@ export function cancelActiveScroll({ notify = true } = {}) {
   active = null;
   if (prev.rafId) window.cancelAnimationFrame(prev.rafId);
   prev.stopCancel?.();
+  setProgrammaticScroll(false);
   if (notify) prev.onCancel?.();
 }
 
@@ -46,7 +47,13 @@ export function scrollToPosition(dest, { instant = false, onCancel, onDone } = {
   const start = window.scrollY;
   const distance = target - start;
   if (instant || prefersReducedMotion() || Math.abs(distance) < 2) {
-    window.scrollTo({ top: target, behavior: 'instant' });
+    if (Math.abs(distance) >= 2) {
+      setProgrammaticScroll(true);
+      window.scrollTo({ top: target, behavior: 'instant' });
+      setProgrammaticScroll(false);
+    } else {
+      window.scrollTo({ top: target, behavior: 'instant' });
+    }
     onDone?.();
     return () => {};
   }
@@ -68,6 +75,7 @@ export function scrollToPosition(dest, { instant = false, onCancel, onDone } = {
       onDone?.();
     }
   };
+  setProgrammaticScroll(true);
   token.rafId = window.requestAnimationFrame(step);
   return () => {
     if (active === token) cancelActiveScroll({ notify: false });

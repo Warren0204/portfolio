@@ -3,7 +3,7 @@
    bespoke surface framing to projectsPreviewFrames.js, and exposes the active
    surface id so the single footer CTA opens the matching case-study tab. */
 
-import { el, replaceChildren } from '../core/dom.js';
+import { el, on, replaceChildren } from '../core/dom.js';
 import { crossfadePanel } from '../core/motion.js';
 import { createSectionEyebrow } from '../components/sectionEyebrow.js';
 import { createTabs } from '../components/tabs.js';
@@ -23,6 +23,22 @@ export function createSurfacePreview(project) {
     class: 'project-preview__panel',
     attrs: { id: panelId, role: 'tabpanel', tabindex: '0' },
   });
+
+  let pointerFocused = false;
+  const clearPointerFocus = () => {
+    if (!pointerFocused) return;
+    pointerFocused = false;
+    queueMicrotask(() => {
+      if (document.activeElement === panel) panel.blur();
+    });
+  };
+  const stops = [
+    on(panel, 'pointerdown', () => {
+      pointerFocused = true;
+    }),
+    on(window, 'pointerup', clearPointerFocus, { passive: true }),
+    on(window, 'pointercancel', clearPointerFocus, { passive: true }),
+  ];
 
   function renderSurface(surfaceId) {
     const surface = project.surfaces.find((entry) => entry.id === surfaceId);
@@ -57,6 +73,9 @@ export function createSurfacePreview(project) {
   return {
     element,
     getActiveSurfaceId: () => activeSurface.id,
-    destroy: tabs.destroy,
+    destroy() {
+      stops.forEach((stop) => stop());
+      tabs.destroy();
+    },
   };
 }

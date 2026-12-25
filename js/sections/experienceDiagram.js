@@ -57,7 +57,7 @@ export function createDiagram(spec, caption, { immediate = false } = {}) {
     'div',
     {
       class: 'diagram__scroll',
-      attrs: { tabindex: '0', role: 'group', 'aria-label': experienceCopy.diagramScrollLabel },
+      attrs: { role: 'group', 'aria-label': experienceCopy.diagramScrollLabel },
     },
     parts.element
   );
@@ -78,10 +78,16 @@ export function createDiagram(spec, caption, { immediate = false } = {}) {
   let wasScrollable = false;
   const syncFades = () => {
     const max = scroller.scrollWidth - scroller.clientWidth;
-    if (max > 2 && !wasScrollable) scroller.scrollLeft = Math.round(max / 2);
-    wasScrollable = max > 2;
-    viewport.classList.toggle('diagram__viewport--left', max > 2 && scroller.scrollLeft > 4);
-    viewport.classList.toggle('diagram__viewport--right', max > 2 && scroller.scrollLeft < max - 4);
+    const scrollable = max > 2;
+    if (scrollable) scroller.setAttribute('tabindex', '0');
+    else scroller.removeAttribute('tabindex');
+    if (scrollable && !wasScrollable) scroller.scrollLeft = Math.round(max / 2);
+    wasScrollable = scrollable;
+    viewport.classList.toggle('diagram__viewport--left', scrollable && scroller.scrollLeft > 4);
+    viewport.classList.toggle(
+      'diagram__viewport--right',
+      scrollable && scroller.scrollLeft < max - 4
+    );
   };
 
   const stopScroll = on(scroller, 'scroll', syncFades, { passive: true });

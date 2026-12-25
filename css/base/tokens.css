@@ -101,6 +101,7 @@
     inset 0 0 0 1px rgba(var(--line-rgb), 0.08), inset 0 1px 2px rgba(var(--line-rgb), 0.04);
   --ring-pill: 0 0 0 1px rgba(var(--line-rgb), 0.08), 0 1px 3px rgba(var(--line-rgb), 0.08);
   --ring-accent: 0 0 0 1px rgba(var(--accent-rgb), 0.26);
+  --problem-rail: rgba(var(--line-rgb), 0.38);
 
   /* Three restrained elevation steps. */
   --shadow-sm: 0 1px 2px rgba(var(--line-rgb), 0.06);
@@ -212,6 +213,7 @@
     0 2px 6px rgba(2, 4, 8, 0.42);
   --ring-accent:
     0 0 0 1px rgba(var(--accent-rgb), 0.3), inset 0 1px 0 rgba(var(--specular-rgb), 0.06);
+  --problem-rail: rgba(var(--line-rgb), 0.24);
 
   --shadow-sm: 0 1px 2px rgba(2, 4, 8, 0.45);
   --shadow-md: 0 10px 26px -10px rgba(2, 4, 8, 0.65);

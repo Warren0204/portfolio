@@ -77,10 +77,23 @@
   grid-area: portrait;
   justify-self: center;
   width: min(260px, 100%);
+  cursor: default;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.home__portrait .image-frame {
+  cursor: default;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
 
 .home__portrait .image-frame__img {
   object-position: 50% 24%;
+  cursor: default;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
 }
 
 /* Crisp dark-mode top specular catchlight curved cleanly inside the portrait radius. */
@@ -191,11 +204,11 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .home__tools-viewport:hover .home__tools-track {
+  :where(html:not(.is-scrolling)) .home__tools-viewport:hover .home__tools-track {
     animation-play-state: paused;
   }
 
-  .home__tools-viewport .chip:hover {
+  :where(html:not(.is-scrolling)) .home__tools-viewport .chip:hover {
     background: var(--surface-1);
     color: var(--text);
     box-shadow: var(--ring-surface);

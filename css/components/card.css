@@ -15,9 +15,7 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  transition:
-    box-shadow var(--dur-ui) var(--ease-out-expo),
-    transform var(--dur-ui) var(--ease-out-expo);
+  transition: box-shadow var(--dur-ui) var(--ease-out-expo);
 }
 
 .card--interactive {
@@ -34,12 +32,11 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .card--bento:hover {
-    box-shadow: var(--ring-hover);
-    transform: translateY(-2px);
+  :where(html:not(.is-scrolling)) .card--bento:hover {
+    box-shadow: var(--ring-elevated);
   }
 
-  .card--interactive:hover {
+  :where(html:not(.is-scrolling)) .card--interactive:hover {
     background: var(--surface-2);
     box-shadow: var(--ring-hover);
     transform: translateY(-2px);

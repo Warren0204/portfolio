@@ -166,7 +166,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .contact-booking__pill:hover {
+  :where(html:not(.is-scrolling)) .contact-booking__pill:hover {
     color: var(--text);
   }
 }
@@ -410,7 +410,7 @@ a.route:focus-visible {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  a.route:hover {
+  :where(html:not(.is-scrolling)) a.route:hover {
     background: rgba(var(--accent-rgb), 0.08);
     color: var(--text);
     box-shadow: var(--ring-accent);

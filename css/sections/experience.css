@@ -1,7 +1,7 @@
 /* Experience section: Benchmark365 role card with compact 2-zone header,
-   certificate + NDA pills, full-width gliding 3-system switcher (compact
-   vertical stack on mobile), SVG blueprint cockpit, 2x2 architectural reading
-   grid, and bottom Prev/Next system pager. */
+   View certificate action button, inline NDA notice, full-width gliding
+   3-system switcher (compact vertical stack on mobile), SVG blueprint cockpit,
+   row-unified 2x2 architectural reading grid, and bottom Prev/Next pager. */
 
 .experience__role {
   margin-top: var(--space-6);
@@ -47,7 +47,7 @@
   letter-spacing: 0.08em;
 }
 
-/* Role header action pills (completion certificate + collapsible NDA lock). */
+/* Role header action button (View certificate). */
 .experience__role-actions {
   display: flex;
   flex-wrap: wrap;
@@ -70,124 +70,90 @@
   }
 }
 
-.cert-pill,
-.nda-pill {
-  display: inline-flex;
+.experience__cert-btn {
   gap: var(--space-2);
-  align-items: center;
   max-width: 100%;
   min-height: 44px;
-  padding: var(--space-2) var(--space-3);
+  padding: 0 var(--space-4);
   border: 0;
-  border-radius: var(--radius-pill);
-  background: var(--surface-2);
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-eyebrow);
-  letter-spacing: 0.06em;
-  text-align: left;
-  box-shadow: var(--ring-surface);
-  transition:
-    background-color var(--dur-micro) var(--ease-out-expo),
-    color var(--dur-micro) var(--ease-out-expo),
-    box-shadow var(--dur-micro) var(--ease-out-expo),
-    transform var(--dur-micro) var(--ease-out-expo);
-}
-
-.cert-pill {
-  background: rgba(var(--ok-rgb), 0.08);
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
   color: var(--text);
+  font-size: var(--text-small);
   font-weight: 500;
-  box-shadow: 0 0 0 1px rgba(var(--ok-rgb), 0.34);
+  white-space: nowrap;
+  box-shadow: var(--ring-surface), var(--shadow-sm);
 }
 
-.cert-pill:focus-visible {
-  background: rgba(var(--ok-rgb), 0.14);
-  color: var(--text);
-  box-shadow: 0 0 0 1px rgba(var(--ok-rgb), 0.56);
-}
-
-.nda-pill:focus-visible {
-  background: rgba(var(--accent-rgb), 0.1);
-  color: var(--text);
-  box-shadow: var(--ring-accent);
-}
-
-.cert-pill > .icon,
-.nda-pill > .icon {
+.experience__cert-btn > .icon {
   flex: none;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   color: var(--accent-ink);
 }
 
-.cert-pill > .icon {
-  color: var(--ok-ink);
-}
-
-.cert-pill__action {
-  display: inline-flex;
-  align-items: center;
+.experience__cert-arrow {
+  display: inline-block;
   margin-left: 2px;
   color: var(--muted);
-  transition: color var(--dur-micro) var(--ease-out-expo);
+  font-size: 14px;
+  line-height: 1;
+  transition:
+    color var(--dur-micro) var(--ease-out-expo),
+    transform var(--dur-micro) var(--ease-out-expo);
 }
 
-.cert-pill__action .icon {
-  flex: none;
-  width: 12px;
-  height: 12px;
-  color: currentcolor;
+.experience__cert-btn:focus-visible {
+  color: var(--text);
+  box-shadow: var(--ring-hover);
 }
 
-.cert-pill:focus-visible .cert-pill__action {
-  color: var(--ok-ink);
+.experience__cert-btn:focus-visible .experience__cert-arrow {
+  color: var(--accent-ink);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .cert-pill:hover {
-    background: rgba(var(--ok-rgb), 0.14);
+  :where(html:not(.is-scrolling)) .experience__cert-btn:hover {
+    background: var(--surface-2);
     color: var(--text);
-    box-shadow: 0 0 0 1px rgba(var(--ok-rgb), 0.56);
+    box-shadow: var(--ring-hover);
+    transform: translateY(-1px);
   }
 
-  .cert-pill:hover .cert-pill__action {
-    color: var(--ok-ink);
-  }
-
-  .nda-pill:hover {
-    background: rgba(var(--accent-rgb), 0.1);
-    color: var(--text);
-    box-shadow: var(--ring-accent);
+  :where(html:not(.is-scrolling)) .experience__cert-btn:hover .experience__cert-arrow {
+    color: var(--accent-ink);
+    transform: translate(2px, -2px);
   }
 }
 
-.nda-pill__chevron {
-  display: inline-flex;
-  align-items: center;
-  margin-left: 2px;
-  transition: transform var(--dur-ui) var(--ease-out-expo);
-}
-
-.nda-pill[aria-expanded='true'] .nda-pill__chevron {
-  transform: rotate(180deg);
-}
-
-.experience__disclosure {
-  max-width: 72ch;
-  margin-top: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  border-left: 2px solid rgba(var(--accent-rgb), 0.48);
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+/* Quiet inline NDA notice below the role overview and above system switcher. */
+.experience__nda-notice {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  width: 100%;
+  margin-top: var(--space-4);
+  padding: 10px 14px;
+  border: 0;
+  border-radius: var(--radius-md);
   background: var(--surface-2);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  text-wrap: pretty;
+  box-shadow: var(--ring-surface);
 }
 
-.experience__disclosure-body {
-  margin-top: 6px;
-  color: var(--muted);
-  font-size: var(--text-small);
-  line-height: 1.6;
-  text-wrap: pretty;
+.experience__nda-notice > .icon {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  color: var(--accent-ink);
+}
+
+.experience__nda-text {
+  min-width: 0;
 }
 
 /* Compact persistent role overview band above the 3-system switcher. */
@@ -280,22 +246,21 @@
   }
 }
 
-/* Mobile (< 640px): full-width action pills and compact single-line vertical
-   3-system switcher so all three labels stay 100% unclipped. */
+/* Mobile (< 640px): full-width certificate action button and compact
+   single-line vertical 3-system switcher so all three labels stay unclipped. */
 @media (width < 640px) {
   .experience__role-actions {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .cert-pill,
-  .nda-pill {
+  .experience__cert-btn {
+    justify-content: flex-start;
     width: 100%;
-    border-radius: var(--radius-lg);
+    min-height: 48px;
   }
 
-  .cert-pill__action,
-  .nda-pill__chevron {
+  .experience__cert-arrow {
     margin-left: auto;
   }
 
@@ -337,16 +302,6 @@
 
 .experience__panel {
   margin-top: var(--space-4);
-}
-
-.experience__panel:focus {
-  outline: none;
-}
-
-.experience__panel:focus-visible {
-  border-radius: var(--radius-md);
-  outline: 2px solid var(--accent-ink);
-  outline-offset: 6px;
 }
 
 /* Unified 2-zone system header (title/role left, status + handover right). */
@@ -512,7 +467,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .chip--stack:hover {
+  :where(html:not(.is-scrolling)) .chip--stack:hover {
     background: rgba(var(--accent-rgb), 0.12);
     color: var(--text);
     box-shadow: var(--ring-accent);
@@ -550,10 +505,11 @@
   }
 }
 
-.system-detail__cell--problem,
-.system-detail__cell--notes {
+.system-detail__cell--problem {
   background: var(--surface-2);
-  box-shadow: var(--ring-surface);
+  box-shadow:
+    var(--ring-surface),
+    inset 3px 0 0 var(--problem-rail);
 }
 
 .system-detail__cell--solution {
@@ -563,7 +519,8 @@
     inset 3px 0 0 var(--accent-ink);
 }
 
-.system-detail__cell--built {
+.system-detail__cell--built,
+.system-detail__cell--notes {
   background: var(--surface-1);
   box-shadow: var(--ring-surface);
 }
@@ -691,20 +648,24 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .system-detail__pager-btn:hover {
+  :where(html:not(.is-scrolling)) .system-detail__pager-btn:hover {
     background: rgba(var(--accent-rgb), 0.08);
     box-shadow: var(--ring-accent);
   }
 
-  .system-detail__pager-btn:hover .system-detail__pager-dir {
+  :where(html:not(.is-scrolling)) .system-detail__pager-btn:hover .system-detail__pager-dir {
     color: var(--accent-ink);
   }
 
-  .system-detail__pager-btn--prev:hover .system-detail__pager-arrow {
+  :where(html:not(.is-scrolling))
+    .system-detail__pager-btn--prev:hover
+    .system-detail__pager-arrow {
     transform: translateX(-2px);
   }
 
-  .system-detail__pager-btn--next:hover .system-detail__pager-arrow {
+  :where(html:not(.is-scrolling))
+    .system-detail__pager-btn--next:hover
+    .system-detail__pager-arrow {
     transform: translateX(2px);
   }
 }

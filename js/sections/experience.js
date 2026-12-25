@@ -1,6 +1,7 @@
 /* Experience section: Benchmark365 role card with compact 2-zone header,
-   completion certificate + NDA pills, full-width gliding 3-system switcher,
-   SVG blueprint cockpit, 2x2 architectural reading grid, and bottom pager. */
+   View certificate action button, inline NDA notice, full-width gliding
+   3-system switcher, SVG blueprint cockpit, row-unified 2x2 reading grid, and
+   bottom pager. */
 
 import { el, replaceChildren } from '../core/dom.js';
 import { padCount } from '../core/format.js';
@@ -11,14 +12,20 @@ import { createIdentityLine } from '../components/identityLine.js';
 import { createSectionHead } from '../components/sectionHead.js';
 import { createTabs } from '../components/tabs.js';
 import { experienceCopy, roles } from '../data/experience.js';
-import { createRoleControls } from './experienceCert.js';
+import { createCertButton, createNdaNotice } from './experienceCert.js';
 import { createCertDialog } from './experienceCertDialog.js';
 import { createRoleOverview, createSystemPanel } from './experiencePanel.js';
 
 const PANEL_ID = 'experience-system';
 
 function createRoleCard(role, tokensWrap, panel, onOpenCert) {
-  const controls = createRoleControls(role, { onOpenCert, onToggleNda: refreshTriggers });
+  const certAction = role.certificate
+    ? el(
+        'div',
+        { class: 'experience__role-actions' },
+        createCertButton(role.certificate, onOpenCert)
+      )
+    : null;
   return el('div', { class: 'experience__role' }, [
     createIdentityLine({ kind: role.kind, period: role.period }),
     el('div', { class: 'experience__role-head' }, [
@@ -26,10 +33,10 @@ function createRoleCard(role, tokensWrap, panel, onOpenCert) {
         el('h3', { class: 'experience__role-title', text: role.title }),
         el('p', { class: 'experience__role-org', text: role.organisation }),
       ]),
-      controls?.actions || null,
+      certAction,
     ]),
-    controls?.note || null,
     createRoleOverview(role),
+    role.ndaNotice ? createNdaNotice(role.ndaNotice) : null,
     tokensWrap,
     panel,
   ]);
@@ -56,7 +63,7 @@ export function createExperienceSection() {
   const openCert = (trigger) => certDialog?.open(trigger);
   const panel = el('div', {
     class: 'experience__panel',
-    attrs: { id: PANEL_ID, role: 'tabpanel', tabindex: '-1' },
+    attrs: { id: PANEL_ID, role: 'tabpanel' },
   });
 
   let current = null;

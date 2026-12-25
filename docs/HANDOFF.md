@@ -430,6 +430,42 @@ tablet, and phone viewports:
   pager controls into `js/sections/experienceControls.js`, added
   `preventScroll` support to `tabs.focusTab()`, and updated forced-colors,
   active press, and reduced-motion utilities.
+- **Portrait deterrence, inline NDA notice, and row-unified breakdown (unstaged on `ui-craft-overhaul`):**
+  Added silent casual save deterrence strictly scoped to the `#home` portrait
+  (`draggable="false"`, default cursor, `user-select: none`,
+  `-webkit-user-drag: none`, `-webkit-touch-callout: none`, and a scoped
+  `contextmenu` listener cleaned up in `destroy()`). Retired the Benchmark365
+  NDA dropdown pill and collapsible drawer in favor of a single quiet inline
+  `.experience__nda-notice` below `.experience__role-overview`, and upgraded
+  `Certificate of completion` into the sole high-affordance `View certificate`
+  outline action button (`.experience__cert-btn`). Unified Experience 2x2 Row 2
+  (`What I built` and `What made it hold`) on `--surface-1` and added a matching
+  muted-slate left rail to `The problem` in both Experience and
+  `#case-study-transprafund`, with forced-colors and reduced-motion updates.
+- **Scroll-hover guard, form autofill bleed fix, and wrapped case-study chips (unstaged on `ui-craft-overhaul`):**
+  Hardened `createScrollHoverGuard()` in `js/core/motion.js` (configured via
+  `SCROLL_HOVER` in `js/core/constants.js` with `settleMs: 140`, mounted in
+  `js/main.js` and `js/sections/experienceStack.js`) and coordinated it via
+  `setProgrammaticScroll()` in `js/core/scroll.js` (including instant
+  reduced-motion jumps). It now locks unconditionally on `wheel`, `scroll`,
+  scroll-key `keydown`, scrollbar-gutter/middle-button `pointerdown`, and
+  programmatic scrolls; stays locked while `event.buttons !== 0` or within the
+  `140ms` settle window (resetting the drift anchor); and unlocks on deliberate
+  `>= 4px` mouse/pen `pointermove` or settled non-touch `pointerdown`. Gated
+  scrollable `:hover` rules with zero-specificity
+  `:where(html:not(.is-scrolling))` across `css/` while leaving `:focus-visible`
+  and shell chrome ungated. Switched non-clickable `.card--bento:hover` to
+  neutral `var(--ring-elevated)` with no lift in `css/components/card.css`,
+  added `background-clip: padding-box` and `box-shadow 0s, background-color 0s
+999999s` autofill transitions in `css/components/form.css` plus the matching
+  reduced-motion `transition-delay` exemption in `css/utilities/motion.css`,
+  removed click-to-focus `:focus-visible` traps on `.project-preview__panel`
+  (blurs pointer focus on pointer completion, preserving drag-selection and
+  keyboard `Tab`), `.experience__panel` and `.credentials__view` (`tabindex`
+  removed, matching `.contact__panel`), and desktop `.diagram__scroll`
+  (sets `tabindex="0"` only when horizontally scrollable), and enabled
+  clean wrapping inside `.project-dialog__stack-group` in
+  `css/sections/projects.css`.
 
 ### The log so far
 

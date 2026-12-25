@@ -59,7 +59,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .button--primary:hover {
+  :where(html:not(.is-scrolling)) .button--primary:hover {
     background: var(--accent-ink-hover);
     color: var(--on-accent);
     box-shadow:
@@ -68,13 +68,13 @@
     transform: translateY(-1px);
   }
 
-  .button--outline:hover {
+  :where(html:not(.is-scrolling)) .button--outline:hover {
     background: var(--surface-2);
     color: var(--accent-ink);
     box-shadow: var(--ring-hover);
   }
 
-  .button--ghost:hover {
+  :where(html:not(.is-scrolling)) .button--ghost:hover {
     background: rgba(var(--accent-rgb), 0.1);
     color: var(--accent-ink);
   }

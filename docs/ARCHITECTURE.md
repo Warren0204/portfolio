@@ -115,8 +115,20 @@ middle of the screen.
 
 `js/core/animate.js` is the GSAP scroll-motion layer and the only importer of
 GSAP, paired with `js/core/motion.js` for Web Animations API UI polish
-(`crossfadePanel`, `createScrollHoverGuard`, `staggerEntrance`). Sections ask
-for an effect by name and get a `destroy()` back.
+(`crossfadePanel`, `createScrollHoverGuard`, `staggerEntrance`).
+`createScrollHoverGuard()` is mounted once at boot in `js/main.js` (and inside
+`js/sections/experienceStack.js`), coordinated via `setProgrammaticScroll()`
+with `js/core/scroll.js`. It toggles `html.is-scrolling` unconditionally on
+`wheel`, `scroll`, scroll-key `keydown`, scrollbar-gutter/middle-button
+`pointerdown`, and programmatic scrolls (including instant reduced-motion
+jumps), blocking unlocks during active scrolls, held pointer buttons, and the
+`140ms` `SCROLL_HOVER.settleMs` window, then unlocking on deliberate `>= 4px`
+mouse/pen `pointermove` or non-touch `pointerdown` with zero
+`pointer-events: none`. Non-clickable `.card--bento` cards settle on neutral
+`--ring-elevated` hover with no lift, and reduced-motion styles preserve
+Chromium autofill suppression (`transition-delay: 0ms, 0ms, 999999s !important`
+in `css/utilities/motion.css`). Sections ask for an effect by name and get a
+`destroy()` back.
 
 Design-system tokens in `css/base/tokens.css` use translucent ring shadows
 (`--ring-surface`, `--ring-elevated`, `--ring-hover`, `--ring-sheet`,
@@ -124,8 +136,9 @@ Design-system tokens in `css/base/tokens.css` use translucent ring shadows
 hairlines) and physics-tuned timing (`--ease-out-expo: cubic-bezier(0.23, 1,
 0.32, 1)`, `--dur-exit: 140ms`, `--dur-micro: 150ms`, `--dur-header: 180ms`,
 `--dur-ui: 220ms`). All hover states live natively inside
-`@media (hover: hover) and (pointer: fine)`, paired with tactile `scale(0.97)`
-press feedback and `@media (forced-colors: active)` system borders.
+`@media (hover: hover) and (pointer: fine)` (and scrollable content hovers are
+gated with `:where(html:not(.is-scrolling))`), paired with tactile
+`scale(0.97)` press feedback and `@media (forced-colors: active)` system borders.
 
 Three rules hold the motion layer together:
 
@@ -160,7 +173,11 @@ into imports.
   frameless KPI ledger on the right), transitioning to a centered-header
   two-column layout (`640px-1023px`) and a compact centered circular-portrait
   hero (`< 640px`), closed by the full-color 12-tool Core Stack marquee (42s
-  loop).
+  loop). The `#home` portrait applies silent casual save deterrence only
+  (`draggable="false"`, default cursor, `user-select: none`,
+  `-webkit-user-drag: none`, `-webkit-touch-callout: none`, and a scoped
+  `contextmenu` listener cleaned up in `destroy()`), leaving surrounding page
+  links and text unaffected.
 - **Projects (`js/sections/projects*.js`):**
   - The TranspiraFund flagship spotlight pairs outcome specs with an interactive
     4-surface Live Surface Preview Stage (`projectsPreview.js`,
@@ -173,23 +190,26 @@ into imports.
     `projectsCardVisual.js`) with distinct Telemetry Instrument and Editorial
     Folio visual proof plates.
 
-### Experience blueprint cockpit, NDA controls, and process diagrams
+### Experience blueprint cockpit, inline NDA notice, and process diagrams
 
 The Benchmark365 role card is split across dedicated section modules so each
 concern stays focused and under the 150-line logic target:
 
 - `js/sections/experience.js` mounts the compact 2-zone role header (title and
-  role metadata beside the certificate and NDA pills on wide desktop), full-width
-  3-column segmented system switcher (`01 · Contract Studio`, `02 · Attendance
-Suite`, `03 · Recruitment Analytics` at `>= 640px`, single-line vertical stack
-  below `640px`), and bottom pager navigation via `js/core/scroll.js` and
+  role metadata beside the `View certificate` action button on wide desktop),
+  the persistent role overview band, the full-width inline NDA notice directly
+  above the switcher, the full-width 3-column segmented system switcher
+  (`01 · Contract Studio`, `02 · Attendance Suite`, `03 · Recruitment Analytics`
+  at `>= 640px`, single-line vertical stack below `640px`), and bottom pager
+  navigation via `js/core/scroll.js` and
   `tabs.focusTab(..., { preventScroll: true })`.
 - `js/sections/experiencePanel.js` renders the persistent compact role overview
   band, the unified 2-zone system header (title/role left, production badge and
-  handover status right), the blueprint cockpit, and the 2x2 architectural
-  reading grid (Problem recessed `--surface-2`, Solution elevated `--surface-1`
-  with `--ring-accent` and left accent hairline, What I built on `--surface-1`,
-  What made it hold recessed `--surface-2`).
+  handover status right), the blueprint cockpit, and the row-unified 2x2
+  architectural reading grid (Row 1: Problem recessed `--surface-2` with a
+  muted-slate left rail vs Solution elevated `--surface-1` with `--ring-accent`
+  and left accent rail; Row 2: What I built and What made it hold unified on
+  `--surface-1` with `--ring-surface`).
 - `js/sections/experienceControls.js` builds the contextual cockpit action
   control (`Replay flow` in resting state, hidden under reduced motion; `Clear
 highlight` whenever a tool is pinned, visible in both motion modes) and the
@@ -197,11 +217,13 @@ highlight` whenever a tool is pinned, visible in both motion modes) and the
 - `js/sections/experienceStack.js` docks the full-color `Built with` toolbar
   directly atop the SVG canvas with left-aligned viewer instruction copy,
   bidirectional stack-pill to SVG-node cross-highlighting, WAAPI entry stagger
-  (`staggerEntrance`), and a passive scroll-hover cooldown
-  (`createScrollHoverGuard`) that clears/ignores transient unpinned hover while
-  scrolling without ever dropping an explicit pinned selection.
-- `js/sections/experienceCert.js` builds the role header action pills (the
-  completion certificate pill and the collapsible NDA disclosure pill) plus the
+  (`staggerEntrance`), and a capture-phase scroll-hover guard
+  (`createScrollHoverGuard`) that clears/ignores transient unpinned hover
+  immediately on wheel or scroll without ever dropping an explicit pinned
+  selection.
+- `js/sections/experienceCert.js` builds the role header `View certificate`
+  action button (`.experience__cert-btn`, styled on `.button--outline`) and the
+  quiet full-width inline NDA notice (`.experience__nda-notice`), plus the
   certificate viewer sub-controls.
 - `js/sections/experienceCertDialog.js` mounts the interactive completion
   certificate viewer dialog (see [Overlays and dialogs](#overlays-and-dialogs)).
@@ -268,11 +290,12 @@ by `html:has(> body.is-modal-open) { overflow-y: clip; }` in
      `clamp(860px, 68vw, 1020px)` executive overlay on desktop (`>= 1024px`)
      with thin scrollbar styling, a 2-column brief header (summary + leadership
      note left, hairline-framed recessed Project Snapshot right), optically
-     differentiated Problem (recessed `--surface-2`) vs Solution (elevated
-     `--surface-1` with `--ring-accent` and left accent hairline) cards, and
-     gliding 4-surface tabs. Opened solely by `Explore case study` in the
-     spotlight footer, pre-selecting the currently viewed preview surface while
-     landing cleanly at the top (`scrollTop = 0`).
+     differentiated Problem (recessed `--surface-2` with muted-slate left rail)
+     vs Solution (elevated `--surface-1` with `--ring-accent` and left accent
+     rail) cards synced with Experience, and gliding 4-surface tabs. Opened
+     solely by `Explore case study` in the spotlight footer, pre-selecting the
+     currently viewed preview surface while landing cleanly at the top
+     (`scrollTop = 0`).
    - **Cal.com booking scheduler (`js/sections/contactBookingDialog.js`, `#contact-booking-dialog`, `.modal-sheet--booking`):**
      `960px` wide desktop dialog / `92dvh` mobile sheet. Hosts compact duration
      pills (`15m` to `60m`) in the header synced two-way with the Contact setup
@@ -281,7 +304,7 @@ by `html:has(> body.is-modal-open) { overflow-y: clip; }` in
      and displays a direct `https://cal.com/` fallback button if the script or
      ready callback times out (`10s` load / `12s` ready).
    - **Benchmark365 completion certificate viewer (`js/sections/experienceCertDialog.js`, `#experience-cert-dialog`, `.modal-sheet--cert`):**
-     Triggered by the role header completion certificate pill
+     Triggered by the role header `View certificate` action button
      (`js/sections/experienceCert.js`). Lazy-loads
      `assets/img/experience/benchmark365-certificate.webp` (`2338x1700`) on
      first open so visitors who never open the dialog pay zero transfer cost.

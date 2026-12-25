@@ -1342,7 +1342,9 @@
 
 .project-dialog__inset--problem {
   background: var(--surface-2);
-  box-shadow: var(--ring-surface);
+  box-shadow:
+    var(--ring-surface),
+    inset 3px 0 0 var(--problem-rail);
 }
 
 .project-dialog__inset--solution {
@@ -1420,6 +1422,7 @@
 }
 
 .project-dialog__stack-group {
+  min-width: 0;
   padding: var(--space-4);
   border: 0;
   border-radius: var(--radius-md);
@@ -1432,7 +1435,13 @@
 }
 
 .project-dialog__stack-group .chip {
+  max-width: 100%;
+  padding-block: 6px;
   background: var(--surface-1);
+  line-height: 1.38;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .project-dialog__status {

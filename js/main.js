@@ -2,7 +2,9 @@
    into one scrolling page, and keeps the document in sync with it. */
 
 import { createStore } from './core/store.js';
+import { SCROLL_HOVER } from './core/constants.js';
 import { el, qs } from './core/dom.js';
+import { createScrollHoverGuard } from './core/motion.js';
 import { createRouter } from './core/router.js';
 import { onSectionChange } from './core/animate.js';
 import { createHeader } from './components/header.js';
@@ -85,6 +87,7 @@ function boot() {
   createHeader({ mount: headerMount, store, onNavigate: router.navigate });
   // Phones navigate from the bottom bar; wider screens use the header nav.
   createTabBar({ mount: document.body, store, onNavigate: router.navigate });
+  createScrollHoverGuard({ rootClass: SCROLL_HOVER.rootClass });
 
   // The nav's active state follows the reader rather than the last thing they
   // clicked, which on a scrolling page is the only honest source for it.

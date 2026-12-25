@@ -71,7 +71,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .diagram__action:hover .diagram__action-pill {
+  :where(html:not(.is-scrolling)) .diagram__action:hover .diagram__action-pill {
     background: rgba(var(--accent-rgb), 0.14);
     color: var(--text);
     box-shadow: var(--ring-accent);

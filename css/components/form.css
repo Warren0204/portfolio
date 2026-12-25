@@ -52,6 +52,7 @@
   border: 1px solid rgba(var(--line-rgb), 0.18);
   border-radius: var(--radius-lg);
   background: var(--surface-0);
+  background-clip: padding-box;
   color: var(--text);
   font-family: var(--font-body);
 
@@ -74,7 +75,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .field__control:hover {
+  :where(html:not(.is-scrolling)) .field__control:hover {
     border-color: rgba(var(--line-rgb), 0.32);
   }
 }
@@ -100,13 +101,14 @@
   box-shadow: 0 0 0 1000px var(--surface-0) inset;
   transition:
     border-color var(--duration-base),
-    box-shadow var(--duration-base),
-    background-color 9999s ease-out 0s;
+    box-shadow 0s,
+    background-color 0s 999999s;
 }
 
 .field__control:-webkit-autofill:focus-visible,
 .field__control:autofill:focus-visible {
   border-color: var(--accent-ink);
+  outline: none;
   box-shadow:
     0 0 0 1000px var(--surface-0) inset,
     0 0 0 3px rgba(var(--accent-rgb), 0.25);

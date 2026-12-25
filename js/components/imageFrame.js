@@ -12,9 +12,19 @@ import { el } from '../core/dom.js';
  * @param {string} [props.caption]
  * @param {string} [props.figureLabel] Accessible name for the figure itself.
  * @param {boolean} [props.eager] True for above-the-fold images only.
+ * @param {boolean} [props.draggable] Set false to prevent casual drag-saving.
  * @returns {HTMLElement}
  */
-export function createImageFrame({ src, alt, width, height, caption, figureLabel, eager = false }) {
+export function createImageFrame({
+  src,
+  alt,
+  width,
+  height,
+  caption,
+  figureLabel,
+  eager = false,
+  draggable = true,
+}) {
   const image = el('img', {
     class: 'image-frame__img',
     attrs: {
@@ -25,6 +35,7 @@ export function createImageFrame({ src, alt, width, height, caption, figureLabel
       loading: eager ? 'eager' : 'lazy',
       decoding: 'async',
       fetchpriority: eager ? 'high' : null,
+      draggable: draggable ? null : 'false',
     },
   });
 

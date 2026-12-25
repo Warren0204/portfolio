@@ -128,13 +128,13 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .tabs__tab:hover {
+  :where(html:not(.is-scrolling)) .tabs__tab:hover {
     color: var(--text);
     box-shadow: var(--ring-accent);
   }
 
-  .tabs--segmented .tabs__tab:hover,
-  .tabs--equal .tabs__tab:hover {
+  :where(html:not(.is-scrolling)) .tabs--segmented .tabs__tab:hover,
+  :where(html:not(.is-scrolling)) .tabs--equal .tabs__tab:hover {
     color: var(--text);
     box-shadow: none;
   }

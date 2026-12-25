@@ -42,7 +42,7 @@ function createOverviewView() {
 export function createCredentialsSection() {
   const panel = el('div', {
     class: 'credentials__view',
-    attrs: { id: PANEL_ID, role: 'tabpanel', tabindex: '0' },
+    attrs: { id: PANEL_ID, role: 'tabpanel' },
   });
 
   const tree = createTrackTree({ tracks });

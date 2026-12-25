@@ -80,8 +80,8 @@
   .project-visual__finding,
   .project-visual__band,
   .experience__role,
-  .cert-pill,
-  .nda-pill,
+  .experience__cert-btn,
+  .experience__nda-notice,
   .availability,
   .contact__form-card,
   .contact__routes,
@@ -100,7 +100,13 @@
     border: 2px solid Highlight;
   }
 
-  .system-detail__cell--solution {
+  .system-detail__cell--problem,
+  .project-dialog__inset--problem {
+    border-left: 3px solid CanvasText;
+  }
+
+  .system-detail__cell--solution,
+  .project-dialog__inset--solution {
     border-left: 3px solid Highlight;
   }
 }

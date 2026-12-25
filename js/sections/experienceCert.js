@@ -1,18 +1,16 @@
-/* Benchmark365 role header action controls (completion certificate pill +
-   collapsible NDA disclosure) and certificate viewer dialog sub-controls. */
+/* Benchmark365 role controls (View certificate action button and inline NDA
+   notice) plus certificate viewer dialog sub-controls. */
 
 import { el } from '../core/dom.js';
 import { createIcon } from '../components/icon.js';
-import { createSectionEyebrow } from '../components/sectionEyebrow.js';
 
 export const CERT_DIALOG_ID = 'experience-cert-dialog';
-const NDA_NOTE_ID = 'experience-nda-note';
 
-function createCertPill(cert, onOpen) {
+export function createCertButton(cert, onOpen) {
   return el(
     'button',
     {
-      class: 'cert-pill target',
+      class: 'button button--outline experience__cert-btn',
       attrs: {
         type: 'button',
         'aria-haspopup': 'dialog',
@@ -21,54 +19,18 @@ function createCertPill(cert, onOpen) {
       on: { click: (event) => onOpen(event.currentTarget) },
     },
     [
-      createIcon('award', 14),
-      el('span', { class: 'cert-pill__label', text: cert.pillLabel }),
-      el('span', { class: 'cert-pill__action' }, createIcon('expand', 12)),
+      createIcon('award', 16),
+      el('span', { class: 'experience__cert-label', text: cert.actionLabel }),
+      el('span', { class: 'experience__cert-arrow', text: '↗', attrs: { 'aria-hidden': 'true' } }),
     ]
   );
 }
 
-function createNdaParts(disclosure, onToggle) {
-  let expanded = false;
-  const note = el(
-    'aside',
-    { class: 'experience__disclosure', attrs: { id: NDA_NOTE_ID, hidden: '' } },
-    [
-      createSectionEyebrow({ text: disclosure.eyebrow, tone: 'accent' }),
-      el('p', { class: 'experience__disclosure-body', text: disclosure.body }),
-    ]
-  );
-  const pill = el(
-    'button',
-    {
-      class: 'nda-pill target',
-      attrs: { type: 'button', 'aria-expanded': 'false', 'aria-controls': NDA_NOTE_ID },
-      on: {
-        click: () => {
-          expanded = !expanded;
-          pill.setAttribute('aria-expanded', String(expanded));
-          note.toggleAttribute('hidden', !expanded);
-          onToggle();
-        },
-      },
-    },
-    [
-      createIcon('lock', 14),
-      el('span', { class: 'nda-pill__label', text: disclosure.pillLabel }),
-      el('span', { class: 'nda-pill__chevron' }, createIcon('chevron', 14)),
-    ]
-  );
-  return { pill, note };
-}
-
-export function createRoleControls(role, { onOpenCert, onToggleNda }) {
-  const certPill = role.certificate ? createCertPill(role.certificate, onOpenCert) : null;
-  const nda = role.disclosure ? createNdaParts(role.disclosure, onToggleNda) : null;
-  if (!certPill && !nda) return null;
-  return {
-    actions: el('div', { class: 'experience__role-actions' }, [certPill, nda?.pill]),
-    note: nda?.note || null,
-  };
+export function createNdaNotice(text) {
+  return el('p', { class: 'experience__nda-notice' }, [
+    createIcon('lock', 14),
+    el('span', { class: 'experience__nda-text', text }),
+  ]);
 }
 
 export function createCertZoomButton(copy, onClick) {

@@ -22,6 +22,13 @@ export const SCROLL_THRESHOLDS = Object.freeze({
   headerElevate: 8,
 });
 
+/* Shared scroll-hover guard settings for suppressing synthetic hover strobing. */
+export const SCROLL_HOVER = Object.freeze({
+  rootClass: 'is-scrolling',
+  unlockPx: 4,
+  settleMs: 140,
+});
+
 /* Milliseconds timed by JavaScript (scroll motion in animate.js uses seconds). */
 export const DURATIONS = Object.freeze({
   exit: 140,

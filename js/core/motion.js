@@ -1,25 +1,28 @@
 /* Motion preference and interruptible UI panel crossfade helpers. */
 
-import { DURATIONS } from './constants.js';
+import { DURATIONS, SCROLL_HOVER } from './constants.js';
 import { on } from './dom.js';
 
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 const EASE_OUT_EXPO = 'cubic-bezier(0.23, 1, 0.32, 1)';
+const SCROLL_KEYS = new Set(
+  'ArrowUp ArrowDown PageUp PageDown Home End Spacebar'.split(' ').concat(' ')
+);
 const activeAnimations = new WeakMap();
+const scrollLocks = new Set();
+let programmaticScrolling = false;
+let lastScrollAt = 0;
+
+const isEditable = (target) =>
+  target instanceof Element &&
+  Boolean(target.closest('input, textarea, select, [contenteditable]'));
 
 /** @returns {boolean} */
 export function prefersReducedMotion() {
   return window.matchMedia(REDUCED_MOTION_QUERY).matches;
 }
 
-/**
- * Interruptible 160ms blur-bridged crossfade for tab panel swaps.
- * Finishes with fill: 'none' so zero residual transform/filter containing
- * block lingers after settlement. Degrades to a calm 150ms opacity dissolve
- * under prefers-reduced-motion: reduce.
- *
- * @param {HTMLElement|null} panel
- */
+/** Interruptible 160ms blur-bridged crossfade for tab panel swaps (fill: 'none'). */
 export function crossfadePanel(panel) {
   if (!panel || typeof panel.animate !== 'function') return;
 
@@ -48,64 +51,64 @@ export function crossfadePanel(panel) {
   animation.addEventListener('cancel', clear, { once: true });
 }
 
-/**
- * Suppresses synthetic pointer hover misfires during active window scrolling
- * while unlocking immediately on intentional pointermove.
- *
- * @param {() => void} [onScrollStart]
- * @param {number} [cooldownMs]
- * @returns {{ isScrolling: () => boolean, destroy: () => void }}
- */
-export function createScrollHoverGuard(onScrollStart, cooldownMs = 140) {
-  let active = false;
-  let timer = 0;
-  let lastMove = 0;
-  let lastX = -1;
-  let lastY = -1;
+/** Coordinate Tick-0 hover locks across programmatic scrolls and instant jumps. */
+export function setProgrammaticScroll(isActive) {
+  programmaticScrolling = Boolean(isActive);
+  lastScrollAt = performance.now();
+  if (programmaticScrolling) scrollLocks.forEach((lock) => lock());
+}
 
-  const unlock = (event) => {
-    if (event.clientX === lastX && event.clientY === lastY) return;
-    lastX = event.clientX;
-    lastY = event.clientY;
-    lastMove = performance.now();
-    if (!active) return;
-    active = false;
-    window.clearTimeout(timer);
-    timer = 0;
+/** Suppress hover misfires during wheel, key, scrollbar-drag, or programmatic scrolls. */
+export function createScrollHoverGuard(options = {}) {
+  const { onScrollStart, rootClass } =
+    typeof options === 'function' ? { onScrollStart: options } : options;
+  const root = rootClass ? document.documentElement : null;
+  let [active, lastX, lastY, lockX, lockY] = [false, -1, -1, -1, -1];
+  const canUnlock = () =>
+    !programmaticScrolling && performance.now() - lastScrollAt >= SCROLL_HOVER.settleMs;
+  const lock = (x, y) => {
+    lastScrollAt = performance.now();
+    if (typeof x === 'number' && typeof y === 'number') [lockX, lockY] = [x, y];
+    else if (!active) [lockX, lockY] = [lastX, lastY];
+    if (!active) ((active = true), root?.classList.add(rootClass));
+    onScrollStart?.();
   };
-
-  const stopScroll = on(
-    window,
-    'scroll',
-    () => {
-      if (performance.now() - lastMove <= 80) return;
-      active = true;
-      window.clearTimeout(timer);
-      timer = window.setTimeout(() => ((active = false), (timer = 0)), cooldownMs);
-      onScrollStart?.();
-    },
-    { passive: true }
-  );
-
-  const stopMove = on(window, 'pointermove', unlock, { capture: true, passive: true });
-
+  const unlock = () => active && ((active = false), root?.classList.remove(rootClass));
+  const onMove = (e) => {
+    if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+    const { clientX: x, clientY: y } = e;
+    if (e.buttons !== 0 || !canUnlock()) {
+      [lastX, lastY] = [x, y];
+      if (active) [lockX, lockY] = [x, y];
+      return;
+    }
+    if (!active && x === lastX && y === lastY) return;
+    if (active && lockX >= 0 && Math.hypot(x - lockX, y - lockY) < SCROLL_HOVER.unlockPx) return;
+    (([lastX, lastY] = [x, y]), unlock());
+  };
+  const onDown = (e) => {
+    if (e.pointerType === 'touch') return;
+    if (e.clientX >= document.documentElement.clientWidth || e.button === 1)
+      return lock(e.clientX, e.clientY);
+    if (canUnlock()) unlock();
+  };
+  const onKey = (e) => SCROLL_KEYS.has(e.key) && !isEditable(e.target) && lock();
+  scrollLocks.add(lock);
+  const opts = { capture: true, passive: true };
+  const stops = [
+    on(window, 'wheel', (e) => lock(e.clientX, e.clientY), opts),
+    on(window, 'scroll', () => lock(), { passive: true }),
+    on(window, 'pointermove', onMove, opts),
+    on(window, 'pointerdown', onDown, opts),
+    on(window, 'keydown', onKey, opts),
+  ];
   return {
     isScrolling: () => active,
-    destroy() {
-      window.clearTimeout(timer);
-      stopScroll();
-      stopMove();
-    },
+    destroy: () => (scrollLocks.delete(lock), unlock(), stops.forEach((s) => s())),
   };
 }
 
-/**
- * Staggered 4px rise entrance for chip/pill groups; skipped under reduced motion.
- *
- * @param {HTMLElement[]} nodes
- * @param {object} [options]
- * @returns {{ destroy: () => void }}
- */
+/** Staggered 4px rise entrance for chip/pill groups; skipped under reduced motion. */
 export function staggerEntrance(nodes, { duration = 180, step = 25 } = {}) {
   if (!nodes.length || prefersReducedMotion()) return { destroy() {} };
 

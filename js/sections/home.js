@@ -2,7 +2,7 @@
    centered-header two-column transition on tablet (640px-1023px), and centered
    phone hero (< 640px), closed by the 12-tool Core Stack marquee. */
 
-import { el } from '../core/dom.js';
+import { el, on } from '../core/dom.js';
 import { createImageFrame } from '../components/imageFrame.js';
 import { revealNow } from '../core/animate.js';
 import { profile } from '../data/profile.js';
@@ -33,7 +33,10 @@ export function createHomeSection({ onNavigate }) {
     caption: profile.portrait.location,
     figureLabel: profile.portrait.figureLabel,
     eager: true,
+    draggable: false,
   });
+
+  const stopContextMenu = on(portrait, 'contextmenu', (event) => event.preventDefault());
 
   const element = el('div', { class: 'well home' }, [
     el('div', { class: 'home__hero' }, [
@@ -61,6 +64,7 @@ export function createHomeSection({ onNavigate }) {
     },
 
     destroy() {
+      stopContextMenu();
       actions.destroy();
       reveals.forEach((reveal) => reveal.destroy());
     },

@@ -18,14 +18,11 @@ export const roles = Object.freeze([
     summary:
       'Partnered with the People and Culture team to audit manual HR and administrative workflows, then built and tested production automation and reporting systems to remove recurring bottlenecks. Handled both the Power Platform build and the data modeling and DAX reporting layer, documenting each system and transferring it to a company service account so everything runs continuously after the internship.',
 
-    disclosure: Object.freeze({
-      pillLabel: 'NDA protected · Architecture & flows only',
-      eyebrow: 'On what is shown here',
-      body: 'In respect of the non-disclosure agreement signed for this internship, what follows is the architecture of each system and its process flow only. No screenshots, records, data, or working copies of the systems themselves are shown anywhere on this site.',
-    }),
+    ndaNotice:
+      'NDA notice · Architecture and process flows only. No internal screenshots, records, or live data are shown.',
 
     certificate: Object.freeze({
-      pillLabel: 'Certificate of completion',
+      actionLabel: 'View certificate',
       eyebrow: 'Verified completion',
       title: 'Internship Certificate of Completion',
       meta: '500 hours · Issued May 22, 2026',

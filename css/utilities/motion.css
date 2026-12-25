@@ -13,6 +13,15 @@
     transition-delay: 0ms !important;
   }
 
+  /* Keep Chromium's autofill background suppressed under reduced motion; the
+     universal transition-delay reset above would otherwise expose #e8f0fe. */
+
+  /* stylelint-disable-next-line selector-no-vendor-prefix */
+  .field__control:-webkit-autofill,
+  .field__control:autofill {
+    transition-delay: 0ms, 0ms, 999999s !important;
+  }
+
   .modal-sheet,
   .modal-sheet[open],
   .cv-viewer,
@@ -42,6 +51,7 @@
     }
   }
 
+  .experience__cert-arrow,
   .system-detail__pager-arrow {
     transition: none;
   }
@@ -57,10 +67,11 @@
   .tabs__tab:active,
   .contact-booking__pill:active,
   .certificate__thumb:active,
-  .cert-pill:active,
+  .experience__cert-btn:hover,
+  .experience__cert-btn:active,
+  .experience__cert-btn:hover .experience__cert-arrow,
   .cert-modal__zoom:active,
   .modal-sheet__close:active,
-  .nda-pill:active,
   .diagram__action:active,
   .chip--stack:active,
   .system-detail__pager-btn:active,
@@ -70,7 +81,6 @@
 
   .tabs--animated .tabs__thumb,
   .header__theme-thumb,
-  .nda-pill__chevron,
   .track__chevron,
   .track-tree__spine-lit,
   .track-tree__stub-lit,
