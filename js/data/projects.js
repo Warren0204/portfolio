@@ -19,6 +19,17 @@ export const projects = Object.freeze([
     spotlightSummary:
       'Cross-platform infrastructure monitoring system giving Cebu City DEPW one audited workflow from project creation through geotagged field proof to AI-assisted review.',
 
+    spotlightSpecs: Object.freeze([
+      Object.freeze({
+        label: 'Sponsor office',
+        value: 'Construction Services Division · Cebu City DEPW',
+      }),
+      Object.freeze({
+        label: 'Workflow',
+        value: 'Project setup, geotagged field proof, AI verification, and audit trail',
+      }),
+    ]),
+
     summary:
       'A cross-platform monitoring system, web and mobile, giving a city engineering department one place to track barangay infrastructure projects from creation through field submission to review, with AI assisted milestone planning and photo verification.',
 
@@ -41,6 +52,28 @@ export const projects = Object.freeze([
         caption: 'For the Head of the Construction Services Division',
         /* Optional { src, alt, width, height } WebP screenshot for live preview stage. */
         previewImage: null,
+        preview: Object.freeze({
+          kind: 'browser',
+          route: 'app / projects',
+          navItems: Object.freeze(['Projects', 'AI review', 'Compliance', 'Audit trail']),
+          rows: Object.freeze([
+            Object.freeze({
+              title: 'Project creation and engineer assignment',
+              tag: 'Active tracking',
+              tone: 'accent',
+            }),
+            Object.freeze({
+              title: 'AI photo verification review',
+              tag: 'Inline verdict',
+              tone: 'ok',
+            }),
+            Object.freeze({
+              title: 'Compliance review and dual lane audit trail',
+              tag: 'Real time sync',
+              tone: 'muted',
+            }),
+          ]),
+        }),
         items: Object.freeze([
           'Project creation and engineer assignment',
           'Centralized monitoring of every active project',
@@ -57,6 +90,28 @@ export const projects = Object.freeze([
         label: 'Mobile app',
         caption: 'React Native and TypeScript app for assigned Project Engineers in the field',
         previewImage: null,
+        preview: Object.freeze({
+          kind: 'phone',
+          screenLabel: 'Field updates',
+          statusLabel: 'Android · RN',
+          cards: Object.freeze([
+            Object.freeze({
+              label: 'Proof of work',
+              value: 'Geotagged capture',
+              tone: 'ok',
+            }),
+            Object.freeze({
+              label: 'Milestones',
+              value: 'AI assisted planning',
+              tone: 'accent',
+            }),
+            Object.freeze({
+              label: 'Compliance',
+              value: 'Notice to Proceed upload',
+              tone: 'muted',
+            }),
+          ]),
+        }),
         items: Object.freeze([
           'Geotagged proof of work capture',
           'AI assisted milestone planning',
@@ -72,6 +127,28 @@ export const projects = Object.freeze([
         label: 'AI layer',
         caption: 'Milestone planning and photo verification under both surfaces',
         previewImage: null,
+        preview: Object.freeze({
+          kind: 'pipeline',
+          stages: Object.freeze([
+            Object.freeze({
+              step: 'Input',
+              title: 'Field upload',
+              detail: 'Geotagged photo and milestone request',
+            }),
+            Object.freeze({
+              step: 'Check',
+              title: 'Claude API',
+              detail: 'Haiku 4.5 tool use and Sonnet vision',
+            }),
+            Object.freeze({
+              step: 'Output',
+              title: 'Inline verdict',
+              detail: 'Server validated plan and review flag',
+            }),
+          ]),
+          footerLeft: '20 project SME validated corpus',
+          footerRight: 'Triggered on upload',
+        }),
         items: Object.freeze([
           'Milestone generation and title validation on Claude Haiku 4.5, structured through forced tool use and server side validation',
           'Vision based proof of work verification on Claude Sonnet, triggered automatically on upload',
@@ -86,6 +163,24 @@ export const projects = Object.freeze([
         label: 'Shared foundation',
         caption: 'Shared foundation under both surfaces',
         previewImage: null,
+        preview: Object.freeze({
+          kind: 'stack',
+          consumers: Object.freeze(['Web', 'Mobile', 'AI layer']),
+          layers: Object.freeze([
+            Object.freeze({
+              title: 'Firebase Auth and 4 tier role hierarchy',
+              detail: 'Custom claims and Nodemailer OTP',
+            }),
+            Object.freeze({
+              title: 'Cloud Firestore and Storage isolation',
+              detail: 'Multi tenant rules and real time sync',
+            }),
+            Object.freeze({
+              title: 'Cloud Functions (Node.js) proof pipeline',
+              detail: 'Tamper evident geotag and timestamp burn in',
+            }),
+          ]),
+        }),
         items: Object.freeze([
           'Multi tenant architecture with a four tier role hierarchy and tenant isolation through custom claims plus Firestore and Storage rules',
           'Tamper evident server side image stamping with geotag and timestamp burn in',
@@ -149,15 +244,18 @@ export const projects = Object.freeze([
     visual: Object.freeze({
       kind: 'telemetry',
       eyebrow: 'Event log to ticket model',
+      statusCue: 'Live · Streamlit',
       metrics: Object.freeze([
-        Object.freeze({ value: '141,712', label: 'Event log rows' }),
+        Object.freeze({ value: '141,712', label: 'Event rows' }),
         Object.freeze({ value: '24,918', label: 'Support tickets' }),
+        Object.freeze({ value: '17.6%', label: '1 row / ticket' }),
       ]),
       compression: Object.freeze({
         sourceLabel: 'Raw event log',
         sourceValue: '141,712',
-        targetLabel: '1 row per ticket',
+        targetLabel: 'Ticket table',
         targetValue: '24,918',
+        ratioLabel: '17.6%',
         ratioPercent: 17.6,
       }),
       finding: 'SLA attainment falls at every handover between teams',
@@ -184,6 +282,7 @@ export const projects = Object.freeze([
     visual: Object.freeze({
       kind: 'editorial',
       eyebrow: 'PostgreSQL survey study',
+      edition: 'SQL · Audit',
       figure: '286',
       figureLabel: 'Survey records audited',
       question: 'Testing international student depression risk and length-of-stay effects.',

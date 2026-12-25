@@ -1,5 +1,6 @@
 /* Content wells. Header inner row, section dividers, and all five sections
-   share one unified 1200px desktop axis and one responsive gutter token. */
+   share one unified desktop axis (1200px up to 1599px, 1320px at >= 1600px)
+   and one responsive gutter token. */
 
 .well {
   /* The reading gutter. Applied by utilities/safe-area.css so a landscape

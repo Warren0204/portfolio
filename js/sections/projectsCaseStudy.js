@@ -17,6 +17,19 @@ export function createCaseStudy(project) {
   const dialog = createProjectDialog(project);
   const preview = createSurfacePreview(project, dialog);
 
+  const specs = project.spotlightSpecs?.length
+    ? el(
+        'dl',
+        { class: 'project-spotlight__specs' },
+        project.spotlightSpecs.map((spec) =>
+          el('div', { class: 'project-spotlight__spec' }, [
+            el('dt', { class: 'project-spotlight__spec-label', text: spec.label }),
+            el('dd', { class: 'project-spotlight__spec-value', text: spec.value }),
+          ])
+        )
+      )
+    : null;
+
   const intro = el('div', { class: 'project-spotlight__intro' }, [
     createIdentityLine({ kind: project.tag, period: project.period }),
     el('div', { class: 'project-spotlight__title-row' }, [
@@ -27,6 +40,7 @@ export function createCaseStudy(project) {
       class: 'project-spotlight__summary',
       text: project.spotlightSummary || project.summary,
     }),
+    specs,
   ]);
 
   const exploreButton = el(

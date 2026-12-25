@@ -38,7 +38,13 @@ body {
   right: calc(max(0px, (100% - var(--content-max)) / 2) + max(var(--well-pad), var(--safe-r)));
   left: calc(max(0px, (100% - var(--content-max)) / 2) + max(var(--well-pad), var(--safe-l)));
   height: 1px;
-  background: rgba(var(--line-rgb), 0.12);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(var(--line-rgb), 0.15) 7%,
+    rgba(var(--line-rgb), 0.15) 93%,
+    transparent 100%
+  );
   content: '';
 }
 
@@ -47,6 +53,13 @@ body {
   position: relative;
   padding-top: clamp(24px, 3.6vw, 44px);
   padding-bottom: clamp(40px, 5.2vw, 64px);
+}
+
+@media (width >= 1600px) and (height >= 960px) {
+  #home {
+    padding-top: clamp(52px, 5.2vh, 66px);
+    padding-bottom: clamp(56px, 5.8vh, 72px);
+  }
 }
 
 #contact {

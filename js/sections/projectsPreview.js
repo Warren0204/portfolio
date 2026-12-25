@@ -1,65 +1,14 @@
 /* Interactive Live Surface Preview Stage for the TranspiraFund flagship card.
-   Switches intentionally via click/keyboard (no hover misfires), supports an
-   optional previewImage WebP slot per surface, and deep-links directly into
-   the matching surface tab inside the full case-study dialog. */
+   Switches intentionally via click/keyboard (no hover misfires), delegates
+   bespoke surface framing to projectsPreviewFrames.js, and deep-links directly
+   into the matching surface tab inside the full case-study dialog. */
 
 import { el, replaceChildren } from '../core/dom.js';
 import { crossfadePanel } from '../core/motion.js';
-import { createToolMark } from '../components/chip.js';
 import { createSectionEyebrow } from '../components/sectionEyebrow.js';
 import { createTabs } from '../components/tabs.js';
 import { projectsCopy } from '../data/projects.js';
-
-function createSurfaceStage(surface) {
-  if (surface.previewImage) {
-    const img = surface.previewImage;
-    return el(
-      'div',
-      { class: 'project-preview__media' },
-      el('img', {
-        class: 'project-preview__img',
-        attrs: {
-          src: img.src,
-          alt: img.alt,
-          width: img.width,
-          height: img.height,
-          loading: 'lazy',
-          decoding: 'async',
-        },
-      })
-    );
-  }
-
-  const mark = createToolMark(surface.logoLabel, {
-    size: 18,
-    className: 'project-preview__mark',
-  });
-
-  const highlights = el(
-    'ul',
-    { class: 'project-preview__list' },
-    surface.items
-      .slice(0, 3)
-      .map((item) =>
-        el('li', { class: 'project-preview__item' }, [
-          el('span', { class: 'project-preview__dot', attrs: { 'aria-hidden': 'true' } }),
-          el('span', { class: 'project-preview__text', text: item }),
-        ])
-      )
-  );
-
-  return el('div', { class: 'project-preview__schematic' }, [
-    el('div', { class: 'project-preview__chrome' }, [
-      el('div', { class: 'project-preview__identity' }, [
-        mark,
-        el('span', { class: 'project-preview__name', text: surface.label }),
-      ]),
-      el('span', { class: 'project-preview__stack', text: surface.stackLabel }),
-    ]),
-    el('p', { class: 'project-preview__caption', text: surface.caption }),
-    highlights,
-  ]);
-}
+import { createSurfaceFrame } from './projectsPreviewFrames.js';
 
 /**
  * @param {object} project
@@ -101,7 +50,7 @@ export function createSurfacePreview(project, dialog) {
       ]
     );
 
-    replaceChildren(panel, [createSurfaceStage(surface), inspectButton]);
+    replaceChildren(panel, [createSurfaceFrame(surface), inspectButton]);
     panel.setAttribute('aria-labelledby', `tab-${panelId}-${surfaceId}`);
     if (mounted) crossfadePanel(panel);
   }

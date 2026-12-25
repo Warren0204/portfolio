@@ -2,7 +2,8 @@
    pill, theme toggle, and full-bleed scroll progress hairline. Inner row
    aligns cleanly onto the shared .well axis. */
 
-import { el, isModifiedClick } from '../core/dom.js';
+import { el, isModifiedClick, on } from '../core/dom.js';
+import { SCROLL_THRESHOLDS } from '../core/constants.js';
 import { createThemeToggle } from './themeToggle.js';
 import { onScrollProgress } from '../core/animate.js';
 import { chapters, navigationCopy } from '../data/navigation.js';
@@ -117,10 +118,25 @@ export function createHeader({ mount, store, onNavigate }) {
     progressBar.style.setProperty('transform', `scaleX(${value})`);
   });
 
+  let isScrolled = false;
+  function syncScrolled() {
+    const next = window.scrollY > SCROLL_THRESHOLDS.headerElevate;
+    if (next === isScrolled) return;
+    isScrolled = next;
+    mount.classList.toggle('header--scrolled', next);
+  }
+
+  syncScrolled();
+  const stopScroll = on(window, 'scroll', syncScrolled, { passive: true });
+  const stopPageShow = on(window, 'pageshow', syncScrolled);
+
   return {
     destroy() {
       unsubscribe();
       scroll.destroy();
+      stopScroll();
+      stopPageShow();
+      mount.classList.remove('header--scrolled');
       themeToggle.destroy();
       mount.replaceChildren();
     },

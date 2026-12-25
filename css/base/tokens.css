@@ -75,6 +75,11 @@
 
   /* Translucent sticky header and bottom tab bar ground. */
   --header-bg: rgba(245, 247, 250, 0.86);
+  --header-border-rest: rgba(var(--line-rgb), 0.05);
+  --header-border-scrolled: rgba(var(--line-rgb), 0.13);
+  --header-shadow-scrolled:
+    0 8px 22px -12px rgba(var(--line-rgb), 0.16), 0 1px 0 rgba(var(--line-rgb), 0.05);
+  --grid-line: rgba(var(--line-rgb), 0.045);
 
   /* Hairline dividers (internal separators and inputs). */
   --line: 1px solid rgba(var(--line-rgb), 0.11);
@@ -127,6 +132,7 @@
   --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
   --dur-exit: 140ms;
   --dur-micro: 150ms;
+  --dur-header: 180ms;
   --dur-ui: 220ms;
   --duration-fast: var(--dur-micro);
   --duration-base: var(--dur-ui);
@@ -140,7 +146,7 @@
   --z-modal: 90;
   --z-preloader: 200;
 
-  /* Shell heights and unified 1200px desktop layout axis. */
+  /* Shell heights and unified 1200px desktop layout axis (1320px at >= 1600px). */
   --header-height: 64px;
   --header-height-phone: 56px;
   --tab-bar-height: 64px;
@@ -178,6 +184,11 @@
   --tab-bar-pill: rgba(var(--accent-rgb), 0.16);
   --sheet-scrim: rgba(4, 7, 12, 0.72);
   --header-bg: rgba(9, 11, 15, 0.84);
+  --header-border-rest: rgba(var(--line-rgb), 0.04);
+  --header-border-scrolled: rgba(var(--line-rgb), 0.12);
+  --header-shadow-scrolled:
+    0 10px 28px -12px rgba(2, 4, 8, 0.72), inset 0 -1px 0 rgba(var(--specular-rgb), 0.04);
+  --grid-line: rgba(var(--line-rgb), 0.038);
 
   --line: 1px solid rgba(var(--line-rgb), 0.09);
   --line-soft: 1px solid rgba(var(--line-rgb), 0.06);
@@ -207,4 +218,12 @@
   --shadow-lg: 0 24px 64px -22px rgba(2, 4, 8, 0.82);
 
   color-scheme: dark;
+}
+
+/* Widescreen container step: keep 1200px up through 1440px laptops while giving
+   1920px+ monitors proportional architectural width (1240px inner well). */
+@media (width >= 1600px) {
+  :root {
+    --content-max: 1320px;
+  }
 }

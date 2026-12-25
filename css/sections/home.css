@@ -501,6 +501,62 @@
   }
 }
 
+/* Widescreen 1920x1080 staging calibration (>= 1600px only; <= 1440px untouched). */
+@media (width >= 1600px) {
+  .home__hero {
+    grid-template-columns: minmax(0, 1fr) clamp(256px, 18.5vw, 288px) minmax(0, 1fr);
+    gap: clamp(32px, 3vw, 46px) clamp(36px, 3.2vw, 56px);
+  }
+
+  .home__headline {
+    font-size: clamp(54px, 3.3vw, 60px);
+  }
+
+  .home__summary {
+    max-width: 40ch;
+  }
+
+  .home__stat {
+    grid-template-columns: 44px minmax(0, 1fr);
+    padding-block: 18px;
+  }
+
+  .home__stat-value {
+    font-size: 38px;
+  }
+
+  .home__tools-section {
+    margin-top: clamp(36px, 3.2vw, 48px);
+  }
+
+  /* Keep one 12-tool marquee group strictly wider than the 1240px widescreen
+     viewport so the -50% loop never exposes a blank right-edge tail. */
+  .home__tools-group {
+    gap: var(--space-3);
+    padding-right: var(--space-3);
+  }
+
+  .home__tools-viewport .chip {
+    padding: 5px 12px 5px 6px;
+    font-size: 12px;
+  }
+
+  .home__tools-viewport .chip__logo {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (width >= 1600px) and (height >= 960px) {
+  .home__hero {
+    row-gap: 48px;
+  }
+
+  .home__tools-section {
+    margin-top: 48px;
+  }
+}
+
 /* Reduced-motion static Core Stack: balanced centered wrapping with no clone. */
 @media (prefers-reduced-motion: reduce) {
   .home__tools-viewport {
@@ -525,6 +581,12 @@
     .home__tools-group {
       max-width: 660px;
       margin-inline: auto;
+    }
+  }
+
+  @media (width >= 1600px) {
+    .home__tools-group {
+      max-width: 740px;
     }
   }
 

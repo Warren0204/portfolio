@@ -17,6 +17,11 @@ export const BREAKPOINTS = Object.freeze({
   trackTree: 920,
 });
 
+/* Scroll thresholds in pixels mirrored by shell elevation styles. */
+export const SCROLL_THRESHOLDS = Object.freeze({
+  headerElevate: 8,
+});
+
 /* Milliseconds timed by JavaScript (scroll motion in animate.js uses seconds). */
 export const DURATIONS = Object.freeze({
   exit: 140,

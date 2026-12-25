@@ -9,9 +9,20 @@
   align-items: center;
   height: var(--header-height);
   padding-block: 0;
-  border-bottom: var(--line-soft);
+  border-bottom: 1px solid var(--header-border-rest);
+  background: var(--surface-0);
+  box-shadow: none;
+  transition:
+    background-color var(--dur-header) var(--ease-out-expo),
+    border-color var(--dur-header) var(--ease-out-expo),
+    box-shadow var(--dur-header) var(--ease-out-expo);
+}
+
+.header--scrolled {
+  border-bottom-color: var(--header-border-scrolled);
   background: var(--header-bg);
   backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: var(--header-shadow-scrolled);
 }
 
 .header__inner {
