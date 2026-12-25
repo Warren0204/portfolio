@@ -1,5 +1,6 @@
 /* Home hero sub-builders: word-split headline, 2-CTA row, frameless KPI row,
-   and 12-tool Core Stack marquee with accessible reduced-motion fallback. */
+   and quiet 12-tool Core Stack marquee with hover/focus/press pause and
+   automatic reduced-motion static fallback. */
 
 import { el, isModifiedClick } from '../core/dom.js';
 import { createChip } from '../components/chip.js';
@@ -63,7 +64,10 @@ export function createActions({ onNavigate }) {
     [profile.ctas.viewCv, createIcon('expand', 16, { inline: true })]
   );
 
-  return el('div', { class: 'home__actions' }, [viewProjects, viewCv]);
+  return {
+    element: el('div', { class: 'home__actions' }, [viewProjects, viewCv]),
+    destroy: viewer.destroy,
+  };
 }
 
 export function createStats() {
@@ -85,7 +89,7 @@ function createToolGroup(isClone) {
       class: isClone ? 'home__tools-group home__tools-group--clone' : 'home__tools-group',
       attrs: isClone ? { 'aria-hidden': 'true' } : null,
     },
-    heroTools.map((tool) => createChip({ label: tool, size: 'md', eager: true }))
+    heroTools.map((tool) => createChip({ label: tool, size: 'sm', eager: true }))
   );
 }
 

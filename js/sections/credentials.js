@@ -1,8 +1,8 @@
-/* Credentials section: numbered head and 3-tab equal segmented bar
+/* Credentials section: crisp display heading and 3-tab equal gliding bar
    (Overview [Certifications + Education], Tracks, Skills). */
 
 import { el, replaceChildren } from '../core/dom.js';
-import { createSectionEyebrow } from '../components/sectionEyebrow.js';
+import { crossfadePanel } from '../core/motion.js';
 import { createSectionHead } from '../components/sectionHead.js';
 import { createTabs } from '../components/tabs.js';
 import { refreshTriggers, revealOnScroll } from '../core/animate.js';
@@ -17,10 +17,7 @@ const PANEL_ID = 'credentials-panel';
 function createOverviewView() {
   const certsBlock = el('div', { class: 'credentials__block' }, [
     el('div', { class: 'credentials__block-head' }, [
-      el('div', { class: 'credentials__block-title' }, [
-        createSectionEyebrow({ text: credentialsCopy.overviewCertsEyebrow, tone: 'accent' }),
-        el('h3', { class: 'credentials__subheading', text: credentialsCopy.overviewCertsHeading }),
-      ]),
+      el('h3', { class: 'credentials__subheading', text: credentialsCopy.overviewCertsHeading }),
       el('span', {
         class: 'credentials__count',
         text: `${certifications.length} ${credentialsCopy.overviewCertsCountSuffix}`,
@@ -31,10 +28,7 @@ function createOverviewView() {
 
   const eduBlock = el('div', { class: 'credentials__block credentials__block--divided' }, [
     el('div', { class: 'credentials__block-head' }, [
-      el('div', { class: 'credentials__block-title' }, [
-        createSectionEyebrow({ text: credentialsCopy.overviewEduEyebrow, tone: 'accent' }),
-        el('h3', { class: 'credentials__subheading', text: credentialsCopy.overviewEduHeading }),
-      ]),
+      el('h3', { class: 'credentials__subheading', text: credentialsCopy.overviewEduHeading }),
     ]),
     createEducationView(),
   ]);
@@ -52,6 +46,7 @@ export function createCredentialsSection() {
   });
 
   const tree = createTrackTree({ tracks });
+  let mounted = false;
 
   const views = {
     overview: createOverviewView,
@@ -62,6 +57,7 @@ export function createCredentialsSection() {
   function show(id) {
     replaceChildren(panel, views[id]());
     panel.setAttribute('aria-labelledby', `tab-${PANEL_ID}-${id}`);
+    if (mounted) crossfadePanel(panel);
     refreshTriggers();
   }
 
@@ -79,9 +75,9 @@ export function createCredentialsSection() {
   });
 
   show('overview');
+  mounted = true;
 
   const head = createSectionHead({
-    index: credentialsCopy.index,
     eyebrow: credentialsCopy.eyebrow,
     heading: credentialsCopy.heading,
     lead: credentialsCopy.lead,

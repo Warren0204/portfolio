@@ -1,13 +1,14 @@
-/* Elevated hairline surface panel and modifiers. */
+/* Elevated translucent-ring surface panel and modifiers. */
 
 .card {
   display: block;
   padding: clamp(20px, 3vw, 30px);
-  border: var(--line);
+  border: 0;
   border-radius: var(--radius-lg);
   background: var(--surface-1);
   color: inherit;
   text-align: left;
+  box-shadow: var(--ring-surface);
 }
 
 .card--bento {
@@ -15,32 +16,34 @@
   flex-direction: column;
   height: 100%;
   transition:
-    border-color var(--duration-base),
-    box-shadow var(--duration-base),
-    transform var(--duration-base) var(--ease-out);
-}
-
-.card--bento:hover {
-  border-color: rgba(var(--accent-rgb), 0.34);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
+    box-shadow var(--dur-ui) var(--ease-out-expo),
+    transform var(--dur-ui) var(--ease-out-expo);
 }
 
 .card--interactive {
   cursor: pointer;
   transition:
-    transform var(--duration-base) var(--ease-out),
-    background var(--duration-base),
-    border-color var(--duration-base),
-    box-shadow var(--duration-base);
+    transform var(--dur-ui) var(--ease-out-expo),
+    background-color var(--dur-micro) var(--ease-out-expo),
+    box-shadow var(--dur-ui) var(--ease-out-expo);
 }
 
-.card--interactive:hover,
 .card--interactive:focus-visible {
-  border-color: rgba(var(--accent-rgb), 0.4);
   background: var(--surface-2);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
+  box-shadow: var(--ring-hover);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card--bento:hover {
+    box-shadow: var(--ring-hover);
+    transform: translateY(-2px);
+  }
+
+  .card--interactive:hover {
+    background: var(--surface-2);
+    box-shadow: var(--ring-hover);
+    transform: translateY(-2px);
+  }
 }
 
 .card--track {
@@ -51,13 +54,12 @@
   width: 100%;
   height: 100%;
   padding: var(--space-4);
-  animation: rise 420ms var(--ease-out) both;
+  animation: rise 240ms var(--ease-out-expo) both;
 }
 
 .card--track-selected {
-  border-color: rgba(var(--accent-rgb), 0.55);
   background: var(--surface-2);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--ring-hover);
   transform: translateY(-2px);
 }
 
@@ -66,7 +68,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
   gap: var(--space-5);
   align-items: start;
-  padding: clamp(20px, 2.6vw, 26px);
+  padding: clamp(20px, 2.6vw, 28px);
 }
 
 .card--certificate-compact {

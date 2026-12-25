@@ -22,17 +22,21 @@ matching BEM stylesheets imported by `css/main.css`.
 
 ## Cards, Identity Lines & Segmented Tabs
 
-- **Card shell (`js/components/card.js`):** Single `.card` recipe using `--surface`, `--line`, and
-  `--radius-md`. Project cards use `clip-path: inset(0 round var(--radius-md))` instead of
-  `overflow: hidden` so mobile sticky identity strips still work.
+- **Card shell (`js/components/card.js`):** Single `.card` recipe using `--surface-1`,
+  `--ring-surface` / `--ring-hover`, and `--radius-lg` (with `@media (forced-colors: active)`
+  border fallback in `css/utilities/a11y.css`).
 - **Identity line (`js/components/identityLine.js`):** Always one row (`flex-wrap: nowrap`) across
   all cards: kind chip (`flex: none`), flexible rule (`min-width: 0`), and optional period
   (`flex: none`). Compact step (`--text-eyebrow-compact: 10px`) applies at `<= 360px`; rule hides at
   `320px` while auto margin keeps the date flush right.
 - **Segmented tabs (`js/components/tabs.js`):** Used for Experience systems, TranspiraFund surfaces,
-  and Credentials views. Manage `role="tablist"`, `role="tab"`, `aria-selected`, `aria-controls`,
-  roving `tabindex`, Arrow/Home/End navigation, and `aria-labelledby` on the panel. Always call
-  `refreshTriggers()` from `js/core/animate.js` after a tab switch changes section height.
+  Credentials views, and Contact modes. Manage `role="tablist"`, `role="tab"`, `aria-selected`,
+  `aria-controls`, roving `tabindex`, Arrow/Home/End navigation, and a 2D gliding `.tabs__thumb`
+  (`translate3d(x, y, 0)` measured from `offsetLeft`/`offsetTop`/`offsetWidth`/`offsetHeight` via
+  `ResizeObserver`, cleaned up in `destroy()`, snapped instantaneously via `syncThumb()` on dialog
+  open and disabled under `prefers-reduced-motion`). Switch tabs strictly on click/keyboard (never
+  auto-switch on raw mouseover), run `crossfadePanel()` (`js/core/motion.js`, `fill: 'none'`) on
+  swaps, and call `refreshTriggers()` when section height changes.
 - **Chips & badges (`chip.js`, `badge.js`):** Chips degrade gracefully to text when a label is not in
   `LOGO_SLUG_BY_LABEL`; pass `mark: false` for uniform inventories (such as TranspiraFund's stack
   groups). Badges use `tone: 'ok'` (green) only for earned/in-production semantics and `tone: 'accent'`
@@ -77,20 +81,28 @@ matching BEM stylesheets imported by `css/main.css`.
 
 ## Motion
 
-- **Purposeful durations:** UI micro-transitions stay `160ms-200ms` (`--duration-fast`,
-  `--duration-base`, `--ease-out`). Scroll reveals and diagram scrubbing go exclusively through
-  `js/core/animate.js`.
-- **GPU-friendly properties only:** Animate `transform`, `opacity`, and SVG `stroke-dashoffset`.
-  Never animate layout properties (`width`, `height`, `top`, `margin`) on scroll paths.
-- **Press feedback:** Touch controls use subtle scale feedback (`0.985` in `touch.css`, `0.94` on the
-  tab bar pill) disabled under `prefers-reduced-motion: reduce`.
+- **Physics-tuned asymmetric durations:** Enters/switches use `--dur-ui` (`220ms`) and
+  `--dur-micro` (`150ms`) with `--ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1)`; exits finish
+  faster at `--dur-exit` (`140ms`). Native `<dialog>` sheets enter via `@starting-style` from
+  `opacity: 0; transform: translateY(6px) scale(0.97)` (mobile sheets `translateY(20px)`).
+- **GPU-friendly & cancellable:** Animate `transform`, `opacity`, `filter`, and SVG
+  `stroke-dashoffset`. Zero `transition: all`, zero UI micro-transitions over `300ms`, zero
+  `height`/`margin`/`padding` layout animations. Panel crossfades use `crossfadePanel()`
+  (`js/core/motion.js`) with WAAPI cancellation and `fill: 'none'`.
+- **Tactile press & pointer gating:** Gate `:hover` transforms/highlights inside
+  `@media (hover: hover) and (pointer: fine)` and apply `:active { transform: scale(0.97); }` to
+  buttons, pills, and interactive tiles (`0.94` on the mobile tab-bar pill), neutralized under
+  `prefers-reduced-motion: reduce`.
 
 ## Anti-Patterns (Refuse These)
 
+- Formulaic `01 /` section prefixes, redundant eyebrows repeating `<h2>`, ambient radial spotlight
+  glows, or ungrounded metrics in visual artifact cards
+- Auto-switching active tabs on raw mouseover, or using `transition: all` / >300ms UI transitions
 - Placeholder-as-label, disabled submit buttons used for validation, or clearing form inputs on error
 - Setting `opacity: 0` in CSS for elements revealed by GSAP (breaks progressive enhancement)
 - Using `innerHTML` with interpolated strings or creating SVG elements via HTML `el()`
-- Hiding critical details in hover-only tooltips (touch devices have no hover)
+- Hiding critical details in hover-only tooltips or leaving sticky `:hover` states un-gated on touch
 - Duplicating `scroll-margin-top` alongside `html { scroll-padding-top }`
 - Relying on `prefers-color-scheme` to override the dark-first default
 - Leaving dead CSS tokens or off-scale magic pixel values outside `css/base/tokens.css`

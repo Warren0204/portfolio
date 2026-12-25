@@ -25,11 +25,11 @@
   max-height: 88vh;
   max-height: min(88svh, 100%);
   overflow: hidden;
-  border: 1px solid rgba(var(--line-rgb), 0.16);
+  border: 0;
   border-radius: var(--radius-xl);
   background: var(--bg);
-  box-shadow: var(--shadow-lg);
-  animation: zoom-in 280ms var(--ease-out) both;
+  box-shadow: var(--ring-sheet);
+  animation: zoom-in var(--dur-ui) var(--ease-out-expo) both;
 }
 
 .modal__header {
@@ -97,7 +97,7 @@
   }
 }
 
-/* Native <dialog class="modal-sheet"> */
+/* Native <dialog class="modal-sheet"> with @starting-style enter and faster exit. */
 
 .modal-sheet {
   display: none;
@@ -109,24 +109,29 @@
   margin: auto;
   padding: 0;
   overflow: hidden;
-  border: 1px solid rgba(var(--line-rgb), 0.14);
+  border: 0;
   border-radius: var(--radius-xl);
   background: var(--surface-1);
   color: var(--text);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--ring-sheet);
   opacity: 0;
-  transform: translateY(10px) scale(0.98);
+  transform: translateY(6px) scale(0.97);
   transition:
-    opacity var(--duration-base) var(--ease-out),
-    transform var(--duration-base) var(--ease-out),
-    overlay var(--duration-base) allow-discrete,
-    display var(--duration-base) allow-discrete;
+    opacity var(--dur-exit) ease-in,
+    transform var(--dur-exit) ease-in,
+    overlay var(--dur-exit) allow-discrete,
+    display var(--dur-exit) allow-discrete;
 }
 
 .modal-sheet[open] {
   display: flex;
   opacity: 1;
   transform: translateY(0) scale(1);
+  transition:
+    opacity var(--dur-ui) var(--ease-out-expo),
+    transform var(--dur-ui) var(--ease-out-expo),
+    overlay var(--dur-ui) allow-discrete,
+    display var(--dur-ui) allow-discrete;
 }
 
 .modal-sheet::backdrop {
@@ -134,19 +139,23 @@
   backdrop-filter: blur(8px);
   opacity: 0;
   transition:
-    opacity var(--duration-base) ease,
-    overlay var(--duration-base) allow-discrete,
-    display var(--duration-base) allow-discrete;
+    opacity var(--dur-exit) ease-in,
+    overlay var(--dur-exit) allow-discrete,
+    display var(--dur-exit) allow-discrete;
 }
 
 .modal-sheet[open]::backdrop {
   opacity: 1;
+  transition:
+    opacity var(--dur-ui) ease-out,
+    overlay var(--dur-ui) allow-discrete,
+    display var(--dur-ui) allow-discrete;
 }
 
 @starting-style {
   .modal-sheet[open] {
     opacity: 0;
-    transform: translateY(12px) scale(0.98);
+    transform: translateY(6px) scale(0.97);
   }
 
   .modal-sheet[open]::backdrop {
@@ -208,21 +217,30 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  border: var(--line-strong);
+  border: 0;
   border-radius: var(--radius-md);
   background: var(--surface-2);
   color: var(--text);
+  box-shadow: var(--ring-surface);
   transition:
-    border-color var(--duration-fast),
-    background var(--duration-fast),
-    color var(--duration-fast);
+    background-color var(--dur-micro) var(--ease-out-expo),
+    color var(--dur-micro) var(--ease-out-expo),
+    box-shadow var(--dur-micro) var(--ease-out-expo),
+    transform var(--dur-micro) var(--ease-out-expo);
 }
 
-.modal-sheet__close:hover,
 .modal-sheet__close:focus-visible {
-  border-color: rgba(var(--accent-rgb), 0.55);
   background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent-ink);
+  box-shadow: var(--ring-hover);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .modal-sheet__close:hover {
+    background: rgba(var(--accent-rgb), 0.12);
+    color: var(--accent-ink);
+    box-shadow: var(--ring-hover);
+  }
 }
 
 .modal-sheet__body {
@@ -300,7 +318,7 @@
   min-width: 44px;
   min-height: 44px;
   padding: 0 var(--space-3);
-  border: var(--line-strong);
+  border: 0;
   border-radius: var(--radius-md);
   background: var(--surface-2);
   color: var(--text);
@@ -311,23 +329,32 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
+  box-shadow: var(--ring-surface);
   transition:
-    border-color var(--duration-fast),
-    background var(--duration-fast),
-    color var(--duration-fast);
+    background-color var(--dur-micro) var(--ease-out-expo),
+    color var(--dur-micro) var(--ease-out-expo),
+    box-shadow var(--dur-micro) var(--ease-out-expo),
+    transform var(--dur-micro) var(--ease-out-expo);
 }
 
-.cert-modal__zoom:hover,
 .cert-modal__zoom:focus-visible {
-  border-color: rgba(var(--accent-rgb), 0.55);
   background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent-ink);
+  box-shadow: var(--ring-hover);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cert-modal__zoom:hover {
+    background: rgba(var(--accent-rgb), 0.1);
+    color: var(--accent-ink);
+    box-shadow: var(--ring-hover);
+  }
 }
 
 .cert-modal__zoom[aria-pressed='true'] {
-  border-color: rgba(var(--accent-rgb), 0.6);
   background: var(--tab-bar-pill);
   color: var(--accent-ink);
+  box-shadow: var(--ring-accent);
 }
 
 .cert-modal__zoom-icon {
@@ -419,17 +446,14 @@
     max-height: 92vh;
     max-height: 92dvh;
     margin: auto 0 0;
-    border-right: 0;
-    border-bottom: 0;
-    border-left: 0;
     border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-    transform: translateY(24px);
+    transform: translateY(20px);
   }
 
   @starting-style {
     .modal-sheet[open] {
       opacity: 0;
-      transform: translateY(28px);
+      transform: translateY(20px);
     }
   }
 

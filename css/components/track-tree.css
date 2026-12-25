@@ -3,11 +3,12 @@
 
 .track-tree__apex {
   max-width: 640px;
-  margin: var(--space-4) auto 0;
-  padding: 18px var(--space-5);
-  border: 1px solid rgba(var(--accent-rgb), 0.28);
+  margin: 0 auto;
+  padding: 20px var(--space-5);
+  border: 0;
   border-radius: var(--radius-lg);
   background: var(--surface-1);
+  box-shadow: var(--ring-accent);
   text-align: center;
 }
 
@@ -50,8 +51,8 @@
   margin-top: -0.5px;
   background: var(--accent-ink);
   transition:
-    left 260ms var(--ease-out),
-    right 260ms var(--ease-out);
+    left var(--dur-ui) var(--ease-out-expo),
+    right var(--dur-ui) var(--ease-out-expo);
 }
 
 .track-tree__stub {
@@ -71,8 +72,8 @@
   margin-left: -1px;
   background: var(--accent-ink);
   transform-origin: top center;
-  animation: draw-down 200ms var(--ease-out) 180ms both;
-  transition: left 260ms var(--ease-out);
+  animation: draw-down 180ms var(--ease-out-expo) 120ms both;
+  transition: left var(--dur-ui) var(--ease-out-expo);
 }
 
 .track-tree__drop {
@@ -88,8 +89,8 @@
   margin-left: -1px;
   background: var(--accent-ink);
   transform-origin: top center;
-  animation: draw-down 200ms var(--ease-out) 380ms both;
-  transition: left 260ms var(--ease-out);
+  animation: draw-down 180ms var(--ease-out-expo) 220ms both;
+  transition: left var(--dur-ui) var(--ease-out-expo);
 }
 
 .track-tree__drop-cap {
@@ -100,8 +101,8 @@
   margin-left: -3.5px;
   border-radius: 50%;
   background: var(--accent-ink);
-  animation: node-pop 240ms var(--ease-out) 560ms both;
-  transition: left 260ms var(--ease-out);
+  animation: node-pop 200ms var(--ease-out-expo) 300ms both;
+  transition: left var(--dur-ui) var(--ease-out-expo);
 }
 
 .track-tree__grid {
@@ -176,14 +177,15 @@
 
 .track-tree__detail {
   margin-top: var(--space-2);
-  animation: rise var(--duration-slow) var(--ease-out) both;
+  animation: rise var(--dur-ui) var(--ease-out-expo) both;
 }
 
 .track-detail {
   overflow: hidden;
-  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  border: 0;
   border-radius: var(--radius-lg);
   background: var(--surface-1);
+  box-shadow: var(--ring-accent);
 }
 
 .track-detail__head {
@@ -287,4 +289,14 @@
 .track-tree--flat .track-tree__inline {
   display: block;
   margin-top: var(--space-2);
+}
+
+/* The expanded accordion card button directly above already displays the track
+   title, so omit the redundant heading inside the inline mobile detail body. */
+.track-tree--flat .track-tree__inline .track-detail__name {
+  display: none;
+}
+
+.track-tree--flat .track-tree__inline .track-detail__summary {
+  margin-top: 0;
 }

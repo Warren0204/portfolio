@@ -39,6 +39,8 @@ export const projects = Object.freeze([
         logoLabel: 'React',
         label: 'Web dashboard',
         caption: 'For the Head of the Construction Services Division',
+        /* Optional { src, alt, width, height } WebP screenshot for live preview stage. */
+        previewImage: null,
         items: Object.freeze([
           'Project creation and engineer assignment',
           'Centralized monitoring of every active project',
@@ -54,6 +56,7 @@ export const projects = Object.freeze([
         logoLabel: 'TypeScript',
         label: 'Mobile app',
         caption: 'React Native and TypeScript app for assigned Project Engineers in the field',
+        previewImage: null,
         items: Object.freeze([
           'Geotagged proof of work capture',
           'AI assisted milestone planning',
@@ -68,6 +71,7 @@ export const projects = Object.freeze([
         logoLabel: 'Claude Code',
         label: 'AI layer',
         caption: 'Milestone planning and photo verification under both surfaces',
+        previewImage: null,
         items: Object.freeze([
           'Milestone generation and title validation on Claude Haiku 4.5, structured through forced tool use and server side validation',
           'Vision based proof of work verification on Claude Sonnet, triggered automatically on upload',
@@ -81,6 +85,7 @@ export const projects = Object.freeze([
         logoLabel: 'Firebase',
         label: 'Shared foundation',
         caption: 'Shared foundation under both surfaces',
+        previewImage: null,
         items: Object.freeze([
           'Multi tenant architecture with a four tier role hierarchy and tenant isolation through custom claims plus Firestore and Storage rules',
           'Tamper evident server side image stamping with geotag and timestamp burn in',
@@ -141,6 +146,22 @@ export const projects = Object.freeze([
     kind: 'compact',
     tag: 'Data analytics project',
     title: 'MSP Service Desk Analytics',
+    visual: Object.freeze({
+      kind: 'telemetry',
+      eyebrow: 'Event log to ticket model',
+      metrics: Object.freeze([
+        Object.freeze({ value: '141,712', label: 'Event log rows' }),
+        Object.freeze({ value: '24,918', label: 'Support tickets' }),
+      ]),
+      compression: Object.freeze({
+        sourceLabel: 'Raw event log',
+        sourceValue: '141,712',
+        targetLabel: '1 row per ticket',
+        targetValue: '24,918',
+        ratioPercent: 17.6,
+      }),
+      finding: 'SLA attainment falls at every handover between teams',
+    }),
     summary:
       'Interactive dashboard on 24,918 support tickets from a real ServiceNow instance, built for a non-technical service delivery audience. Collapsed a 141,712-row event log to one row per ticket, validated the data before charting, and found that SLA attainment falls at every handover between teams. Includes a scope control that separates automated closures from human-handled work.',
     context: 'Independent work on the UCI incident management event log, licensed CC BY 4.0.',
@@ -160,6 +181,19 @@ export const projects = Object.freeze([
     kind: 'compact',
     tag: 'Guided project',
     title: "Analyzing Students' Mental Health",
+    visual: Object.freeze({
+      kind: 'editorial',
+      eyebrow: 'PostgreSQL survey study',
+      figure: '286',
+      figureLabel: 'Survey records audited',
+      question: 'Testing international student depression risk and length-of-stay effects.',
+      steps: Object.freeze([
+        'Data-quality audit',
+        'Missing-value check',
+        'Severity & connectedness banding',
+        'Stress comparison',
+      ]),
+    }),
     summary:
       'PostgreSQL analysis of a 286-record mental health survey from a Japanese international university, testing whether international students show higher depression risk and whether length of stay is a factor. Completed the DataCamp guided project deliverable, then extended it with a data-quality audit, a missing-value investigation, severity and connectedness banding, and a stress comparison.',
     context: 'SQL coursework, from the Associate Data Engineer in SQL track.',
@@ -172,11 +206,13 @@ export const projects = Object.freeze([
 ]);
 
 export const projectsCopy = Object.freeze({
-  index: '01',
   eyebrow: 'Projects',
   heading: 'Projects',
   lead: 'Case studies from operational problem through shipped software, and who validated them.',
   architectureEyebrow: '4-surface architecture',
+  previewTabsLabel: 'TranspiraFund architecture surfaces',
+  inspectSurfacePrefix: 'Inspect ',
+  inspectSurfaceSuffix: ' in case study',
   exploreCaseStudy: 'Explore case study',
   closeCaseStudyAria: 'Close TranspiraFund case study',
   eyebrows: Object.freeze({

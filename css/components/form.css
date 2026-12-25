@@ -74,8 +74,10 @@
   color: var(--muted);
 }
 
-.field__control:hover {
-  border-color: rgba(var(--line-rgb), 0.32);
+@media (hover: hover) and (pointer: fine) {
+  .field__control:hover {
+    border-color: rgba(var(--line-rgb), 0.32);
+  }
 }
 
 .field__control:focus-visible {
@@ -131,8 +133,9 @@
   white-space: nowrap;
 }
 
-/* Below 640px, stack cleanly with a full-width action below hCaptcha. */
-@media (width < 640px) {
+/* Stack cleanly with a full-width action below hCaptcha on phones (< 640px)
+   and narrow desktop splits (900px-1099px) where hCaptcha + Submit wrap. */
+@media (width < 640px), (width >= 900px) and (width < 1100px) {
   .contact-form__actions {
     flex-direction: column;
     align-items: stretch;

@@ -1,5 +1,5 @@
-/* Buttons and link-buttons. Hover brightens or shifts the border; it never
-   changes a colour in a way that drops contrast. */
+/* Buttons and link-buttons. Pointer-gated hover states and tactile press
+   feedback preserve WCAG AAA contrast across every surface tier. */
 
 .button {
   display: inline-flex;
@@ -11,6 +11,11 @@
   font-family: var(--font-body);
   font-size: var(--text-body);
   text-decoration: none;
+  transition:
+    background-color var(--dur-micro) var(--ease-out-expo),
+    color var(--dur-micro) var(--ease-out-expo),
+    box-shadow var(--dur-ui) var(--ease-out-expo),
+    transform var(--dur-micro) var(--ease-out-expo);
 }
 
 .button--primary {
@@ -18,37 +23,27 @@
   background: var(--accent-ink);
   color: var(--on-accent);
   font-weight: 600;
-  box-shadow: 0 6px 18px -8px rgba(var(--accent-rgb), 0.7);
-  transition:
-    background var(--duration-base),
-    box-shadow var(--duration-base),
-    transform var(--duration-base);
+  box-shadow:
+    inset 0 1px 0 rgba(var(--specular-rgb), 0.2),
+    0 6px 18px -8px rgba(var(--accent-rgb), 0.65);
 }
 
-.button--primary:hover {
-  box-shadow: 0 10px 24px -8px rgba(var(--accent-rgb), 0.8);
-  transform: translateY(-1px);
-}
-
-.button--primary:hover,
 .button--primary:focus-visible {
   background: var(--accent-ink-hover);
   color: var(--on-accent);
 }
 
 .button--outline {
-  border: var(--line-strong);
+  border: 0;
+  background: var(--surface-1);
   color: var(--text);
   font-weight: 500;
-  transition:
-    border-color var(--duration-base),
-    color var(--duration-base);
+  box-shadow: var(--ring-surface);
 }
 
-.button--outline:hover,
 .button--outline:focus-visible {
-  border-color: rgba(var(--accent-rgb), 0.5);
   color: var(--accent-ink);
+  box-shadow: var(--ring-hover);
 }
 
 /* The third-tier action. Present for the visitor who wants it, and quiet
@@ -56,13 +51,35 @@
 .button--ghost {
   color: var(--muted);
   font-weight: 500;
-  transition:
-    background var(--duration-base),
-    color var(--duration-base);
 }
 
-.button--ghost:hover,
 .button--ghost:focus-visible {
   background: rgba(var(--accent-rgb), 0.1);
   color: var(--accent-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button--primary:hover {
+    background: var(--accent-ink-hover);
+    color: var(--on-accent);
+    box-shadow:
+      inset 0 1px 0 rgba(var(--specular-rgb), 0.24),
+      0 10px 24px -8px rgba(var(--accent-rgb), 0.78);
+    transform: translateY(-1px);
+  }
+
+  .button--outline:hover {
+    background: var(--surface-2);
+    color: var(--accent-ink);
+    box-shadow: var(--ring-hover);
+  }
+
+  .button--ghost:hover {
+    background: rgba(var(--accent-rgb), 0.1);
+    color: var(--accent-ink);
+  }
+}
+
+.button:active {
+  transform: scale(0.97);
 }

@@ -171,6 +171,7 @@ export const diagrams = Object.freeze({
         y: 40,
         width: 210,
         height: 46,
+        tools: Object.freeze(['SharePoint', 'Excel Online']),
         lines: Object.freeze([Object.freeze({ text: 'Attendance Template', role: 'title' })]),
       }),
       Object.freeze({
@@ -180,6 +181,7 @@ export const diagrams = Object.freeze({
         width: 280,
         height: 72,
         step: '1',
+        tools: Object.freeze(['Power Automate', 'SharePoint']),
         lines: Object.freeze([
           Object.freeze({ text: 'New Month File Creator', role: 'title' }),
           Object.freeze({ text: 'Every 1st day of month · 12:00 AM', role: 'meta' }),
@@ -191,6 +193,7 @@ export const diagrams = Object.freeze({
         y: 196,
         width: 260,
         height: 46,
+        tools: Object.freeze(['SharePoint', 'Excel Online']),
         lines: Object.freeze([Object.freeze({ text: 'Daily source export', role: 'mono' })]),
       }),
       Object.freeze({
@@ -200,6 +203,7 @@ export const diagrams = Object.freeze({
         width: 260,
         height: 72,
         step: '2',
+        tools: Object.freeze(['Power Automate', 'Excel Online']),
         lines: Object.freeze([
           Object.freeze({ text: 'Attendance Sync', role: 'title' }),
           Object.freeze({ text: 'Daily at 7:00 AM', role: 'meta' }),
@@ -211,6 +215,7 @@ export const diagrams = Object.freeze({
         cy: 410,
         radius: 80,
         accent: true,
+        tools: Object.freeze(['Excel Online', 'SharePoint']),
         lines: Object.freeze([
           Object.freeze({ text: 'Current Month', role: 'hub' }),
           Object.freeze({ text: 'Excel File', role: 'hub' }),
@@ -224,6 +229,7 @@ export const diagrams = Object.freeze({
         width: 280,
         height: 88,
         step: '4',
+        tools: Object.freeze(['Power Automate', 'Microsoft Teams']),
         lines: Object.freeze([
           Object.freeze({ text: 'HR Late Threshold Alert', role: 'title' }),
           Object.freeze({ text: 'Daily at 8:15 AM', role: 'meta' }),
@@ -237,6 +243,7 @@ export const diagrams = Object.freeze({
         width: 280,
         height: 88,
         step: '3',
+        tools: Object.freeze(['Power Automate', 'Microsoft Teams']),
         lines: Object.freeze([
           Object.freeze({ text: 'Daily Late Notification', role: 'title' }),
           Object.freeze({ text: 'Daily at 8:00 AM', role: 'meta' }),
@@ -250,6 +257,7 @@ export const diagrams = Object.freeze({
         width: 340,
         height: 92,
         radius: 10,
+        tools: Object.freeze(['Microsoft Teams']),
         lines: Object.freeze([
           Object.freeze({ text: 'Microsoft Teams', role: 'hub' }),
           Object.freeze({ text: 'LATE NOTIFICATION DAILY', role: 'mono-tracked' }),
@@ -297,6 +305,7 @@ export const diagrams = Object.freeze({
         y: 40,
         width: 280,
         height: 64,
+        tools: Object.freeze(['Power Apps']),
         lines: Object.freeze([Object.freeze({ text: 'HR opens Contract Studio', role: 'title' })]),
       }),
       Object.freeze({
@@ -306,6 +315,7 @@ export const diagrams = Object.freeze({
         width: 280,
         height: 76,
         step: '1',
+        tools: Object.freeze(['Power Apps', 'Microsoft Forms', 'SharePoint']),
         lines: Object.freeze([
           Object.freeze({ text: 'Employee Dashboard', role: 'title' }),
           Object.freeze({ text: 'Search \u00b7 filter \u00b7 status badges', role: 'meta' }),
@@ -318,6 +328,7 @@ export const diagrams = Object.freeze({
         width: 280,
         height: 76,
         step: '2',
+        tools: Object.freeze(['Power Apps']),
         lines: Object.freeze([
           Object.freeze({ text: 'Finalization Form', role: 'title' }),
           Object.freeze({ text: 'Fields switch by employment type', role: 'meta' }),
@@ -329,6 +340,7 @@ export const diagrams = Object.freeze({
         y: 436,
         width: 260,
         height: 68,
+        tools: Object.freeze(['Word automation']),
         lines: Object.freeze([
           Object.freeze({ text: 'Word Templates', role: 'title' }),
           Object.freeze({ text: 'Full time \u00b7 Contractor', role: 'meta' }),
@@ -340,6 +352,7 @@ export const diagrams = Object.freeze({
         cy: 470,
         radius: 80,
         accent: true,
+        tools: Object.freeze(['Power Automate']),
         lines: Object.freeze([
           Object.freeze({ text: 'Generation', role: 'hub' }),
           Object.freeze({ text: 'Flow', role: 'hub' }),
@@ -355,6 +368,7 @@ export const diagrams = Object.freeze({
         width: 280,
         height: 72,
         step: '3',
+        tools: Object.freeze(['Power Automate', 'Word automation']),
         lines: Object.freeze([
           Object.freeze({ text: 'Versioned .docx', role: 'title' }),
           Object.freeze({ text: 'Highest existing version, plus one', role: 'meta' }),
@@ -367,6 +381,7 @@ export const diagrams = Object.freeze({
         width: 280,
         height: 76,
         radius: 10,
+        tools: Object.freeze(['SharePoint', 'Microsoft Forms']),
         lines: Object.freeze([
           Object.freeze({ text: 'SharePoint', role: 'hub' }),
           Object.freeze({ text: 'RECORD + DOCUMENT LIBRARY', role: 'mono-tracked' }),
@@ -378,6 +393,7 @@ export const diagrams = Object.freeze({
         y: 730,
         width: 280,
         height: 60,
+        tools: Object.freeze(['Power Automate', 'SharePoint']),
         lines: Object.freeze([Object.freeze({ text: 'Status \u2192 Generated', role: 'title' })]),
       }),
     ]),
@@ -417,6 +433,7 @@ export const diagrams = Object.freeze({
         y: 40,
         width: 280,
         height: 64,
+        tools: Object.freeze(['SharePoint']),
         lines: Object.freeze([Object.freeze({ text: 'Applicant Tracking List', role: 'title' })]),
       }),
       Object.freeze({
@@ -425,6 +442,7 @@ export const diagrams = Object.freeze({
         y: 154,
         width: 260,
         height: 68,
+        tools: Object.freeze(['Office Scripts']),
         lines: Object.freeze([
           Object.freeze({ text: 'Office Script', role: 'title' }),
           Object.freeze({ text: 'Shapes rows for analysis', role: 'meta' }),
@@ -437,6 +455,7 @@ export const diagrams = Object.freeze({
         width: 280,
         height: 76,
         step: '1',
+        tools: Object.freeze(['Power Automate']),
         lines: Object.freeze([
           Object.freeze({ text: 'Recruitment Sync', role: 'title' }),
           Object.freeze({ text: 'Daily \u00b7 Power Automate', role: 'meta' }),
@@ -448,6 +467,7 @@ export const diagrams = Object.freeze({
         cy: 440,
         radius: 84,
         accent: true,
+        tools: Object.freeze(['Office Scripts', 'SharePoint']),
         lines: Object.freeze([
           Object.freeze({ text: 'Analytics', role: 'hub' }),
           Object.freeze({ text: 'Dataset', role: 'hub' }),
@@ -461,6 +481,7 @@ export const diagrams = Object.freeze({
         width: 260,
         height: 88,
         step: '3',
+        tools: Object.freeze(['Power BI']),
         lines: Object.freeze([
           Object.freeze({ text: 'Raffle Entry Logic', role: 'title' }),
           Object.freeze({ text: 'Stage weighted per milestone', role: 'meta' }),
@@ -474,6 +495,7 @@ export const diagrams = Object.freeze({
         width: 280,
         height: 76,
         step: '2',
+        tools: Object.freeze(['Power BI']),
         lines: Object.freeze([
           Object.freeze({ text: 'Power BI Refresh', role: 'title' }),
           Object.freeze({ text: 'Scheduled 30 minutes later', role: 'meta' }),
@@ -486,6 +508,7 @@ export const diagrams = Object.freeze({
         width: 320,
         height: 110,
         radius: 10,
+        tools: Object.freeze(['Power BI']),
         lines: Object.freeze([
           Object.freeze({ text: 'Four Page Report', role: 'hub' }),
           Object.freeze({ text: 'LEADERBOARD \u00b7 QUARTERLY', role: 'mono-tracked' }),
@@ -497,16 +520,16 @@ export const diagrams = Object.freeze({
 });
 
 export const experienceCopy = Object.freeze({
-  index: '02',
   eyebrow: 'Experience',
   heading: 'Experience',
-  lead: 'One internship, and the systems it left running. Pick one to read how it works.',
+  lead: 'One internship, and the systems it left running. Switch systems to inspect each architecture flow.',
   systemsLine: 'Three systems, all in production',
-  systemsQuickTitle: 'Systems in production',
   systemsQuickMeta: 'Service-account ownership · Handed over',
   systemsTabsLabel: 'Delivered systems',
-  overviewLabel: 'Overview',
   diagramScrollLabel: 'Diagram, scrolls sideways',
+  replayDiagramLabel: 'Replay flow',
+  replayDiagramAria: 'Replay process diagram animation',
+  stackHint: 'Hover or select a tool to trace its steps in the flow',
   inProduction: 'In production',
   eyebrows: Object.freeze({
     role: 'My role',

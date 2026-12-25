@@ -47,23 +47,14 @@
   --ok-rgb: 8, 89, 64;
   --error-rgb: 148, 29, 23;
 
-  /* Brand gradient: restricted strictly to the scroll progress hairline,
-     portrait ring, and hero portrait glow. Do not extend it elsewhere. */
+  /* Brand gradient: restricted strictly to the scroll progress hairline and
+     phone circular portrait ring. Do not extend it elsewhere. */
   --brand-from: #0c9ee8;
   --brand-to: #2ac0a2;
   --brand-gradient: linear-gradient(135deg, var(--brand-from), var(--brand-to));
 
-  /* Subtle section spotlights replacing old two-corner background washes. */
-  --spotlight-hero: radial-gradient(
-    62% 52% at 50% 0%,
-    rgba(var(--accent-rgb), 0.08),
-    transparent 72%
-  );
-  --spotlight-flagship: radial-gradient(
-    72% 84% at 88% 12%,
-    rgba(var(--accent-rgb), 0.07),
-    transparent 68%
-  );
+  /* Specular highlight channel for translucent layered surfaces. */
+  --specular-rgb: 255, 255, 255;
 
   /* White mount for product logos and scanned certificates in both themes. */
   --surface-logo: #fff;
@@ -85,10 +76,26 @@
   /* Translucent sticky header and bottom tab bar ground. */
   --header-bg: rgba(245, 247, 250, 0.86);
 
-  /* Hairline borders. */
+  /* Hairline dividers (internal separators and inputs). */
   --line: 1px solid rgba(var(--line-rgb), 0.11);
   --line-soft: 1px solid rgba(var(--line-rgb), 0.07);
   --line-strong: 1px solid rgba(var(--line-rgb), 0.18);
+
+  /* Hardware-grade translucent ring shadows replacing flat solid borders. */
+  --ring-surface:
+    0 0 0 1px rgba(var(--line-rgb), 0.08), 0 1px 2px rgba(var(--line-rgb), 0.04),
+    0 4px 12px -6px rgba(var(--line-rgb), 0.08);
+  --ring-elevated:
+    0 0 0 1px rgba(var(--line-rgb), 0.1), 0 6px 20px -8px rgba(var(--line-rgb), 0.14),
+    0 1px 2px rgba(var(--line-rgb), 0.05);
+  --ring-hover:
+    0 0 0 1px rgba(var(--accent-rgb), 0.36), 0 10px 26px -10px rgba(var(--line-rgb), 0.18);
+  --ring-sheet:
+    0 0 0 1px rgba(var(--line-rgb), 0.12), 0 24px 60px -20px rgba(var(--line-rgb), 0.26);
+  --ring-track:
+    inset 0 0 0 1px rgba(var(--line-rgb), 0.08), inset 0 1px 2px rgba(var(--line-rgb), 0.04);
+  --ring-pill: 0 0 0 1px rgba(var(--line-rgb), 0.08), 0 1px 3px rgba(var(--line-rgb), 0.08);
+  --ring-accent: 0 0 0 1px rgba(var(--accent-rgb), 0.26);
 
   /* Three restrained elevation steps. */
   --shadow-sm: 0 1px 2px rgba(var(--line-rgb), 0.06);
@@ -103,23 +110,27 @@
   --radius-xl: 12px;
   --radius-pill: 999px;
 
-  /* 4px-based spacing scale. */
+  /* 4px/8px-aligned spacing scale. */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
-  --space-5: 22px;
-  --space-6: 30px;
-  --space-7: 44px;
-  --space-8: 60px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
   --space-9: 88px;
 
-  /* Motion timing tokens mirrored in js/core/constants.js. */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Physics-tuned motion tokens mirrored in js/core/constants.js. */
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out: var(--ease-out-expo);
   --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
-  --duration-fast: 160ms;
-  --duration-base: 200ms;
-  --duration-slow: 340ms;
+  --dur-exit: 140ms;
+  --dur-micro: 150ms;
+  --dur-ui: 220ms;
+  --duration-fast: var(--dur-micro);
+  --duration-base: var(--dur-ui);
+  --duration-slow: 280ms;
   --duration-intro-split: 800ms;
 
   /* Z-index layers. */
@@ -164,17 +175,6 @@
   --ok-rgb: 109, 209, 171;
   --error-rgb: 245, 161, 153;
 
-  --spotlight-hero: radial-gradient(
-    64% 54% at 50% 0%,
-    rgba(var(--accent-rgb), 0.11),
-    transparent 72%
-  );
-  --spotlight-flagship: radial-gradient(
-    74% 86% at 88% 12%,
-    rgba(var(--accent-rgb), 0.1),
-    transparent 68%
-  );
-
   --tab-bar-pill: rgba(var(--accent-rgb), 0.16);
   --sheet-scrim: rgba(4, 7, 12, 0.72);
   --header-bg: rgba(9, 11, 15, 0.84);
@@ -182,6 +182,25 @@
   --line: 1px solid rgba(var(--line-rgb), 0.09);
   --line-soft: 1px solid rgba(var(--line-rgb), 0.06);
   --line-strong: 1px solid rgba(var(--line-rgb), 0.16);
+
+  --ring-surface:
+    0 0 0 1px rgba(var(--line-rgb), 0.09), inset 0 1px 0 rgba(var(--specular-rgb), 0.06),
+    0 2px 6px -2px rgba(2, 4, 8, 0.45);
+  --ring-elevated:
+    0 0 0 1px rgba(var(--line-rgb), 0.12), inset 0 1px 0 rgba(var(--specular-rgb), 0.07),
+    0 12px 28px -12px rgba(2, 4, 8, 0.68);
+  --ring-hover:
+    0 0 0 1px rgba(var(--accent-rgb), 0.42), inset 0 1px 0 rgba(var(--specular-rgb), 0.08),
+    0 14px 32px -12px rgba(2, 4, 8, 0.75);
+  --ring-sheet:
+    0 0 0 1px rgba(var(--line-rgb), 0.14), inset 0 1px 0 rgba(var(--specular-rgb), 0.08),
+    0 28px 68px -20px rgba(2, 4, 8, 0.86);
+  --ring-track: inset 0 0 0 1px rgba(var(--line-rgb), 0.08), inset 0 1px 2px rgba(2, 4, 8, 0.5);
+  --ring-pill:
+    0 0 0 1px rgba(var(--line-rgb), 0.12), inset 0 1px 0 rgba(var(--specular-rgb), 0.07),
+    0 2px 6px rgba(2, 4, 8, 0.42);
+  --ring-accent:
+    0 0 0 1px rgba(var(--accent-rgb), 0.3), inset 0 1px 0 rgba(var(--specular-rgb), 0.06);
 
   --shadow-sm: 0 1px 2px rgba(2, 4, 8, 0.45);
   --shadow-md: 0 10px 26px -10px rgba(2, 4, 8, 0.65);

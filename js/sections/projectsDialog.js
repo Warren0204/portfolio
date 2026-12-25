@@ -1,6 +1,7 @@
 /* Full TranspiraFund case study inside a native <dialog class="modal-sheet">. */
 
 import { el, replaceChildren } from '../core/dom.js';
+import { crossfadePanel } from '../core/motion.js';
 import { createBadge } from '../components/badge.js';
 import { createBulletList } from '../components/bulletList.js';
 import { createChip } from '../components/chip.js';
@@ -25,7 +26,7 @@ function createMetaBlock(project) {
       el(
         'div',
         { class: 'chip-row' },
-        project.roles.map((role) => el('span', { class: 'chip chip--role', text: role }))
+        project.roles.map((r) => el('span', { class: 'chip chip--role', text: r }))
       ),
       project.teamNote ? el('p', { class: 'project__team-note', text: project.teamNote }) : null,
     ]),
@@ -49,14 +50,9 @@ function createSurfacesBlock(project) {
   const panelId = `surfaces-${project.id}`;
   const caption = el('p', { class: 'project__surface-caption' });
   const list = el('div', { class: 'project__surface-list' });
-  const panel = el(
-    'div',
-    {
-      class: 'project-dialog__surface-panel',
-      attrs: { id: panelId, role: 'tabpanel', tabindex: '0' },
-    },
-    [caption, list]
-  );
+  const attrs = { id: panelId, role: 'tabpanel', tabindex: '0' };
+  const panel = el('div', { class: 'project-dialog__surface-panel', attrs }, [caption, list]);
+  let mounted = false;
 
   function show(surfaceId) {
     const surface = project.surfaces.find((entry) => entry.id === surfaceId);
@@ -64,6 +60,7 @@ function createSurfacesBlock(project) {
     panel.setAttribute('aria-labelledby', `tab-${panelId}-${surfaceId}`);
     caption.textContent = surface.caption;
     replaceChildren(list, createBulletList({ items: surface.items }));
+    if (mounted) crossfadePanel(panel);
   }
 
   const tabs = createTabs({
@@ -76,6 +73,7 @@ function createSurfacesBlock(project) {
   });
 
   show(project.surfaces[0].id);
+  mounted = true;
 
   const element = el('div', { class: 'project-dialog__surfaces' }, [
     createSectionEyebrow({ text: eyebrows.built }),
@@ -132,6 +130,7 @@ export function createProjectDialog(project) {
       const targetSurface = surfaceId || project.surfaces[0].id;
       surfaces.tabs.select(targetSurface);
       sheet.open(trigger);
+      surfaces.tabs.syncThumb();
       if (surfaceId) {
         surfaces.element.scrollIntoView({ behavior: 'instant', block: 'start' });
         surfaces.tabs.focusTab(targetSurface);
@@ -139,9 +138,6 @@ export function createProjectDialog(project) {
         sheet.body.scrollTop = 0;
       }
     },
-    destroy() {
-      surfaces.destroy();
-      sheet.destroy();
-    },
+    destroy: () => (surfaces.destroy(), sheet.destroy()),
   };
 }

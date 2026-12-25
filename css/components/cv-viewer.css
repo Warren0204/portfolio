@@ -14,24 +14,29 @@
   max-height: min(92dvh, calc(100% - 32px));
   padding: 0;
   overflow: hidden;
-  border: 1px solid rgba(var(--line-rgb), 0.14);
+  border: 0;
   border-radius: var(--radius-xl);
   background: var(--surface-1);
   color: var(--text);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--ring-sheet);
   opacity: 0;
-  transform: scale(0.96);
+  transform: translateY(6px) scale(0.97);
   transition:
-    opacity var(--duration-base) var(--ease-out),
-    transform var(--duration-base) var(--ease-out),
-    overlay var(--duration-base) allow-discrete,
-    display var(--duration-base) allow-discrete;
+    opacity var(--dur-exit) ease-in,
+    transform var(--dur-exit) ease-in,
+    overlay var(--dur-exit) allow-discrete,
+    display var(--dur-exit) allow-discrete;
 }
 
 .cv-viewer[open] {
   display: flex;
   opacity: 1;
-  transform: scale(1);
+  transform: translateY(0) scale(1);
+  transition:
+    opacity var(--dur-ui) var(--ease-out-expo),
+    transform var(--dur-ui) var(--ease-out-expo),
+    overlay var(--dur-ui) allow-discrete,
+    display var(--dur-ui) allow-discrete;
 }
 
 .cv-viewer::backdrop {
@@ -39,30 +44,27 @@
   backdrop-filter: blur(6px);
   opacity: 0;
   transition:
-    opacity var(--duration-base) ease,
-    overlay var(--duration-base) allow-discrete,
-    display var(--duration-base) allow-discrete;
+    opacity var(--dur-exit) ease-in,
+    overlay var(--dur-exit) allow-discrete,
+    display var(--dur-exit) allow-discrete;
 }
 
 .cv-viewer[open]::backdrop {
   opacity: 1;
+  transition:
+    opacity var(--dur-ui) ease-out,
+    overlay var(--dur-ui) allow-discrete,
+    display var(--dur-ui) allow-discrete;
 }
 
 @starting-style {
   .cv-viewer[open] {
     opacity: 0;
-    transform: scale(0.96);
+    transform: translateY(6px) scale(0.97);
   }
 
   .cv-viewer[open]::backdrop {
     opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cv-viewer,
-  .cv-viewer::backdrop {
-    transition: none;
   }
 }
 

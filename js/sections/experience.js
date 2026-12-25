@@ -1,8 +1,9 @@
-/* Experience section: Benchmark365 role card with completion certificate pill,
-   collapsible NDA lock pill, segmented system switcher, Overview quick-jump,
-   and blueprint SVG panels. */
+/* Experience section: Benchmark365 role card with persistent compact overview,
+   completion certificate pill, collapsible NDA disclosure, gliding 3-system
+   switcher defaulting directly to 01 Contract Studio, and live SVG blueprints. */
 
 import { el, replaceChildren } from '../core/dom.js';
+import { crossfadePanel } from '../core/motion.js';
 import { createIdentityLine } from '../components/identityLine.js';
 import { createSectionHead } from '../components/sectionHead.js';
 import { createTabs } from '../components/tabs.js';
@@ -11,10 +12,9 @@ import { refreshTriggers, revealOnScroll } from '../core/animate.js';
 import { experienceCopy, roles } from '../data/experience.js';
 import { createRoleControls } from './experienceCert.js';
 import { createCertDialog } from './experienceCertDialog.js';
-import { createOverviewPanel, createSystemPanel } from './experiencePanel.js';
+import { createRoleOverview, createSystemPanel } from './experiencePanel.js';
 
 const PANEL_ID = 'experience-system';
-const OVERVIEW_ID = 'overview';
 
 function createRoleCard(role, tokens, panel, onOpenCert) {
   const controls = createRoleControls(role, { onOpenCert, onToggleNda: refreshTriggers });
@@ -27,11 +27,18 @@ function createRoleCard(role, tokens, panel, onOpenCert) {
       ]),
       controls,
     ]),
+    createRoleOverview(role),
     el('div', { class: 'experience__tokens' }, [
-      el('p', {
-        class: 'eyebrow eyebrow--muted experience__tokens-label',
-        text: experienceCopy.systemsLine,
-      }),
+      el('div', { class: 'experience__tokens-head' }, [
+        el('p', {
+          class: 'eyebrow eyebrow--muted experience__tokens-label',
+          text: experienceCopy.systemsLine,
+        }),
+        el('p', {
+          class: 'experience__tokens-meta',
+          text: experienceCopy.systemsQuickMeta,
+        }),
+      ]),
       tokens,
     ]),
     panel,
@@ -49,46 +56,32 @@ export function createExperienceSection() {
   });
 
   let current = null;
-  let tabs = null;
-
-  function jumpToSystem(id) {
-    if (!tabs) return;
-    tabs.select(id);
-    panel.focus({ preventScroll: true });
-  }
+  let mounted = false;
 
   function show(id) {
-    if (current) current.diagram?.destroy();
-    if (id === OVERVIEW_ID) {
-      current = {
-        element: createOverviewPanel(role, { onSelectSystem: jumpToSystem }),
-        diagram: null,
-      };
-    } else {
-      const idx = role.systems.findIndex((s) => s.id === id);
-      const pos = { index: padCount(idx + 1), total: padCount(total) };
-      current = createSystemPanel(role.systems[idx], pos);
-    }
+    current?.destroy();
+    const idx = role.systems.findIndex((s) => s.id === id);
+    const system = role.systems[idx >= 0 ? idx : 0];
+    const pos = { index: padCount((idx >= 0 ? idx : 0) + 1), total: padCount(total) };
+    current = createSystemPanel(system, pos, { animateEntry: mounted });
     replaceChildren(panel, current.element);
-    panel.setAttribute('aria-labelledby', `tab-${PANEL_ID}-${id}`);
+    panel.setAttribute('aria-labelledby', `tab-${PANEL_ID}-${system.id}`);
+    if (mounted) crossfadePanel(panel);
     refreshTriggers();
   }
 
-  tabs = createTabs({
-    items: [
-      { id: OVERVIEW_ID, label: experienceCopy.overviewLabel },
-      ...role.systems.map((system) => ({ id: system.id, label: system.tokenLabel })),
-    ],
-    selectedId: OVERVIEW_ID,
+  const tabs = createTabs({
+    items: role.systems.map((system) => ({ id: system.id, label: system.tokenLabel })),
+    selectedId: role.systems[0].id,
     onSelect: show,
     label: experienceCopy.systemsTabsLabel,
     panelId: PANEL_ID,
     variant: 'segmented',
   });
-  show(OVERVIEW_ID);
+  show(role.systems[0].id);
+  mounted = true;
 
   const head = createSectionHead({
-    index: experienceCopy.index,
     eyebrow: experienceCopy.eyebrow,
     heading: experienceCopy.heading,
     lead: experienceCopy.lead,
@@ -109,7 +102,7 @@ export function createExperienceSection() {
     destroy() {
       tabs.destroy();
       certDialog?.destroy();
-      if (current) current.diagram?.destroy();
+      current?.destroy();
       reveals.forEach((reveal) => reveal.destroy());
     },
   };

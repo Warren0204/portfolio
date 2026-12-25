@@ -1,19 +1,26 @@
-/* Experience section: role card, collapsible NDA lock pill, 2-column Overview
-   with recessed quick-jump card, and system detail panels. */
+/* Experience section: Benchmark365 role card with compact persistent overview,
+   certificate + NDA pills, gliding 3-system switcher (compact vertical stack
+   on mobile), one-shot SVG blueprints, and elevated interactive tech stack. */
 
 .experience__role {
   margin-top: var(--space-6);
-  padding: clamp(20px, 3vw, 34px);
-  border: var(--line);
+  padding: clamp(20px, 2.8vw, 32px);
+  border: 0;
   border-radius: var(--radius-xl);
   background: var(--surface-1);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--ring-elevated);
+}
+
+@media (width < 920px) {
+  .experience__role {
+    margin-top: var(--space-5);
+  }
 }
 
 .experience__role-head {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-3);
   margin-top: var(--space-4);
 }
 
@@ -64,7 +71,7 @@
   max-width: 100%;
   min-height: 44px;
   padding: var(--space-2) var(--space-3);
-  border: var(--line);
+  border: 0;
   border-radius: var(--radius-pill);
   background: var(--surface-2);
   color: var(--muted);
@@ -72,31 +79,31 @@
   font-size: var(--text-eyebrow);
   letter-spacing: 0.06em;
   text-align: left;
+  box-shadow: var(--ring-surface);
   transition:
-    border-color var(--duration-fast),
-    background var(--duration-fast),
-    color var(--duration-fast);
+    background-color var(--dur-micro) var(--ease-out-expo),
+    color var(--dur-micro) var(--ease-out-expo),
+    box-shadow var(--dur-micro) var(--ease-out-expo),
+    transform var(--dur-micro) var(--ease-out-expo);
 }
 
 .cert-pill {
-  border-color: rgba(var(--ok-rgb), 0.34);
-  background: rgba(var(--ok-rgb), 0.06);
+  background: rgba(var(--ok-rgb), 0.08);
   color: var(--text);
   font-weight: 500;
+  box-shadow: 0 0 0 1px rgba(var(--ok-rgb), 0.34);
 }
 
-.cert-pill:hover,
 .cert-pill:focus-visible {
-  border-color: rgba(var(--ok-rgb), 0.56);
-  background: rgba(var(--ok-rgb), 0.12);
+  background: rgba(var(--ok-rgb), 0.14);
   color: var(--text);
+  box-shadow: 0 0 0 1px rgba(var(--ok-rgb), 0.56);
 }
 
-.nda-pill:hover,
 .nda-pill:focus-visible {
-  border-color: rgba(var(--accent-rgb), 0.45);
-  background: rgba(var(--accent-rgb), 0.08);
+  background: rgba(var(--accent-rgb), 0.1);
   color: var(--text);
+  box-shadow: var(--ring-accent);
 }
 
 .cert-pill > .icon,
@@ -116,7 +123,7 @@
   align-items: center;
   margin-left: 2px;
   color: var(--muted);
-  transition: color var(--duration-fast);
+  transition: color var(--dur-micro) var(--ease-out-expo);
 }
 
 .cert-pill__action .icon {
@@ -126,16 +133,33 @@
   color: currentcolor;
 }
 
-.cert-pill:hover .cert-pill__action,
 .cert-pill:focus-visible .cert-pill__action {
   color: var(--ok-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cert-pill:hover {
+    background: rgba(var(--ok-rgb), 0.14);
+    color: var(--text);
+    box-shadow: 0 0 0 1px rgba(var(--ok-rgb), 0.56);
+  }
+
+  .cert-pill:hover .cert-pill__action {
+    color: var(--ok-ink);
+  }
+
+  .nda-pill:hover {
+    background: rgba(var(--accent-rgb), 0.1);
+    color: var(--text);
+    box-shadow: var(--ring-accent);
+  }
 }
 
 .nda-pill__chevron {
   display: inline-flex;
   align-items: center;
   margin-left: 2px;
-  transition: transform var(--duration-base) var(--ease-out);
+  transition: transform var(--dur-ui) var(--ease-out-expo);
 }
 
 .nda-pill[aria-expanded='true'] .nda-pill__chevron {
@@ -158,19 +182,118 @@
   text-wrap: pretty;
 }
 
-/* Segmented system strip. */
-.experience__tokens {
-  margin-top: var(--space-5);
-  padding-top: var(--space-5);
+/* Compact persistent role overview band above the 3-system switcher. */
+.experience__role-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
   border-top: var(--line-soft);
 }
 
-.experience__tokens-label {
+.experience__role-summary {
+  max-width: 66ch;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.experience__role-tags {
+  min-width: 0;
+}
+
+.experience__role-tags .chip-row {
+  margin-top: var(--space-2);
+}
+
+@media (width >= 900px) {
+  .experience__role-overview {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+    gap: clamp(24px, 3.5vw, 40px);
+    align-items: start;
+  }
+}
+
+/* Segmented 3-system strip + handover metadata. */
+.experience__tokens {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: var(--line-soft);
+}
+
+.experience__tokens-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  align-items: baseline;
+  justify-content: space-between;
   margin-bottom: var(--space-3);
 }
 
+.experience__tokens-meta {
+  color: var(--ok-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Mobile (< 640px): balanced full-width action pills and compact single-line
+   vertical 3-system switcher so all three labels stay 100% unclipped. */
+@media (width < 640px) {
+  .experience__role-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cert-pill,
+  .nda-pill {
+    width: 100%;
+    border-radius: var(--radius-lg);
+  }
+
+  .cert-pill__action,
+  .nda-pill__chevron {
+    margin-left: auto;
+  }
+
+  .experience__role-overview {
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+  }
+
+  .experience__role-summary {
+    font-size: var(--text-small);
+    line-height: 1.55;
+  }
+
+  .experience__role-tags .chip--role {
+    padding: 4px 8px;
+    font-size: var(--text-eyebrow);
+  }
+
+  .experience__tokens .tabs--segmented {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    overflow: visible;
+  }
+
+  .experience__tokens .tabs--segmented .tabs__tab {
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px var(--space-3);
+    text-align: left;
+    white-space: nowrap;
+  }
+}
+
 .experience__panel {
-  margin-top: var(--space-6);
+  margin-top: var(--space-5);
 }
 
 .experience__panel:focus {
@@ -181,134 +304,6 @@
   border-radius: var(--radius-md);
   outline: 2px solid var(--accent-ink);
   outline-offset: 6px;
-}
-
-/* 2-column Desktop Overview + Recessed Systems Quick-Jump Card. */
-.experience-overview {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-6);
-  align-items: start;
-}
-
-@media (width >= 900px) {
-  .experience-overview {
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
-    gap: clamp(28px, 4vw, 44px);
-  }
-}
-
-.experience-overview__narrative {
-  min-width: 0;
-}
-
-.experience__role-tags {
-  margin-top: var(--space-5);
-  padding-top: var(--space-4);
-  border-top: var(--line-soft);
-}
-
-.experience__role-tags .chip-row {
-  margin-top: var(--space-3);
-}
-
-.experience-overview__systems {
-  min-width: 0;
-  padding: var(--space-4);
-  border: var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface-2);
-}
-
-.experience-overview__systems > .eyebrow {
-  margin-bottom: var(--space-3);
-}
-
-.experience-overview__list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.experience-overview__item {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: var(--space-3);
-  align-items: start;
-  width: 100%;
-  min-height: 44px;
-  padding: var(--space-3);
-  border: var(--line);
-  border-radius: var(--radius-md);
-  background: var(--surface-1);
-  color: var(--text);
-  text-align: left;
-  transition:
-    border-color var(--duration-fast),
-    background var(--duration-fast),
-    transform var(--duration-fast) var(--ease-out);
-}
-
-.experience-overview__item:hover,
-.experience-overview__item:focus-visible {
-  border-color: rgba(var(--accent-rgb), 0.5);
-  background: var(--surface-2);
-  transform: translateY(-1px);
-}
-
-.experience-overview__index {
-  padding-top: 2px;
-  color: var(--accent-ink);
-  font-family: var(--font-mono);
-  font-size: var(--text-eyebrow);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.1em;
-}
-
-.experience-overview__copy {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
-
-.experience-overview__name {
-  color: var(--text);
-  font-family: var(--font-display);
-  font-size: 14.5px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.25;
-}
-
-.experience-overview__impact {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.45;
-  text-wrap: pretty;
-}
-
-.experience-overview__arrow {
-  padding-top: 2px;
-  color: var(--muted);
-  font-size: 14px;
-  transition: color var(--duration-fast);
-}
-
-.experience-overview__item:hover .experience-overview__arrow,
-.experience-overview__item:focus-visible .experience-overview__arrow {
-  color: var(--accent-ink);
-}
-
-.experience-overview__meta {
-  margin-top: var(--space-3);
-  padding-top: var(--space-3);
-  border-top: var(--line-soft);
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-eyebrow);
-  letter-spacing: 0.08em;
 }
 
 /* Open system detail panel. */
@@ -356,11 +351,74 @@
   letter-spacing: 0.08em;
 }
 
+/* Elevated interactive tech stack strip directly beneath the SVG diagram. */
+.system-detail__stack {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+  box-shadow: var(--ring-surface);
+}
+
+.system-detail__stack-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.system-detail__stack-hint {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.system-detail__stack-row {
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.chip--stack {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--surface-1);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 500;
+  box-shadow: var(--ring-pill);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-micro) var(--ease-out-expo),
+    color var(--dur-micro) var(--ease-out-expo),
+    box-shadow var(--dur-micro) var(--ease-out-expo),
+    transform var(--dur-micro) var(--ease-out-expo);
+}
+
+.chip--stack:focus-visible,
+.chip--stack-active {
+  background: rgba(var(--accent-rgb), 0.12);
+  color: var(--text);
+  box-shadow: var(--ring-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .chip--stack:hover {
+    background: rgba(var(--accent-rgb), 0.12);
+    color: var(--text);
+    box-shadow: var(--ring-accent);
+  }
+}
+
 .system-detail__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: clamp(24px, 3.5vw, 44px);
-  margin-top: var(--space-6);
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: var(--line-soft);
 }
 
 .system-detail__column .eyebrow,
@@ -374,13 +432,9 @@
   margin-top: var(--space-5);
 }
 
-.system-detail__column .chip-row {
-  margin-top: var(--space-3);
-}
-
 .system-detail__notes,
 .system-detail__status {
-  margin-top: var(--space-6);
+  margin-top: var(--space-5);
   padding-top: var(--space-5);
   border-top: var(--line-soft);
 }

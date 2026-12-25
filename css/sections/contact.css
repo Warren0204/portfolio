@@ -19,9 +19,10 @@
   align-items: center;
   justify-self: start;
   padding: var(--space-3) var(--space-4);
-  border: 1px solid rgba(var(--ok-rgb), 0.34);
+  border: 0;
   border-radius: var(--radius-lg);
-  background: rgba(var(--ok-rgb), 0.06);
+  background: rgba(var(--ok-rgb), 0.08);
+  box-shadow: 0 0 0 1px rgba(var(--ok-rgb), 0.34);
 }
 
 .availability__status {
@@ -38,6 +39,12 @@
   font-size: var(--text-small);
 }
 
+@media (width < 640px) {
+  .availability {
+    gap: var(--space-1) var(--space-3);
+  }
+}
+
 @media (width < 900px) {
   .availability {
     justify-self: stretch;
@@ -47,10 +54,10 @@
 .contact__form-card {
   min-width: 0;
   padding: clamp(20px, 3vw, 32px);
-  border: var(--line);
+  border: 0;
   border-radius: var(--radius-xl);
   background: var(--surface-1);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--ring-elevated);
 }
 
 /* Segmented two-tab contact mode switcher inside the right-hand card. */
@@ -113,9 +120,10 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-1);
   padding: var(--space-1);
-  border: var(--line);
+  border: 0;
   border-radius: var(--radius-lg);
   background: var(--seg-track);
+  box-shadow: var(--ring-track);
 }
 
 .contact-booking__pills--compact {
@@ -130,7 +138,7 @@
   min-width: 0;
   min-height: 44px;
   padding: 10px var(--space-2);
-  border: 1px solid transparent;
+  border: 0;
   border-radius: var(--radius-md);
   background: transparent;
   color: var(--muted);
@@ -140,23 +148,27 @@
   font-weight: 500;
   white-space: nowrap;
   transition:
-    color var(--duration-fast),
-    border-color var(--duration-fast),
-    background var(--duration-fast),
-    box-shadow var(--duration-fast);
+    color var(--dur-micro) var(--ease-out-expo),
+    background-color var(--dur-micro) var(--ease-out-expo),
+    box-shadow var(--dur-micro) var(--ease-out-expo),
+    transform var(--dur-micro) var(--ease-out-expo);
 }
 
-.contact-booking__pill:hover {
+.contact-booking__pill:focus-visible {
   color: var(--text);
 }
 
-.contact-booking__pill--selected,
-.contact-booking__pill--selected:hover {
-  border-color: rgba(var(--line-rgb), 0.14);
+.contact-booking__pill--selected {
   background: var(--seg-active);
   color: var(--text);
   font-weight: 600;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--ring-pill);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contact-booking__pill:hover {
+    color: var(--text);
+  }
 }
 
 .contact-booking__spec {
@@ -164,9 +176,10 @@
   flex-direction: column;
   gap: var(--space-3);
   padding: var(--space-4);
-  border: var(--line);
+  border: 0;
   border-radius: var(--radius-lg);
   background: var(--surface-2);
+  box-shadow: var(--ring-surface);
 }
 
 .contact-booking__spec-item {
@@ -212,6 +225,14 @@
   align-self: center;
   margin-inline: auto;
   padding-inline: var(--space-6);
+}
+
+@media (width >= 900px) and (width < 1100px) {
+  .contact-booking__cta {
+    align-self: stretch;
+    width: 100%;
+    margin-inline: 0;
+  }
 }
 
 @media (width < 640px) {
@@ -345,9 +366,10 @@
 /* Direct routes card. */
 .contact__routes {
   padding: clamp(18px, 2.6vw, 26px);
-  border: var(--line);
+  border: 0;
   border-radius: var(--radius-xl);
   background: var(--surface-1);
+  box-shadow: var(--ring-surface);
 }
 
 .contact__routes > .eyebrow {
@@ -366,19 +388,26 @@
   align-items: flex-start;
   min-height: 44px;
   padding: var(--space-3);
-  border: 1px solid transparent;
+  border: 0;
   border-radius: var(--radius-lg);
   color: var(--text);
   transition:
-    background var(--duration-base),
-    border-color var(--duration-base);
+    background-color var(--dur-micro) var(--ease-out-expo),
+    box-shadow var(--dur-micro) var(--ease-out-expo);
 }
 
-a.route:hover,
 a.route:focus-visible {
-  border-color: rgba(var(--accent-rgb), 0.35);
   background: rgba(var(--accent-rgb), 0.08);
   color: var(--text);
+  box-shadow: var(--ring-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.route:hover {
+    background: rgba(var(--accent-rgb), 0.08);
+    color: var(--text);
+    box-shadow: var(--ring-accent);
+  }
 }
 
 .route--static {

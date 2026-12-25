@@ -1,23 +1,17 @@
-/* Tabs: shared accessible tablist for Credentials views, Experience systems,
-   and TranspiraFund surfaces. Supports bar, segmented, and equal variants. */
+/* Tabs: shared accessible tablist with a 2D gliding thumb indicator measured
+   via ResizeObserver on segmented and equal tracks. */
 
 import { el, on } from '../core/dom.js';
+import { prefersReducedMotion } from '../core/motion.js';
 
-const PREVIOUS_KEYS = ['ArrowLeft', 'ArrowUp'];
+const PREV_KEYS = ['ArrowLeft', 'ArrowUp'];
 const NEXT_KEYS = ['ArrowRight', 'ArrowDown'];
 
-/**
- * @param {object} props
- * @param {ReadonlyArray<{ id: string, label: string }>} props.items
- * @param {string} props.selectedId
- * @param {(id: string) => void} props.onSelect
- * @param {string} props.label Accessible name for the tab list.
- * @param {string} props.panelId Id of the controlled tabpanel.
- * @param {'bar'|'segmented'|'equal'} [props.variant]
- * @returns {{ element: HTMLElement, select: (id: string) => void, focusTab: (id: string) => void, destroy: () => void }}
- */
 export function createTabs({ items, selectedId, onSelect, label, panelId, variant = 'bar' }) {
   let currentId = selectedId;
+  const usesThumb = variant === 'segmented' || variant === 'equal';
+  let measured = false;
+  let frame = 0;
 
   const buttons = items.map((item) =>
     el('button', {
@@ -34,55 +28,121 @@ export function createTabs({ items, selectedId, onSelect, label, panelId, varian
     })
   );
 
+  const thumb = usesThumb
+    ? el('span', { class: 'tabs__thumb', attrs: { 'aria-hidden': 'true' } })
+    : null;
+
   const list = el(
     'div',
     {
-      class: `tabs tabs--${variant}`,
+      class: `tabs tabs--${variant}${usesThumb ? ' tabs--has-thumb' : ''}`,
       attrs: { role: 'tablist', 'aria-label': label },
       dataset: { tabgroup: panelId },
     },
-    buttons
+    usesThumb ? [thumb, ...buttons] : buttons
   );
 
-  function render() {
+  function schedule(fn) {
+    window.cancelAnimationFrame(frame);
+    frame = window.requestAnimationFrame(() => {
+      frame = 0;
+      fn();
+    });
+  }
+
+  function positionThumb(animate) {
+    if (!thumb) return;
+    const active = buttons.find((button) => button.dataset.tab === currentId);
+    if (!active || !active.offsetWidth || !active.offsetHeight) {
+      measured = false;
+      list.classList.remove('tabs--animated');
+      thumb.style.setProperty('opacity', '0');
+      return;
+    }
+
+    const shouldAnimate = animate && measured && !prefersReducedMotion();
+    if (!shouldAnimate) list.classList.remove('tabs--animated');
+
+    const { offsetLeft: x, offsetTop: y, offsetWidth: w, offsetHeight: h } = active;
+    thumb.style.setProperty('transform', `translate3d(${x}px, ${y}px, 0)`);
+    thumb.style.setProperty('width', `${w}px`);
+    thumb.style.setProperty('height', `${h}px`);
+    thumb.style.setProperty('opacity', '1');
+    measured = true;
+
+    if (!shouldAnimate) schedule(() => measured && list.classList.add('tabs--animated'));
+  }
+
+  function render(animate = false) {
     buttons.forEach((button) => {
       const isSelected = button.dataset.tab === currentId;
       button.setAttribute('aria-selected', String(isSelected));
       button.tabIndex = isSelected ? 0 : -1;
       button.classList.toggle('tabs__tab--selected', isSelected);
     });
+    positionThumb(animate);
   }
 
   function select(id) {
     if (id === currentId) return;
     currentId = id;
-    render();
+    render(true);
     onSelect(id);
   }
 
-  function focusTab(id) {
-    const target = buttons.find((button) => button.dataset.tab === id);
-    if (target) target.focus();
-  }
-
-  function focusByOffset(offset) {
-    const index = items.findIndex((item) => item.id === currentId);
-    const next = (index + offset + items.length) % items.length;
-    select(items[next].id);
-    buttons[next].focus();
+  function focusByIndex(nextIndex) {
+    select(items[nextIndex].id);
+    buttons[nextIndex].focus();
   }
 
   const stopKeys = on(list, 'keydown', (event) => {
-    if (PREVIOUS_KEYS.includes(event.key)) {
+    const index = items.findIndex((item) => item.id === currentId);
+    if (PREV_KEYS.includes(event.key)) {
       event.preventDefault();
-      focusByOffset(-1);
+      focusByIndex((index - 1 + items.length) % items.length);
     } else if (NEXT_KEYS.includes(event.key)) {
       event.preventDefault();
-      focusByOffset(1);
+      focusByIndex((index + 1) % items.length);
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      focusByIndex(0);
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      focusByIndex(items.length - 1);
     }
   });
 
-  render();
+  let resizeObserver = null;
+  let stopResize = null;
+  let alive = true;
+  if (usesThumb) {
+    if (typeof window.ResizeObserver === 'function') {
+      resizeObserver = new window.ResizeObserver(() => positionThumb(false));
+      resizeObserver.observe(list);
+      buttons.forEach((button) => resizeObserver.observe(button));
+    } else {
+      stopResize = on(window, 'resize', () => positionThumb(false), { passive: true });
+    }
+    document.fonts?.ready.then(() => alive && positionThumb(false));
+  }
 
-  return { element: list, select, focusTab, destroy: stopKeys };
+  render(false);
+  if (usesThumb) schedule(() => positionThumb(false));
+
+  return {
+    element: list,
+    select,
+    focusTab(id) {
+      const target = buttons.find((button) => button.dataset.tab === id);
+      if (target) target.focus();
+    },
+    syncThumb: () => positionThumb(false),
+    destroy() {
+      alive = false;
+      window.cancelAnimationFrame(frame);
+      stopKeys();
+      resizeObserver?.disconnect();
+      stopResize?.();
+    },
+  };
 }

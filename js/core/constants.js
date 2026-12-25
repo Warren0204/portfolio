@@ -13,16 +13,18 @@ export const THEMES = Object.freeze({
 
 /* Pixel breakpoints tested by JavaScript via matchMedia. */
 export const BREAKPOINTS = Object.freeze({
-  /* Width where Home shifts from single-column centered mobile hero to two-column hero. */
-  heroColumns: 640,
   /* Width where Credentials switches between desktop connector tree and mobile accordion. */
   trackTree: 920,
 });
 
 /* Milliseconds timed by JavaScript (scroll motion in animate.js uses seconds). */
 export const DURATIONS = Object.freeze({
-  base: 200,
-  fast: 160,
+  exit: 140,
+  micro: 150,
+  fast: 150,
+  crossfade: 160,
+  ui: 220,
+  base: 220,
   introCount: 1600,
   introExit: 920,
 });

@@ -1,9 +1,9 @@
-/* Contact section: 04 / CONTACT heading, synced Available · GMT+8 card,
-   elevated hairline-bordered card with segmented tabs switching between the
-   untouched Web3Forms contactForm.js and the two-step Cal.com booking setup
-   panel, plus 1-tap direct routes. */
+/* Contact section: Contact heading, synced Available · GMT+8 card, elevated
+   translucent-ring card with gliding mode tabs switching between Web3Forms
+   contactForm.js and the two-step Cal.com booking panel, plus direct routes. */
 
 import { el } from '../core/dom.js';
+import { crossfadePanel } from '../core/motion.js';
 import { createIcon } from '../components/icon.js';
 import { createSectionEyebrow } from '../components/sectionEyebrow.js';
 import { createSectionHead } from '../components/sectionHead.js';
@@ -64,7 +64,6 @@ function createRoutes() {
  */
 export function createContactSection() {
   const head = createSectionHead({
-    index: contact.index,
     eyebrow: contact.eyebrow,
     heading: contact.heading,
     lead: contact.body,
@@ -94,6 +93,7 @@ export function createContactSection() {
     form.element.hidden = isBook;
     booking.element.hidden = !isBook;
     cardPanel.setAttribute('aria-labelledby', `tab-${CARD_PANEL_ID}-${id}`);
+    crossfadePanel(isBook ? booking.element : form.element);
     refreshTriggers();
   }
 
@@ -108,7 +108,6 @@ export function createContactSection() {
     panelId: CARD_PANEL_ID,
     variant: 'equal',
   });
-  modeTabs.element.classList.add('tabs--segmented');
 
   const formCard = el('div', { class: 'contact__form-card' }, [
     el('div', { class: 'contact__mode-tabs' }, modeTabs.element),

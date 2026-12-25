@@ -13,7 +13,6 @@ import { createCaseStudy } from './projectsCaseStudy.js';
  */
 export function createProjectsSection() {
   const head = createSectionHead({
-    index: projectsCopy.index,
     eyebrow: projectsCopy.eyebrow,
     heading: projectsCopy.heading,
     lead: projectsCopy.lead,

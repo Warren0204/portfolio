@@ -2,9 +2,10 @@
 
 .image-frame {
   overflow: hidden;
-  border: var(--line-soft);
-  border-radius: var(--radius-md);
-  background: var(--surface);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+  box-shadow: var(--ring-elevated);
 }
 
 .image-frame__media {

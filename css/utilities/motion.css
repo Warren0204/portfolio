@@ -1,6 +1,6 @@
-/* Reduced motion neutralises all decorative motion, dialog transitions, hover
-   lifts, and active press scales. JavaScript checks the same preference at the
-   source in js/core/motion.js. */
+/* Nuanced reduced motion: strip spatial movement, parallax, scale pops, blur
+   filters, and auto-marquee travel while preserving calm 150ms opacity and
+   colour dissolves so interactive state changes still read cleanly. */
 
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -10,37 +10,71 @@
     animation-iteration-count: 1 !important;
     animation-delay: 0.001ms !important;
     scroll-behavior: auto !important;
-    transition-delay: 0.001ms !important;
-    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
   }
 
   .modal-sheet,
-  .modal-sheet::backdrop,
+  .modal-sheet[open],
   .cv-viewer,
-  .cv-viewer::backdrop {
-    transition: none !important;
+  .cv-viewer[open] {
     transform: none !important;
+    transition:
+      opacity var(--dur-micro) ease,
+      overlay var(--dur-micro) allow-discrete,
+      display var(--dur-micro) allow-discrete !important;
+  }
+
+  .modal-sheet::backdrop,
+  .modal-sheet[open]::backdrop,
+  .cv-viewer::backdrop,
+  .cv-viewer[open]::backdrop {
+    transition:
+      opacity var(--dur-micro) ease,
+      overlay var(--dur-micro) allow-discrete,
+      display var(--dur-micro) allow-discrete !important;
+  }
+
+  @starting-style {
+    .modal-sheet[open],
+    .cv-viewer[open] {
+      opacity: 0;
+      transform: none;
+    }
   }
 
   .card:hover,
   .card:focus-visible,
+  .card--track-selected,
   .certificate__thumb:hover,
   .certificate__thumb:focus-visible,
-  .button--primary:hover,
-  .project-spotlight__tile:hover,
-  .project-spotlight__tile:focus-visible,
-  .experience-overview__item:hover,
-  .experience-overview__item:focus-visible,
+  .button:hover,
   .button:active,
   .card--interactive:active,
   .tabs__tab:active,
   .contact-booking__pill:active,
   .certificate__thumb:active,
-  .project-spotlight__tile:active,
-  .experience-overview__item:active,
   .cert-pill:active,
   .cert-modal__zoom:active,
-  .nda-pill:active {
+  .modal-sheet__close:active,
+  .nda-pill:active,
+  .diagram__replay:active,
+  .chip--stack:active,
+  .project-preview__cta:active {
     transform: none;
+  }
+
+  .tabs--animated .tabs__thumb,
+  .header__theme-thumb,
+  .nda-pill__chevron,
+  .track__chevron,
+  .track-tree__spine-lit,
+  .track-tree__stub-lit,
+  .track-tree__drop-lit,
+  .track-tree__drop-cap {
+    transition: none;
+  }
+
+  .tab-bar__icon {
+    transition: background-color var(--dur-micro) ease;
   }
 }

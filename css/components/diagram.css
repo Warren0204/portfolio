@@ -1,17 +1,77 @@
 /* Process diagrams rendered on an elevated --surface-0 dot-grid blueprint
-   canvas with scroll-driven edge-fade masks on narrow viewports. */
+   canvas with scroll-driven edge-fade masks, subtle Replay flow action, and
+   cross-highlight link states synced with the tech stack strip below. */
 
 .diagram {
-  margin-top: var(--space-6);
-  padding-top: var(--space-5);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
   border-top: var(--line-soft);
 }
 
 .diagram__head {
-  max-width: 64ch;
+  width: 100%;
+}
+
+.diagram__head-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.diagram__replay {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: var(--ring-surface);
+  transition:
+    background-color var(--dur-micro) var(--ease-out-expo),
+    color var(--dur-micro) var(--ease-out-expo),
+    box-shadow var(--dur-micro) var(--ease-out-expo),
+    transform var(--dur-micro) var(--ease-out-expo);
+}
+
+.diagram__replay .icon {
+  width: 13px;
+  height: 13px;
+}
+
+.diagram__replay:focus-visible {
+  background: rgba(var(--accent-rgb), 0.1);
+  color: var(--text);
+  box-shadow: var(--ring-accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .diagram__replay:hover {
+    background: rgba(var(--accent-rgb), 0.1);
+    color: var(--text);
+    box-shadow: var(--ring-accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diagram__replay {
+    display: none;
+  }
 }
 
 .diagram__caption {
+  max-width: 64ch;
   margin-top: var(--space-2);
   color: var(--muted);
   font-size: 15px;
@@ -27,10 +87,10 @@
 .diagram__viewport {
   position: relative;
   overflow: hidden;
-  border: var(--line);
+  border: 0;
   border-radius: var(--radius-lg);
   background-color: var(--surface-0);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--ring-surface);
 }
 
 .diagram__viewport::before,
@@ -75,7 +135,7 @@
 }
 
 .diagram__hint {
-  margin-top: 10px;
+  margin-top: var(--space-2);
 }
 
 @media (width >= 1000px) {
@@ -96,10 +156,12 @@
   fill: none;
   stroke: var(--muted);
   stroke-width: 1.6;
+  transition: opacity var(--dur-ui) var(--ease-out-expo);
 }
 
 .diagram__arrows {
   fill: var(--muted);
+  transition: opacity var(--dur-ui) var(--ease-out-expo);
 }
 
 .diagram__edge-labels {
@@ -109,18 +171,63 @@
   stroke: var(--surface-0);
   stroke-linejoin: round;
   stroke-width: 4;
+  transition: opacity var(--dur-ui) var(--ease-out-expo);
+}
+
+.diagram__node {
+  transition: opacity var(--dur-ui) var(--ease-out-expo);
+}
+
+.diagram__node[data-tools] {
+  cursor: pointer;
+}
+
+.diagram__node[data-tools]:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 4px;
 }
 
 .diagram__shape {
   fill: var(--surface-1);
   stroke: rgba(var(--line-rgb), 0.22);
   stroke-width: 1.4;
+  transition:
+    fill var(--dur-micro) var(--ease-out-expo),
+    stroke var(--dur-micro) var(--ease-out-expo),
+    stroke-width var(--dur-micro) var(--ease-out-expo);
 }
 
 .diagram__shape--accent {
   fill: rgba(var(--accent-rgb), 0.1);
   stroke: rgba(var(--accent-rgb), 0.55);
   stroke-width: 1.6;
+}
+
+/* Cross-highlight focus state driven by stack pills or node focus/hover. */
+.diagram__svg--linked .diagram__node {
+  opacity: 0.52;
+}
+
+.diagram__svg--linked .diagram__edges,
+.diagram__svg--linked .diagram__arrows,
+.diagram__svg--linked .diagram__edge-labels {
+  opacity: 0.48;
+}
+
+.diagram__svg--linked .diagram__node--active {
+  opacity: 1;
+}
+
+.diagram__svg--linked .diagram__node--active .diagram__shape {
+  fill: rgba(var(--accent-rgb), 0.14);
+  stroke: var(--accent-ink);
+  stroke-width: 2;
+}
+
+.diagram__svg--linked .diagram__node--active .diagram__shape--accent {
+  fill: rgba(var(--accent-rgb), 0.2);
+  stroke: var(--accent-ink);
+  stroke-width: 2.2;
 }
 
 .diagram__text--title {

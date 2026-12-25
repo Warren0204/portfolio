@@ -61,7 +61,10 @@
 
 .header__link {
   position: relative;
-  padding: var(--space-2) var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-3);
   border-radius: var(--radius-sm);
   color: var(--muted);
   font-family: var(--font-mono);
@@ -70,11 +73,10 @@
   text-transform: uppercase;
   white-space: nowrap;
   transition:
-    background var(--duration-base),
-    color var(--duration-base);
+    background-color var(--dur-micro) var(--ease-out-expo),
+    color var(--dur-micro) var(--ease-out-expo);
 }
 
-.header__link:hover,
 .header__link:focus-visible {
   background: rgba(var(--accent-rgb), 0.12);
   color: var(--accent-ink);
@@ -87,7 +89,7 @@
 .header__link--current::after {
   position: absolute;
   right: var(--space-3);
-  bottom: 2px;
+  bottom: 6px;
   left: var(--space-3);
   height: 2px;
   border-radius: var(--radius-pill);
@@ -122,10 +124,11 @@
   gap: 8px;
   padding: var(--space-2);
   border-radius: var(--radius-sm);
-  transition: background var(--duration-base);
+  transition:
+    background-color var(--dur-micro) var(--ease-out-expo),
+    transform var(--dur-micro) var(--ease-out-expo);
 }
 
-.header__theme:hover,
 .header__theme:focus-visible {
   background: var(--surface-2);
 }
@@ -143,27 +146,28 @@
   flex: none;
   width: 36px;
   height: 20px;
-  border: 1px solid rgba(var(--line-rgb), 0.16);
   border-radius: var(--radius-pill);
-  background: var(--surface-2);
+  background: var(--seg-track);
+  box-shadow: var(--ring-track);
 }
 
 .header__theme-thumb {
   position: absolute;
-  top: 2px;
-  left: 2px;
+  top: 3px;
+  left: 3px;
   width: 14px;
   height: 14px;
   border-radius: 50%;
   background: var(--accent-ink);
-  transition: left var(--duration-base) var(--ease-out);
+  transform: translateX(0);
+  transition: transform var(--dur-ui) var(--ease-out-expo);
 }
 
 .header__theme[aria-checked='true'] .header__theme-thumb {
-  left: 18px;
+  transform: translateX(16px);
 }
 
-/* Subtle Linear-style availability pill inside a 44px-tall link target. */
+/* Tactile availability status pill inside a 44px-tall link target. */
 .header__availability {
   display: inline-flex;
   flex: none;
@@ -178,9 +182,9 @@
   display: inline-flex;
   align-items: center;
   padding: 5px 11px;
-  border: 1px solid rgba(var(--ok-rgb), 0.34);
+  border: 0;
   border-radius: var(--radius-pill);
-  background: rgba(var(--ok-rgb), 0.06);
+  background: rgba(var(--ok-rgb), 0.08);
   color: var(--ok-ink);
   font-family: var(--font-mono);
   font-size: var(--text-eyebrow);
@@ -188,15 +192,32 @@
   letter-spacing: 0.06em;
   line-height: 1.2;
   white-space: nowrap;
+  box-shadow: 0 0 0 1px rgba(var(--ok-rgb), 0.34);
   transition:
-    border-color var(--duration-base),
-    background var(--duration-base);
+    background-color var(--dur-micro) var(--ease-out-expo),
+    box-shadow var(--dur-micro) var(--ease-out-expo),
+    transform var(--dur-micro) var(--ease-out-expo);
 }
 
-.header__availability:hover .header__availability-pill,
 .header__availability:focus-visible .header__availability-pill {
-  border-color: rgba(var(--ok-rgb), 0.56);
-  background: rgba(var(--ok-rgb), 0.12);
+  background: rgba(var(--ok-rgb), 0.14);
+  box-shadow: 0 0 0 1px rgba(var(--ok-rgb), 0.56);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .header__link:hover {
+    background: rgba(var(--accent-rgb), 0.12);
+    color: var(--accent-ink);
+  }
+
+  .header__theme:hover {
+    background: var(--surface-2);
+  }
+
+  .header__availability:hover .header__availability-pill {
+    background: rgba(var(--ok-rgb), 0.14);
+    box-shadow: 0 0 0 1px rgba(var(--ok-rgb), 0.56);
+  }
 }
 
 .header__name--short {

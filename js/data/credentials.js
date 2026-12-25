@@ -172,7 +172,6 @@ export const tracks = Object.freeze([
 ]);
 
 export const credentialsCopy = Object.freeze({
-  index: '03',
   eyebrow: 'Credentials',
   heading: 'Credentials',
   lead: 'Verified certifications, academic foundation, four focused development tracks, and the core capabilities underneath them.',
@@ -182,10 +181,8 @@ export const credentialsCopy = Object.freeze({
     tracks: 'Tracks',
     skills: 'Skills',
   }),
-  overviewCertsEyebrow: 'Verified credentials',
   overviewCertsHeading: 'Certifications',
   overviewCertsCountSuffix: 'earned',
-  overviewEduEyebrow: 'Academic foundation',
   overviewEduHeading: 'Education',
   apexEyebrow: 'Where I am headed',
   apexStatement:

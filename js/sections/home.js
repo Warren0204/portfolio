@@ -1,10 +1,10 @@
-/* Home section: positioning intro, portrait (with >= 640px parallax guard),
-   2 CTAs, frameless KPI row, and 12-tool Core Stack marquee. */
+/* Home section: centered-portrait editorial triptych on desktop (>= 1024px),
+   centered-header two-column transition on tablet (640px-1023px), and centered
+   phone hero (< 640px), closed by the 12-tool Core Stack marquee. */
 
-import { el, on } from '../core/dom.js';
-import { BREAKPOINTS } from '../core/constants.js';
+import { el } from '../core/dom.js';
 import { createImageFrame } from '../components/imageFrame.js';
-import { parallax, revealNow } from '../core/animate.js';
+import { revealNow } from '../core/animate.js';
 import { profile } from '../data/profile.js';
 import { createActions, createHeadline, createStats, createToolsMarquee } from './homeIntro.js';
 
@@ -38,51 +38,30 @@ export function createHomeSection({ onNavigate }) {
   const element = el('div', { class: 'well home' }, [
     el('div', { class: 'home__hero' }, [
       el('div', { class: 'home__intro' }, [roleLine, headline.element]),
+      el('div', { class: 'home__body' }, [summary, actions.element]),
       el('div', { class: 'home__portrait' }, portrait),
-      el('div', { class: 'home__body' }, [summary, actions]),
+      stats.element,
     ]),
-    stats.element,
     tools,
   ]);
 
-  const desktopQuery = window.matchMedia(`(min-width: ${BREAKPOINTS.heroColumns}px)`);
-  let parallaxHandle = null;
-  let stopQuery = null;
   let reveals = [];
-  let armed = false;
-
-  function syncParallax(matches) {
-    if (parallaxHandle) {
-      parallaxHandle.destroy();
-      parallaxHandle = null;
-      portrait.style.removeProperty('transform');
-    }
-    if (armed && matches) {
-      parallaxHandle = parallax(portrait, 36);
-    }
-  }
 
   return {
     element,
 
     armReveal() {
-      armed = true;
       reveals = [
-        revealNow(headline.words, { y: 28, stagger: 0.032, duration: 0.65 }),
-        revealNow(roleLine, { delay: 0.08, y: 12 }),
-        revealNow([summary, actions], { delay: 0.28, stagger: 0.08 }),
-        revealNow(stats.items, { delay: 0.36, y: 18, stagger: 0.07 }),
-        revealNow(tools, { delay: 0.44, y: 14 }),
+        revealNow(headline.words, { y: 24, stagger: 0.03, duration: 0.6 }),
+        revealNow(roleLine, { delay: 0.06, y: 10 }),
+        revealNow([summary, actions.element], { delay: 0.24, stagger: 0.08 }),
+        revealNow(stats.items, { delay: 0.32, y: 16, stagger: 0.07 }),
+        revealNow(tools, { delay: 0.4, y: 12 }),
       ];
-
-      syncParallax(desktopQuery.matches);
-      stopQuery = on(desktopQuery, 'change', (event) => syncParallax(event.matches));
     },
 
     destroy() {
-      if (stopQuery) stopQuery();
-      if (parallaxHandle) parallaxHandle.destroy();
-      portrait.style.removeProperty('transform');
+      actions.destroy();
       reveals.forEach((reveal) => reveal.destroy());
     },
   };

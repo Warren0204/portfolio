@@ -73,6 +73,9 @@ const PATHS = Object.freeze({
   /* Magnifying glass with minus: resets document inspection view to 1x fit. */
   zoomOut:
     'M10.5 3a7.5 7.5 0 1 1 0 15a7.5 7.5 0 1 1 0-15Zm0 2a5.5 5.5 0 1 0 0 11a5.5 5.5 0 1 0 0-11ZM16 14.6l5 5-1.4 1.4-5-5 1.4-1.4ZM7.5 9.6h6v1.8h-6V9.6Z',
+
+  /* Circular arrow: replays an execution-order process diagram. */
+  replay: 'M12 5V2L7.5 6.2 12 10.4V7.2a4.8 4.8 0 1 1-4.65 6.02l-1.93.5A6.8 6.8 0 1 0 12 5Z',
 });
 
 /**

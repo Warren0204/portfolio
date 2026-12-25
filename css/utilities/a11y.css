@@ -44,3 +44,51 @@
   min-width: 44px;
   min-height: 44px;
 }
+
+/* Forced-colors fallback: restore explicit system borders on surfaces and
+   dialogs that rely on translucent box-shadow rings in standard themes. */
+@media (forced-colors: active) {
+  .card,
+  .chip,
+  .image-frame,
+  .button--outline,
+  .modal__dialog,
+  .modal-sheet,
+  .cv-viewer,
+  .tabs--segmented,
+  .tabs--equal,
+  .track-tree__apex,
+  .track-detail,
+  .diagram__viewport,
+  .diagram__replay,
+  .system-detail__stack,
+  .chip--stack,
+  .project-spotlight__stage,
+  .project-preview__schematic,
+  .project-preview__media,
+  .project-preview__cta,
+  .project-dialog__inset,
+  .project-dialog__surface-panel,
+  .project-dialog__stack-group,
+  .project-bento-visual,
+  .experience__role,
+  .cert-pill,
+  .nda-pill,
+  .availability,
+  .contact__form-card,
+  .contact__routes,
+  .contact-booking__pills,
+  .contact-booking__spec,
+  .header__availability-pill,
+  .modal-sheet__close,
+  .cert-modal__zoom {
+    border: 1px solid CanvasText;
+  }
+
+  .tabs__thumb,
+  .tabs__tab--selected,
+  .contact-booking__pill--selected,
+  .card--track-selected {
+    border: 2px solid Highlight;
+  }
+}

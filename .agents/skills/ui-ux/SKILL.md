@@ -20,30 +20,44 @@ custom properties, and `el()` DOM factories.
    `prefers-color-scheme`). Light mode lives on `:root` as the accessible fallback and alternate
    theme. Theme preference is written to `localStorage` (`nc-theme`) only on explicit toggle click.
 2. **AAA 7:1 ink contrast floor:** Every ink token in `css/base/tokens.css` clears 7:1 against its
-   surface in both themes (weakest text on the page is 6.8:1). Do not regress to 4.5:1 AA on small
-   tracked labels.
-3. **Strict four-hue token palette:** Neutral (`--bg`, `--surface`, `--raised`, `--text`, `--muted`,
-   `--line-rgb`), accent (`--accent-ink`, `--accent-ink-hover`, `--accent-rgb`), semantic success
-   (`--ok-ink`, `--ok-rgb` for production/earned states only), and validation error (`--error-ink`,
-   `--error-rgb` for form validation only). Never introduce ad-hoc hex values or a fifth hue.
-   `--brand-gradient` is limited to the scroll progress bar, portrait ring, and hero glow.
+   surface in both themes (>= 7.9:1 in dark). Never drop to 4.5:1 AA on small tracked labels, and
+   never desaturate or dim text ink (apply monochrome rest filters strictly to decorative logo
+   images).
+3. **Strict four-hue token palette & translucent layered surfaces:** Neutral (`--surface-0/1/2`,
+   `--seg-track/active`, `--text`, `--muted`, `--line-rgb`), accent (`--accent-ink`,
+   `--accent-ink-hover`, `--accent-rgb`), semantic success (`--ok-ink`, `--ok-rgb`), and validation
+   error (`--error-ink`, `--error-rgb`). Elevated cards, dialogs, segmented tracks, and pills use
+   translucent ring shadows (`--ring-surface`, `--ring-elevated`, `--ring-hover`, `--ring-sheet`,
+   `--ring-track`, `--ring-pill`, `--ring-accent`) with a dark-mode top specular inset edge
+   (`inset 0 1px 0 rgba(255, 255, 255, 0.06)`), using legacy `rgba(var(--*-rgb), alpha)` syntax and
+   restoring explicit system borders inside `@media (forced-colors: active)`. Limit
+   `--brand-gradient` strictly to the scroll progress bar and phone circular portrait ring; never
+   add ambient radial spotlight glows.
 4. **Two font families and 11px type floor:** `Sora` (600, 700; upright only, no italic) for
    display headings, wordmark, and `.display-tail`; `Hanken Grotesk` (400, 500, 600) for body
    (16px) and uppercase tracked labels (`.mono` / `.eyebrow`). Metric-matched local Arial fallbacks
-   sit behind both in `css/base/typography.css` to prevent CLS. Never go below `11px` except
+   sit behind both in `css/base/typography.css`. Never go below `11px` except
    `--text-eyebrow-compact: 10px` on `.identity-line` at `<= 360px`.
-5. **920px app-shell breakpoint (and short landscape touch screens):** Below `920px` (or
+5. **Editorial restraint & visual proof:** Avoid formulaic `01 /` numeric section prefixes,
+   redundant uppercase eyebrows repeating the `<h2>`, and decorative pill noise (reserve high-signal
+   pills for status/verification controls). Establish 3-second focal dominance above the fold,
+   vary visual distance across sibling project cards using strictly grounded data, and surface live
+   architectural proof (such as SVG blueprints and interactive surface stages) on first view.
+6. **920px app-shell breakpoint (and short landscape touch screens):** Below `920px` (or
    `(height < 470px)` on touch devices), the site shifts into an app shell: slim sticky header
-   (`56px`), bottom tab bar (`64px`, `56px` landscape) in thumb reach, bottom-sheet modals with a
-   grab handle, single-column phone hero (centred 132px circular portrait first), and full-width
-   stacked actions. Never use `position: fixed` on the header (sticky avoids scrollbar collision).
-6. **Vanilla `el()` factories and canonical components:** Build every DOM node with `el()` from
+   (`56px`), bottom tab bar (`64px`, `56px` landscape) in thumb reach, bottom-sheet dialogs with a
+   grab handle, single-column phone hero, and stacked actions. Keep the header `position: sticky`.
+7. **Physics-tuned motion & native pointer gating:** Use `--ease-out-expo: cubic-bezier(0.23, 1,
+0.32, 1)`, `--dur-exit: 140ms`, `--dur-micro: 150ms`, and `--dur-ui: 220ms`. Enforce zero
+   `transition: all`, zero UI micro-transitions over `300ms`, GPU-composited properties only
+   (`transform`, `opacity`, `filter`), and zero layout-property (`height`/`margin`/`padding`)
+   drawer animations. Gate `:hover` states natively inside `@media (hover: hover) and (pointer:
+fine)` while keeping `:focus-visible` outlines unobstructed. Apply `:active { transform:
+scale(0.97); }` press feedback to primary/outline buttons, pills, and interactive tiles.
+8. **Vanilla `el()` factories and canonical components:** Build every DOM node with `el()` from
    `js/core/dom.js` (zero `innerHTML`). Reuse canonical components (`createCard`, `createChip`,
-   `createBadge`, `createTabs`, `createModal`, `createIdentityLine`, `createIcon`) with modifiers
-   instead of duplicating near-identical markup.
-7. **4px spacing scale and three elevations:** Use `--space-1` through `--space-9`, `--radius-xs`
-   through `--radius-xl` (`--radius-pill` reserved for status strips and sticky closes), and
-   `--shadow-sm` / `--shadow-md` / `--shadow-lg`. Never invent off-scale paddings or extra shadows.
+   `createBadge`, `createTabs`, `createDialogModal`, `createIdentityLine`, `createIcon`) with
+   modifiers.
 
 ## Accessibility & Responsive Floors
 
@@ -51,16 +65,19 @@ custom properties, and `el()` DOM factories.
   `<article>`, `<button type="button">`, real `<a href>` links. Never use a clickable `<div>`.
 - **Touch targets >= 44x44px:** Use `.target` (`css/utilities/a11y.css`) or explicit `min-height: 44px`
   on every interactive control, tab, link row, and close button.
-- **Hover hygiene & safe areas:** Neutralize sticky tap-hover states under `@media (hover: none)` in
-  `css/utilities/touch.css`. Keep `css/utilities/safe-area.css` strictly last in `css/main.css` so
-  `env(safe-area-inset-*)` longhands outrank component padding shorthands.
-- **Keyboard & focus:** Visible focus rings on every interactive element, focus trapped inside
-  modals via `js/core/focusTrap.js`, `Escape` closes overlays and restores trigger focus.
+- **Hover hygiene, forced colors & safe areas:** Gate pointer hovers in `@media (hover: hover) and
+(pointer: fine)`, pair `border: 0` ring surfaces with `@media (forced-colors: active)` border
+  fallbacks, and keep `css/utilities/safe-area.css` strictly last in `css/main.css`.
+- **Keyboard & focus:** Keep `:focus-visible` outlines visible and separate from hover shadows,
+  trap focus inside dialogs via `js/core/focusTrap.js`, close overlays on `Escape` and restore
+  trigger focus, and omit `aria-pressed` on buttons whose visible label toggles (`Pause`/`Play`).
 - **External links:** Always include `target="_blank"`, `rel="noopener noreferrer"`, and an inline
   external glyph (`createIcon('external', 14, { inline: true })`). Underline links in running prose.
-- **Reduced motion & additive reveals:** Content must be 100% readable with JS disabled. Never set
-  initial `opacity: 0` in CSS for scroll reveals; let `js/core/animate.js` apply offsets only when
-  `prefers-reduced-motion` is not `reduce`.
+- **Nuanced reduced motion & additive reveals:** Content must be 100% readable with JS disabled.
+  Never set initial `opacity: 0` in CSS for scroll reveals. Under `prefers-reduced-motion: reduce`,
+  strip spatial travel, parallax, scale pops, blur filters, and auto-marquee playback while
+  retaining gentle `150ms` opacity/color dissolves and honoring explicit user-triggered marquee
+  Play opt-in.
 
 ## Contact Form UX (Three-Field Standard)
 
@@ -87,13 +104,16 @@ with lazy hCaptcha verification:
 ## Review Checklist (Run Before Marking UI Done)
 
 1. Verified in both dark (default) and light themes; every ink stays >= 7:1 contrast.
-2. Verified visually via `tools/serve.ps1` and `tools/shot.ps1` at phone (`320px`, `390px`),
-   landscape phone (`852x393`), tablet (`768px`), and desktop (`1280px`, `1440px`) with zero
-   horizontal overflow.
-3. All interactive elements clear 44px touch targets and complete cleanly with keyboard only.
-4. No CLS on font load or image load (`width`/`height` or `aspect-ratio` reserved on all media).
-5. Additive motion holds under `prefers-reduced-motion: reduce`, and animated states checked with
+2. Verified via headless Chrome CDP at `1440x900`, `1140x900`, `390x844`, and `320x568` plus
+   **200% zoom reflow** with zero horizontal overflow (`scrollWidth <= innerWidth`), zero clipped
+   labels, and zero colliding pills.
+3. **Rapid-click stress test passed:** rapidly switching segmented tabs and opening/closing dialogs
+   settles gliding thumbs cleanly, retains valid focus, produces zero duplicate embeds/iframes, and
+   leaves zero stuck states.
+4. All interactive elements clear 44px touch targets and complete cleanly with keyboard only.
+5. No CLS on font load or image load (`width`/`height` or `aspect-ratio` reserved on all media).
+6. Additive motion holds under `prefers-reduced-motion: reduce`, and animated states checked with
    CDP `Emulation.setEmulatedMedia` on Windows.
-6. `npm run lint`, `npm run format:check`, and `check-layers.mjs` report no new issues.
+7. `npm run lint`, `npm run format:check`, and `check-layers.mjs` exit 0 with zero new issues.
 
 For component-level interaction patterns, read [patterns.md](./references/patterns.md).

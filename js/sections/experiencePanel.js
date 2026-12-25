@@ -1,21 +1,20 @@
-/* Experience detail panels: 2-column Overview with recessed "Systems in
-   production" quick-jump card, and System detail panels with 1-line impact
-   header and blueprint SVG process diagrams. */
+/* Experience detail panels: compact persistent role overview band and system
+   detail panels placing the one-shot SVG blueprint and interactive full-color
+   tech stack strip immediately beneath the impact headline. */
 
 import { el } from '../core/dom.js';
 import { createBadge } from '../components/badge.js';
 import { createBulletList } from '../components/bulletList.js';
-import { createChip } from '../components/chip.js';
 import { createSectionEyebrow } from '../components/sectionEyebrow.js';
-import { padCount } from '../core/format.js';
 import { diagrams, experienceCopy } from '../data/experience.js';
 import { createDiagram } from './experienceDiagram.js';
+import { createExperienceStack } from './experienceStack.js';
 
 const { eyebrows } = experienceCopy;
 
-export function createOverviewPanel(role, { onSelectSystem }) {
-  const narrative = el('div', { class: 'experience-overview__narrative' }, [
-    el('p', { class: 'prose', text: role.summary }),
+export function createRoleOverview(role) {
+  return el('div', { class: 'experience__role-overview' }, [
+    el('p', { class: 'prose experience__role-summary', text: role.summary }),
     el('div', { class: 'experience__role-tags' }, [
       createSectionEyebrow({ text: eyebrows.role, tone: 'accent' }),
       el(
@@ -25,42 +24,15 @@ export function createOverviewPanel(role, { onSelectSystem }) {
       ),
     ]),
   ]);
-
-  const items = role.systems.map((system, index) =>
-    el(
-      'button',
-      {
-        class: 'experience-overview__item target',
-        attrs: { type: 'button' },
-        on: { click: () => onSelectSystem(system.id) },
-      },
-      [
-        el('span', { class: 'experience-overview__index', text: padCount(index + 1) }),
-        el('span', { class: 'experience-overview__copy' }, [
-          el('span', { class: 'experience-overview__name', text: system.title }),
-          el('span', { class: 'experience-overview__impact', text: system.impactHeadline }),
-        ]),
-        el('span', {
-          class: 'experience-overview__arrow',
-          text: '→',
-          attrs: { 'aria-hidden': 'true' },
-        }),
-      ]
-    )
-  );
-
-  const quickCard = el('div', { class: 'experience-overview__systems' }, [
-    createSectionEyebrow({ text: experienceCopy.systemsQuickTitle, tone: 'accent' }),
-    el('div', { class: 'experience-overview__list' }, items),
-    el('p', { class: 'experience-overview__meta', text: experienceCopy.systemsQuickMeta }),
-  ]);
-
-  return el('div', { class: 'experience-overview' }, [narrative, quickCard]);
 }
 
-export function createSystemPanel(system, position) {
+export function createSystemPanel(system, position, { animateEntry = false } = {}) {
   const diagram = system.diagram
-    ? createDiagram(diagrams[system.diagram], system.diagramCaption)
+    ? createDiagram(diagrams[system.diagram], system.diagramCaption, { immediate: animateEntry })
+    : null;
+
+  const stack = system.stack?.length
+    ? createExperienceStack({ tools: system.stack, diagram, animateEntry })
     : null;
 
   const children = [
@@ -75,7 +47,13 @@ export function createSystemPanel(system, position) {
         : null,
       el('p', { class: 'system-detail__role', text: system.role }),
     ]),
+  ];
 
+  /* Surface the SVG blueprint and interactive tech stack strip together first. */
+  if (diagram) children.push(diagram.element);
+  if (stack) children.push(stack.element);
+
+  children.push(
     el('div', { class: 'system-detail__grid' }, [
       el('div', { class: 'system-detail__column' }, [
         createSectionEyebrow({ text: eyebrows.problem }),
@@ -86,15 +64,9 @@ export function createSystemPanel(system, position) {
       el('div', { class: 'system-detail__column' }, [
         createSectionEyebrow({ text: eyebrows.built }),
         createBulletList({ items: system.built }),
-        createSectionEyebrow({ text: eyebrows.stack }),
-        el(
-          'div',
-          { class: 'chip-row' },
-          system.stack.map((tool) => createChip({ label: tool }))
-        ),
       ]),
-    ]),
-  ];
+    ])
+  );
 
   if (system.notes) {
     children.push(
@@ -105,8 +77,6 @@ export function createSystemPanel(system, position) {
     );
   }
 
-  if (diagram) children.push(diagram.element);
-
   children.push(
     el('div', { class: 'system-detail__status' }, [
       createSectionEyebrow({ text: eyebrows.status }),
@@ -114,5 +84,11 @@ export function createSystemPanel(system, position) {
     ])
   );
 
-  return { element: el('div', { class: 'system-detail' }, children), diagram };
+  return {
+    element: el('div', { class: 'system-detail' }, children),
+    destroy() {
+      stack?.destroy();
+      diagram?.destroy();
+    },
+  };
 }

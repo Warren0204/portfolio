@@ -22,7 +22,7 @@ body {
   padding-bottom: var(--tab-bar-space);
 }
 
-/* Asymmetric chapter rhythm: tight 30px top padding so nav jumps land flush
+/* Asymmetric chapter rhythm: tight 32px top padding so nav jumps land flush
    below the sticky header with zero dead top gap, generous bottom breathing
    room separating sections cleanly. */
 .page-section {
@@ -42,20 +42,11 @@ body {
   content: '';
 }
 
-/* Home opening band with subtle top radial spotlight. */
+/* Home opening band with restrained architectural pacing. */
 #home {
   position: relative;
-  padding-top: clamp(32px, 4.5vw, 56px);
-  padding-bottom: clamp(44px, 6vw, 72px);
-}
-
-#home::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: var(--spotlight-hero);
-  content: '';
-  pointer-events: none;
+  padding-top: clamp(24px, 3.6vw, 44px);
+  padding-bottom: clamp(40px, 5.2vw, 64px);
 }
 
 #contact {
@@ -80,8 +71,14 @@ body {
      (.stage already reserves it), eliminating mobile bottom void. */
   #home {
     min-height: 0;
-    padding-top: var(--space-5);
-    padding-bottom: var(--space-7);
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-6);
+  }
+
+  /* .stage already reserves --tab-bar-space below 920px, so Contact only needs
+     compact breathing room above the fixed bottom tab bar. */
+  #contact {
+    padding-bottom: var(--space-6);
   }
 }
 

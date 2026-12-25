@@ -1,35 +1,12 @@
-/* Opening of a page section with numbered index (01 / PROJECTS .. 04 / CONTACT). */
+/* Opening of a page section: architectural typographic hierarchy without
+   formulaic numeric prefixes or decorative hairlines. */
 
 .section-head {
   max-width: 64ch;
 }
 
-.section-head__eyebrow {
-  display: flex;
-  gap: var(--space-2);
-  align-items: center;
-}
-
-.section-head__index {
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.section-head__sep {
-  color: var(--muted);
-  opacity: 0.65;
-}
-
-.section-head__eyebrow::after {
-  width: clamp(24px, 4.5vw, 48px);
-  height: 1px;
-  margin-left: var(--space-2);
-  background: rgba(var(--accent-rgb), 0.42);
-  content: '';
-}
-
-.section-head__heading {
-  margin-top: var(--space-3);
+.section-head__eyebrow + .section-head__heading {
+  margin-top: var(--space-2);
 }
 
 .section-head__lead {

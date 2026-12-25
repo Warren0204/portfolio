@@ -1,26 +1,11 @@
-/* Draws a process diagram from its data spec. SVG needs its own namespaced
-   builder — el() from core/dom.js creates HTML elements, which the renderer
-   would accept and then never paint.
-
-   Three diagrams now share one page, so nothing here may use a fixed id. The
-   title and the description are suffixed per instance; duplicated ids would
-   point every diagram's aria-labelledby at whichever copy the browser happened
-   to parse first.
-
-   Arrowheads are drawn as their own paths rather than as an SVG `marker`. A
-   marker is painted whole the instant its host line exists, and the connectors
-   are revealed by animating stroke-dashoffset — so a marker-based arrow would
-   hang in empty space for the whole length of the draw, ahead of a line that
-   has not arrived yet. Owning the arrowhead means it can fade in when its
-   connector actually reaches it. */
+/* Draws a process diagram from its data spec using SVG-namespaced DOM nodes.
+   Instance-prefixed title/desc IDs keep aria-labelledby unique across systems.
+   Arrowheads are standalone paths (not markers) so they fade in right as each
+   connector arrives, and nodes carry data-tools attributes for cross-highlight. */
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
-
-/* Arrowhead pointing along +x with its tip at the origin, so one path can be
-   translated to any endpoint and rotated to any heading. */
 const ARROWHEAD_PATH = 'M0 0 L-9.5 -5 L-9.5 5 z';
 
-/* Vertical offsets for a node's stacked text lines, keyed by line count. */
 const LINE_OFFSETS = Object.freeze({
   1: [0],
   2: [-10, 13],
@@ -47,14 +32,10 @@ function text(content, attrs) {
   return node;
 }
 
-/* The last segment of an edge, which is what the arrowhead has to align with.
-   A polyline turns corners, so its heading is the heading of its final leg,
-   not the straight line from its first point to its last. */
 function finalSegment(edge) {
   if (edge.type === 'line') {
     return { fromX: edge.x1, fromY: edge.y1, toX: edge.x2, toY: edge.y2 };
   }
-
   const points = edge.points
     .trim()
     .split(/\s+/)
@@ -94,7 +75,6 @@ function createNodeLines(node, centreX, centreY) {
   );
 }
 
-/* The numbered flow badge, pinned to the shape's leading corner. */
 function createStepBadge(node) {
   const x = node.shape === 'circle' ? node.cx : node.x;
   const y = node.shape === 'circle' ? node.cy : node.y;
@@ -125,7 +105,15 @@ function createNode(node) {
         class: 'diagram__shape',
       });
 
-  return svg('g', { class: 'diagram__node' }, [
+  const attrs = { class: 'diagram__node' };
+  if (node.tools?.length) {
+    attrs['data-tools'] = node.tools.join('|');
+    attrs.tabindex = '0';
+    const summary = node.lines.map((line) => line.text).join(', ');
+    attrs['aria-label'] = `${summary} (${node.tools.join(', ')})`;
+  }
+
+  return svg('g', attrs, [
     shape,
     ...createNodeLines(node, centreX, centreY),
     ...(node.step ? createStepBadge(node) : []),
@@ -140,9 +128,7 @@ function createNode(node) {
  *   arrows: SVGElement[],
  *   nodes: SVGElement[],
  *   labels: SVGElement[]
- * }} The parts are handed back individually, index-aligned with the spec's own
- *   arrays, so the animation can drive them in flow order without re-querying
- *   the DOM or knowing anything about the markup.
+ * }}
  */
 export function createDiagramSvg(spec) {
   instanceCount += 1;
@@ -153,7 +139,6 @@ export function createDiagramSvg(spec) {
   const title = svg('title', { id: titleId });
   title.textContent = spec.title;
 
-  // The long description is what a screen reader reads instead of the picture.
   const description = svg('desc', { id: descId });
   description.textContent = spec.description;
 

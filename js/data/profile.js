@@ -76,7 +76,6 @@ export const profile = Object.freeze({
   }),
 
   contact: Object.freeze({
-    index: '04',
     eyebrow: 'Contact',
     heading: 'Let’s talk',
     body: 'I am open to roles across Microsoft Power Platform and automation development, data analytics and engineering, and IT project coordination. Whether you are hiring for a remote, hybrid, or onsite team, or want to talk through a system or workflow you are trying to improve, feel free to reach out.',
