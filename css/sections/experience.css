@@ -459,19 +459,24 @@
     transform var(--dur-micro) var(--ease-out-expo);
 }
 
-.chip--stack:focus-visible,
-.chip--stack-active {
-  background: rgba(var(--accent-rgb), 0.12);
+.chip--stack:focus-visible {
+  background: var(--surface-2);
   color: var(--text);
-  box-shadow: var(--ring-accent);
+  box-shadow: var(--ring-elevated);
 }
 
 @media (hover: hover) and (pointer: fine) {
   :where(html:not(.is-scrolling)) .chip--stack:hover {
-    background: rgba(var(--accent-rgb), 0.12);
+    background: var(--surface-2);
     color: var(--text);
-    box-shadow: var(--ring-accent);
+    box-shadow: var(--ring-elevated);
   }
+}
+
+.chip--stack.chip--stack-active {
+  background: var(--surface-1);
+  color: var(--accent-ink);
+  box-shadow: var(--ring-accent);
 }
 
 /* 2x2 architectural reading grid beneath the blueprint cockpit. */
@@ -583,14 +588,12 @@
   box-shadow: var(--ring-surface);
   cursor: pointer;
   transition:
-    background-color var(--dur-micro) var(--ease-out-expo),
     box-shadow var(--dur-micro) var(--ease-out-expo),
     transform var(--dur-micro) var(--ease-out-expo);
 }
 
 .system-detail__pager-btn:focus-visible {
-  background: rgba(var(--accent-rgb), 0.08);
-  box-shadow: var(--ring-accent);
+  box-shadow: var(--ring-elevated);
 }
 
 .system-detail__pager-dir {
@@ -649,8 +652,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   :where(html:not(.is-scrolling)) .system-detail__pager-btn:hover {
-    background: rgba(var(--accent-rgb), 0.08);
-    box-shadow: var(--ring-accent);
+    box-shadow: var(--ring-elevated);
   }
 
   :where(html:not(.is-scrolling)) .system-detail__pager-btn:hover .system-detail__pager-dir {

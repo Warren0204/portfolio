@@ -25,16 +25,15 @@
   box-shadow: var(--ring-surface);
   transition:
     color var(--dur-micro) var(--ease-out-expo),
-    background-color var(--dur-micro) var(--ease-out-expo),
     box-shadow var(--dur-micro) var(--ease-out-expo),
     transform var(--dur-micro) var(--ease-out-expo);
 }
 
 .tabs__tab--selected {
-  background: rgba(var(--accent-rgb), 0.08);
-  color: var(--accent-ink);
+  background: var(--surface-2);
+  color: var(--text);
   font-weight: 600;
-  box-shadow: var(--ring-accent);
+  box-shadow: var(--ring-elevated);
 }
 
 /* Recessed segmented track containers. */
@@ -96,6 +95,9 @@
   background: transparent;
   color: var(--muted);
   box-shadow: none;
+  transition:
+    color var(--dur-micro) var(--ease-out-expo),
+    transform var(--dur-micro) var(--ease-out-expo);
 }
 
 .tabs--segmented .tabs__tab {
@@ -129,12 +131,14 @@
 
 @media (hover: hover) and (pointer: fine) {
   :where(html:not(.is-scrolling)) .tabs__tab:hover {
+    background: var(--surface-2);
     color: var(--text);
-    box-shadow: var(--ring-accent);
+    box-shadow: var(--ring-elevated);
   }
 
   :where(html:not(.is-scrolling)) .tabs--segmented .tabs__tab:hover,
   :where(html:not(.is-scrolling)) .tabs--equal .tabs__tab:hover {
+    background: transparent;
     color: var(--text);
     box-shadow: none;
   }

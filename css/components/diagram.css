@@ -58,23 +58,35 @@
 }
 
 .diagram__action--clear .diagram__action-pill {
-  background: rgba(var(--accent-rgb), 0.12);
+  background: var(--surface-1);
   color: var(--accent-ink);
   font-weight: 600;
   box-shadow: var(--ring-accent);
 }
 
 .diagram__action:focus-visible .diagram__action-pill {
-  background: rgba(var(--accent-rgb), 0.14);
+  background: var(--surface-2);
   color: var(--text);
-  box-shadow: var(--ring-accent);
+  box-shadow: var(--ring-elevated);
+}
+
+.diagram__action--clear:focus-visible .diagram__action-pill {
+  background: var(--surface-2);
+  color: var(--accent-ink);
+  box-shadow: var(--ring-hover);
 }
 
 @media (hover: hover) and (pointer: fine) {
   :where(html:not(.is-scrolling)) .diagram__action:hover .diagram__action-pill {
-    background: rgba(var(--accent-rgb), 0.14);
+    background: var(--surface-2);
     color: var(--text);
-    box-shadow: var(--ring-accent);
+    box-shadow: var(--ring-elevated);
+  }
+
+  :where(html:not(.is-scrolling)) .diagram__action--clear:hover .diagram__action-pill {
+    background: var(--surface-2);
+    color: var(--accent-ink);
+    box-shadow: var(--ring-hover);
   }
 }
 

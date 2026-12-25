@@ -17,20 +17,20 @@
 
 :root {
   /* Three surface tiers (light) aliased to legacy names. */
-  --surface-0: #f5f7fa;
+  --surface-0: #f7f7f8;
   --surface-1: #fff;
-  --surface-2: #eaeff6;
+  --surface-2: #f2f2f3;
   --bg: var(--surface-0);
   --surface: var(--surface-1);
   --raised: var(--surface-2);
 
   /* Recessed segmented-control track and elevated active pill. */
-  --seg-track: #e6ecf4;
+  --seg-track: #f3f3f4;
   --seg-active: #fff;
 
   /* Text and working inks (all >= 7.0:1 AAA across every surface tier). */
-  --text: #0d131c;
-  --muted: #3b485c;
+  --text: #111113;
+  --muted: #48484d;
   --accent-ink: #14499e;
   --accent-ink-hover: #0d367a;
   --on-accent: #fff;
@@ -42,7 +42,7 @@
   --error-ink: #941d17;
 
   /* Channel triplets for hairline borders and tints. */
-  --line-rgb: 13, 19, 28;
+  --line-rgb: 24, 24, 27;
   --accent-rgb: 20, 73, 158;
   --ok-rgb: 8, 89, 64;
   --error-rgb: 148, 29, 23;
@@ -71,10 +71,10 @@
   /* Scrims: --modal-scrim stays untouched for .certificate__hint and lightbox;
      --sheet-scrim backs the native <dialog class="modal-sheet">. */
   --modal-scrim: rgba(3, 10, 20, 0.62);
-  --sheet-scrim: rgba(13, 19, 28, 0.46);
+  --sheet-scrim: rgba(var(--line-rgb), 0.46);
 
   /* Translucent sticky header and bottom tab bar ground. */
-  --header-bg: rgba(245, 247, 250, 0.92);
+  --header-bg: rgba(247, 247, 248, 0.92);
   --header-border-rest: rgba(var(--line-rgb), 0.05);
   --header-border-scrolled: rgba(var(--line-rgb), 0.13);
   --header-shadow-scrolled:

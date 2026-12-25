@@ -21,8 +21,8 @@
   padding: var(--space-3) var(--space-4);
   border: 0;
   border-radius: var(--radius-lg);
-  background: rgba(var(--ok-rgb), 0.08);
-  box-shadow: 0 0 0 1px rgba(var(--ok-rgb), 0.34);
+  background: var(--surface-1);
+  box-shadow: var(--ring-surface);
 }
 
 .availability__status {
@@ -149,7 +149,6 @@
   white-space: nowrap;
   transition:
     color var(--dur-micro) var(--ease-out-expo),
-    background-color var(--dur-micro) var(--ease-out-expo),
     box-shadow var(--dur-micro) var(--ease-out-expo),
     transform var(--dur-micro) var(--ease-out-expo);
 }
@@ -398,22 +397,20 @@
   border: 0;
   border-radius: var(--radius-lg);
   color: var(--text);
-  transition:
-    background-color var(--dur-micro) var(--ease-out-expo),
-    box-shadow var(--dur-micro) var(--ease-out-expo);
+  transition: box-shadow var(--dur-micro) var(--ease-out-expo);
 }
 
 a.route:focus-visible {
-  background: rgba(var(--accent-rgb), 0.08);
+  background: var(--surface-2);
   color: var(--text);
-  box-shadow: var(--ring-accent);
+  box-shadow: var(--ring-elevated);
 }
 
 @media (hover: hover) and (pointer: fine) {
   :where(html:not(.is-scrolling)) a.route:hover {
-    background: rgba(var(--accent-rgb), 0.08);
+    background: var(--surface-2);
     color: var(--text);
-    box-shadow: var(--ring-accent);
+    box-shadow: var(--ring-elevated);
   }
 }
 

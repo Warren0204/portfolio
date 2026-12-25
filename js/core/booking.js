@@ -24,7 +24,7 @@ const CSS_VARS_PER_THEME = Object.freeze({
   light: Object.freeze({
     'cal-bg': '#ffffff',
     'cal-bg-muted': '#ffffff',
-    'cal-bg-emphasis': '#eaeff6',
+    'cal-bg-emphasis': '#f2f2f3',
     'cal-brand': '#14499e',
     'cal-brand-emphasis': '#0d367a',
     'cal-brand-text': '#ffffff',
