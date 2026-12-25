@@ -53,7 +53,7 @@
   display: inline-flex;
   flex-wrap: nowrap;
   max-width: 100%;
-  overflow-x: auto;
+  overflow: auto hidden;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }

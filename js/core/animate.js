@@ -6,7 +6,7 @@ import { gsap, ScrollTrigger } from '../vendor/gsap.js';
 import { prefersReducedMotion } from './motion.js';
 
 gsap.registerPlugin(ScrollTrigger);
-
+ScrollTrigger.config({ ignoreMobileResize: true });
 if (document.readyState !== 'complete') {
   window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 }

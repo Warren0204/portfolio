@@ -71,9 +71,7 @@ export function createContactForm() {
     text: copy.submit,
     attrs: { type: 'submit' },
   });
-
   const actions = el('div', { class: 'contact-form__actions' }, [captchaSlot, submit]);
-
   /* One live region for the whole form. Announcing per-field errors here as
      well as beside the control would read every message twice. */
   const status = el('p', {
@@ -115,6 +113,7 @@ export function createContactForm() {
   function drawCaptcha() {
     if (destroyed) return Promise.resolve();
     captchaActive = true;
+    captchaSlot.hidden = false;
     if (rendering) return Promise.resolve();
 
     // hCaptcha refuses to render into a container that already holds a widget,
@@ -148,6 +147,7 @@ export function createContactForm() {
         widgetId = null;
         renderedTheme = null;
         captchaActive = false;
+        captchaSlot.hidden = true;
         captchaSlot.replaceChildren();
       });
   }
@@ -169,8 +169,8 @@ export function createContactForm() {
       { rootMargin: '400px 0px' }
     );
 
-    /* Observe the visible actions row rather than captchaSlot itself, because
-       .contact-form__captcha:empty is display:none and never intersects. */
+    /* Observe the visible actions row so the widget loads ahead of scroll
+       while .contact-form__captcha keeps its reserved height before mount. */
     watcher.observe(actions);
   }
 

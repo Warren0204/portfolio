@@ -156,7 +156,7 @@
 .home__tools-track {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 46s linear infinite;
+  animation: marquee-scroll 42s linear infinite;
   will-change: transform;
 }
 
@@ -172,8 +172,7 @@
   padding-right: var(--space-2);
 }
 
-/* De-emphasize vendor logos strictly on .chip__logo while keeping chip text
-   at full AAA contrast (>= 7.0:1). */
+/* Full-color vendor logos paired with AAA chip labels (>= 7.0:1). */
 .home__tools-viewport .chip {
   padding: 4px 10px 4px 5px;
   border-radius: var(--radius-md);
@@ -189,16 +188,6 @@
 .home__tools-viewport .chip__logo {
   width: 18px;
   height: 18px;
-  filter: grayscale(1) contrast(0.95);
-  opacity: 0.72;
-  transition:
-    filter var(--dur-ui) var(--ease-out-expo),
-    opacity var(--dur-ui) var(--ease-out-expo);
-}
-
-.home__tools-section:focus-within .home__tools-viewport .chip__logo {
-  filter: none;
-  opacity: 1;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -210,11 +199,6 @@
     background: var(--surface-1);
     color: var(--text);
     box-shadow: var(--ring-surface);
-  }
-
-  .home__tools-viewport .chip:hover .chip__logo {
-    filter: none;
-    opacity: 1;
   }
 }
 

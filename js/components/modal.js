@@ -110,7 +110,9 @@ export function createDialogModal(opts) {
     trap?.release();
     trap = null;
     document.body.classList.remove('is-modal-open');
-    if (trigger instanceof HTMLElement && document.contains(trigger)) trigger.focus();
+    if (trigger instanceof HTMLElement && document.contains(trigger)) {
+      trigger.focus({ preventScroll: true });
+    }
     trigger = null;
     if (wasOpen) onClose?.();
   }
@@ -130,8 +132,8 @@ export function createDialogModal(opts) {
       if (!dialog.open) dialog.showModal();
       trap?.release();
       trap = trapFocus(dialog);
-      if (initialFocus instanceof HTMLElement) initialFocus.focus();
-      else closeButton.focus();
+      if (initialFocus instanceof HTMLElement) initialFocus.focus({ preventScroll: true });
+      else closeButton.focus({ preventScroll: true });
     },
     close,
     destroy() {

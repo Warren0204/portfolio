@@ -50,13 +50,13 @@ export function trapFocus(container) {
   });
 
   const initial = focusableWithin(container)[0] || container;
-  initial.focus();
+  initial.focus({ preventScroll: true });
 
   return {
     release() {
       stopKeydown();
       if (previouslyFocused instanceof HTMLElement && document.contains(previouslyFocused)) {
-        previouslyFocused.focus();
+        previouslyFocused.focus({ preventScroll: true });
       }
     },
   };

@@ -83,6 +83,12 @@ index fragments as separate pages.
 fact:
 
 - a nav click, a deep link, or the back button **scrolls** to that section
+  using a cancellable `requestAnimationFrame` ease-out loop (writing
+  `behavior: 'instant'` per frame so Chromium never locks a compositor smooth
+  scroll); any `wheel`, `touchstart`, `pointerdown`, or scroll-key input cancels
+  it immediately and re-syncs the active chapter to the viewport midpoint.
+  `restoreInitialPosition()` jumps instantly and yields if the visitor already
+  scrolled during the preloader.
 - scrolling past a section **rewrites the hash** to name it, with
   `replaceState`, so scrolling the whole page once does not cost the visitor
   five presses of Back to leave
@@ -152,7 +158,8 @@ into imports.
   above narrative + CTAs on the left, framed portrait centered, and a vertical
   frameless KPI ledger on the right), transitioning to a centered-header
   two-column layout (`640px-1023px`) and a compact centered circular-portrait
-  hero (`< 640px`), closed by the 12-tool Core Stack marquee.
+  hero (`< 640px`), closed by the full-color 12-tool Core Stack marquee (42s
+  loop).
 - **Projects (`js/sections/projects*.js`):**
   - The TranspiraFund flagship spotlight pairs outcome specs with an interactive
     4-surface Live Surface Preview Stage (`projectsPreview.js`,
@@ -349,9 +356,11 @@ silently swallowing a message.
 
 `js/core/captcha.js` loads hCaptcha on demand (`?render=explicit`) when
 `.contact-form__actions` approaches the viewport (`IntersectionObserver`,
-`400px` margin), fails open to server-side validation if blocked, and exposes
-`removeCaptcha()` so `contactForm.js` can cleanly tear down and re-render the
-widget whenever `html[data-theme]` toggles between dark and light.
+`400px` margin), reserving `.contact-form__captcha`'s exact height (`78px`,
+`64px` at `< 380px`) pre-mount to avoid mid-scroll layout shifts and collapsing
+via `[hidden]` if blocked or offline. It fails open to server-side validation
+and exposes `removeCaptcha()` so `contactForm.js` can cleanly tear down and
+re-render the widget whenever `html[data-theme]` toggles between dark and light.
 
 ### Cal.com booking flow (`js/core/booking.js`, `js/sections/contactBooking.js`, `js/sections/contactBookingDialog.js`)
 

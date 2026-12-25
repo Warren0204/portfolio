@@ -176,6 +176,7 @@
   display: flex;
   width: 100%;
   overflow: visible;
+  scroll-snap-type: none;
 }
 
 .project-spotlight__stage .tabs--segmented .tabs__tab,

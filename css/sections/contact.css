@@ -340,17 +340,21 @@
   max-width: 100%;
   min-height: 78px;
   border-radius: var(--radius-md);
+  background: transparent;
+}
+
+.contact-form__captcha:not(:empty) {
   background: var(--surface-0);
+}
+
+.contact-form__captcha[hidden] {
+  display: none;
 }
 
 .contact-form__captcha iframe {
   display: block;
   flex: none;
   color-scheme: light;
-}
-
-.contact-form__captcha:empty {
-  display: none;
 }
 
 @media (width < 380px) {

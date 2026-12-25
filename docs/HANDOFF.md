@@ -11,7 +11,7 @@ vendored runtime dependency (GSAP). The source is what gets deployed.
 
 - **Live:** <https://portfolio-beta-coral-24.vercel.app>
 - **Repo:** `github.com/Warren0204/portfolio`, branch `ui-craft-overhaul` (production deploys from `main`)
-- **Latest verified checkpoint:** `ui-craft-overhaul` (`c0bc077` plus unstaged final polish pass: scroll-artifact fixes, single-CTA TranspiraFund executive overlay, integrated Experience cockpit toolbar, and docs sync)
+- **Latest verified checkpoint:** `ui-craft-overhaul` (`7f1341c` plus unstaged scroll-smoothness fix and full-color 42s Core Stack logos)
 
 ## Setting up on a new machine
 
@@ -390,7 +390,7 @@ tablet, and phone viewports:
   secondary Bento cards with Telemetry Instrument and Editorial Folio visual
   plates (`projectsCardVisual.js`), and docked the Experience `Built with` bar
   into a single-screen desktop blueprint cockpit (`>= 920px`).
-- **Final forensic bug scan, executive case study, and cockpit polish (unstaged):**
+- **Final forensic bug scan, executive case study, and cockpit polish (`7f1341c`):**
   Eliminated scroll sky-blue/autofill/flash artifacts by adding
   `createScrollHoverGuard()` in `js/core/motion.js` (suppressing synthetic
   `mouseenter` strobing during scroll without ever dropping an explicit pinned
@@ -405,6 +405,18 @@ tablet, and phone viewports:
   Experience `Replay flow` / `Clear highlight` control inside the docked
   `Built with` toolbar beside left-aligned viewer instructions, and synced
   `docs/ARCHITECTURE.md` and `docs/HANDOFF.md`.
+- **Mouse-wheel scroll smoothness and full-color Core Stack logos (unstaged on `7f1341c`):**
+  Replaced native uninterruptible smooth scrolling in `js/core/router.js` with a
+  clamped, cancellable `requestAnimationFrame` scroller that cancels on Tick 0
+  for `wheel`/`touchstart`/`pointerdown`/scroll-key input and guards
+  `restoreInitialPosition()` against early scrolling during the preloader.
+  Added `ScrollTrigger.config({ ignoreMobileResize: true })` in
+  `js/core/animate.js`, reserved `.contact-form__captcha`'s pre-mount height
+  (`78px`, `64px` at `< 380px`) with explicit `[hidden]` fail-open collapse,
+  removed implicit `overflow-y: auto` and desktop `scroll-snap-type` from
+  `.diagram__scroll` and `.tabs--segmented`, added `{ preventScroll: true }` to
+  dialog focus open/close transitions, and restored full-color Core Stack logos
+  at rest on the `42s` marquee in `css/sections/home.css`.
 
 ### The log so far
 

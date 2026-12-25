@@ -82,7 +82,7 @@ export function createCvViewer({ mount = document.body } = {}) {
 
   const stopClose = on(dialog, 'close', () => {
     document.body.classList.remove('is-modal-open');
-    if (trigger && document.contains(trigger)) trigger.focus();
+    if (trigger && document.contains(trigger)) trigger.focus({ preventScroll: true });
   });
 
   mount.appendChild(dialog);

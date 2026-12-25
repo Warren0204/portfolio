@@ -280,6 +280,7 @@
     grid-template-columns: minmax(0, 1fr);
     width: 100%;
     overflow: visible;
+    scroll-snap-type: none;
   }
 
   .experience__tokens .tabs--segmented .tabs__tab {
@@ -289,6 +290,13 @@
     padding: 10px var(--space-3);
     text-align: left;
     white-space: nowrap;
+  }
+}
+
+@media (width >= 768px) {
+  .experience__tokens .tabs--segmented {
+    overflow: visible;
+    scroll-snap-type: none;
   }
 }
 
